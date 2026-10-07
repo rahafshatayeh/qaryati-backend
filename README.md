@@ -50,3 +50,11 @@ Qaryati is a layered Node.js/Express backend API for Palestinian villages knowle
 - lint: npm run lint - Scans codebase for quality and style issues using ESLint.
 - lint:fix: npm run lint:fix - Automatically fixes fixable ESLint errors.
 - format: npm run format - Formats all code files based on .prettierrc rules.
+### Workflow for Database Changes
+
+Whenever you need to modify or create database tables:
+
+1. Update or define models in `db/schema.js`.
+2. Run `npm run db:generate` to produce the SQL migration scripts.
+3. Run `npm run db:migrate` to execute the SQL scripts and update `sqlite.db`.
+4. Commit both `db/schema.js` and the newly generated files in the `./drizzle` folder to Git.
