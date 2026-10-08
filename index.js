@@ -1,8 +1,15 @@
-const { drizzle } = require('drizzle-orm/better-sqlite3');
-const Database = require('better-sqlite3');
-const schema = require('./schema');
+const express = require('express');
 
-const sqlite = new Database('sqlite.db');
-const db = drizzle(sqlite, { schema });
+const villageRoutes = require('./routes/villageRoutes');
 
-module.exports = db;
+const app = express();
+
+app.use(express.json());
+
+app.use('/api/v1/villages', villageRoutes);
+
+const PORT = 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
