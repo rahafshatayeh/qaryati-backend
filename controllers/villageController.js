@@ -1,15 +1,65 @@
 const villageService = require('../services/villageService');
+const {
+    villageSchema,
+    villageIdSchema,
+    paginationSchema,
+    sortingSchema,
+} = require('../utils/villageValidation');
 
 const getAllVillages = (req, res) => {
-    const villages = villageService.getAllVillages();
+    const result = paginationSchema.safeParse(req.query);
 
-    res.status(200).json(villages);
+    if (!result.success) {
+        return res.status(400).json({
+            message: 'Invalid pagination parameters',
+            errors: result.error.issues,
+        });
+    }
+
+    const { page, limit } = result.data;
+    const offset = (page - 1) * limit;
+    const search = req.query.search || '';
+
+    const sortingResult = sortingSchema.safeParse(req.query);
+
+    if (!sortingResult.success) {
+        return res.status(400).json({
+            message: 'Invalid sorting parameters',
+            errors: sortingResult.error.issues,
+        });
+    }
+
+    const { sortBy, order } = sortingResult.data;
+
+    const villages = villageService.getAllVillages({
+        limit,
+        offset,
+        search,
+        sortBy,
+        order,
+    });
+
+    res.status(200).json({
+        page,
+        limit,
+        search,
+        sortBy,
+        order,
+        data: villages,
+    });
 };
 
 const getVillageById = (req, res) => {
-    const id = Number(req.params.id);
+    const id = villageIdSchema.safeParse(req.params.id);
 
-    const village = villageService.getVillageById(id);
+    if (!id.success) {
+        return res.status(400).json({
+            message: 'Invalid village ID',
+            errors: id.error.issues,
+        });
+    }
+
+    const village = villageService.getVillageById(id.data);
 
     if (!village) {
         return res.status(404).json({
@@ -21,15 +71,40 @@ const getVillageById = (req, res) => {
 };
 
 const createVillage = (req, res) => {
-    const village = villageService.createVillage(req.body);
+    const result = villageSchema.safeParse(req.body);
+
+    if (!result.success) {
+        return res.status(400).json({
+            message: 'Validation error',
+            errors: result.error.issues,
+        });
+    }
+
+    const village = villageService.createVillage(result.data);
 
     res.status(201).json(village);
 };
 
 const updateVillage = (req, res) => {
-    const id = Number(req.params.id);
+    const id = villageIdSchema.safeParse(req.params.id);
 
-    const village = villageService.updateVillage(id, req.body);
+    if (!id.success) {
+        return res.status(400).json({
+            message: 'Invalid village ID',
+            errors: id.error.issues,
+        });
+    }
+
+    const result = villageSchema.safeParse(req.body);
+
+    if (!result.success) {
+        return res.status(400).json({
+            message: 'Validation error',
+            errors: result.error.issues,
+        });
+    }
+
+    const village = villageService.updateVillage(id.data, result.data);
 
     if (!village) {
         return res.status(404).json({
@@ -41,9 +116,16 @@ const updateVillage = (req, res) => {
 };
 
 const deleteVillage = (req, res) => {
-    const id = Number(req.params.id);
+    const id = villageIdSchema.safeParse(req.params.id);
 
-    const village = villageService.deleteVillage(id);
+    if (!id.success) {
+        return res.status(400).json({
+            message: "Invalid village ID",
+            errors: id.error.issues,
+        });
+    }
+
+    const village = villageService.deleteVillage(id.data);
 
     if (!village) {
         return res.status(404).json({

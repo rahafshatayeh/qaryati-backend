@@ -1,9 +1,7 @@
-// لسا الملف بسيط لانه ما ضفت لا الفاليديش ولا البيجنيشن والفلتر ولا السورت وهاي الاشياء
-
 const villageRepository = require('../repositories/villageRepository');
 
-const getAllVillages = () => {
-    return villageRepository.getAllVillages();
+const getAllVillages = ({ limit, offset, search, sortBy, order }) => {
+    return villageRepository.getAllVillages({ limit, offset, search, sortBy, order });
 };
 
 const getVillageById = (id) => {
