@@ -1,7 +1,23 @@
 const villageRepository = require('../repositories/villageRepository');
 
-const getAllVillages = ({ limit, offset, search, sortBy, order }) => {
-    return villageRepository.getAllVillages({ limit, offset, search, sortBy, order });
+const getAllVillages = ({
+                            limit,
+                            offset,
+                            search,
+                            sortBy,
+                            order,
+                            governorate,
+                            municipality,
+                        }) => {
+    return villageRepository.getAllVillages({
+        limit,
+        offset,
+        search,
+        sortBy,
+        order,
+        governorate,
+        municipality,
+    });
 };
 
 const getVillageById = (id) => {

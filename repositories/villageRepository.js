@@ -1,19 +1,48 @@
-const { eq, like, asc, desc } = require('drizzle-orm');
+const { eq, like, asc, desc, and } = require('drizzle-orm');
 const { db } = require('../db');
 const { villages } = require('../db/schema');
 
-const getAllVillages = ({ limit, offset, search, sortBy, order }) => {
-    let query = db.select().from(villages);
+
+
+const getAllVillages = ({
+                            limit,
+                            offset,
+                            search,
+                            sortBy,
+                            order,
+                            governorate,
+                            municipality,
+                        }) => {
+    let query = db.select().from(villages).$dynamic();
+
+    const conditions = [];
 
     if (search) {
-        query = query.where(like(villages.currentName, `%${search}%`));
+        conditions.push(like(villages.currentName, `%${search}%`));
     }
 
-    const sortOrder = order === 'desc' ? desc : asc;
-    const sortColumn = villages[sortBy];
+    if (governorate) {
+        conditions.push(eq(villages.governorate, governorate));
+    }
 
-    return query.orderBy(sortOrder(sortColumn)).limit(limit).offset(offset).all();
+    if (municipality) {
+        conditions.push(eq(villages.municipality, municipality));
+    }
+
+    if (conditions.length > 0) {
+        query = query.where(and(...conditions));
+    }
+
+    const sortColumn = villages[sortBy];
+    const sortOrder = order === 'desc' ? desc : asc;
+
+    return query
+        .orderBy(sortOrder(sortColumn))
+        .limit(limit)
+        .offset(offset)
+        .all();
 };
+
 
 const getVillageById = (id) => {
     return db.select().from(villages).where(eq(villages.id, id)).get();

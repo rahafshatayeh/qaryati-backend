@@ -4,6 +4,7 @@ const {
     villageIdSchema,
     paginationSchema,
     sortingSchema,
+    filteringSchema,
 } = require('../utils/villageValidation');
 
 const getAllVillages = (req, res) => {
@@ -31,12 +32,28 @@ const getAllVillages = (req, res) => {
 
     const { sortBy, order } = sortingResult.data;
 
+    const filteringResult = filteringSchema.safeParse({
+        governorate: req.query.governorate,
+        municipality: req.query.municipality,
+    });
+
+    if (!filteringResult.success) {
+        return res.status(400).json({
+            message: 'Invalid filtering parameters',
+            errors: filteringResult.error.issues,
+        });
+    }
+
+    const { governorate, municipality } = filteringResult.data;
+
     const villages = villageService.getAllVillages({
         limit,
         offset,
         search,
         sortBy,
         order,
+        governorate,
+        municipality,
     });
 
     res.status(200).json({
@@ -45,6 +62,8 @@ const getAllVillages = (req, res) => {
         search,
         sortBy,
         order,
+        governorate,
+        municipality,
         data: villages,
     });
 };

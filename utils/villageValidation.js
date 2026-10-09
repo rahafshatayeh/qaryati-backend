@@ -26,9 +26,15 @@ const sortingSchema = z.object({
     order: z.enum(['asc', 'desc']).default('asc'),
 });
 
+const filteringSchema = z.object({
+    governorate: z.string().max(25).optional(),
+    municipality: z.string().max(25).optional(),
+});
+
 module.exports = {
     villageSchema,
     villageIdSchema,
     paginationSchema,
     sortingSchema,
+    filteringSchema,
 };
