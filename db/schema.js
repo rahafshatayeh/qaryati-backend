@@ -47,7 +47,34 @@ const villageNames = sqliteTable('village_names', {
       .default(sql`(unixepoch())`),
 });
 
+
+const users = sqliteTable('users', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+
+  username: text('username').notNull().unique(),
+
+  email: text('email').notNull().unique(),
+
+  passwordHash: text('password_hash').notNull(),
+
+  role: text('role', {
+    enum: ['Admin', 'User'],
+  })
+      .notNull()
+      .default('User'),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+
+  updatedAt: integer('updated_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
+
 module.exports = {
   villages,
   villageNames,
+  users,
 };

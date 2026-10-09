@@ -8,6 +8,13 @@
       "when": 1791457336076,
       "tag": "0000_young_terrax",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791563374730,
+      "tag": "0001_charming_sunfire",
+      "breakpoints": true
     }
   ]
 }
