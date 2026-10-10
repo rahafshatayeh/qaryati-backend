@@ -47,6 +47,30 @@ const villageNames = sqliteTable('village_names', {
       .default(sql`(unixepoch())`),
 });
 
+const users = sqliteTable('users', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+
+  username: text('username').notNull().unique(),
+
+  email: text('email').notNull().unique(),
+
+  passwordHash: text('password_hash').notNull(),
+
+  role: text('role', {
+    enum: ['Admin', 'User'],
+  })
+      .notNull()
+      .default('User'),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+
+  updatedAt: integer('updated_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
 const villageHistory = sqliteTable('village_history', {
   id: integer('id').primaryKey({ autoIncrement: true }),
 
@@ -92,10 +116,10 @@ const historicalEvents = sqliteTable('historical_events', {
       .default(sql`(unixepoch())`),
 });
 
-
 module.exports = {
   villages,
   villageNames,
+  users,
   villageHistory,
   historicalEvents,
 };
