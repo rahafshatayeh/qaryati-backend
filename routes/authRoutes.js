@@ -10,24 +10,6 @@ const router = express.Router();
 
 router.post('/register', validate(registerSchema), authController.register);
 router.post('/login', validate(loginSchema), authController.login);
-router.get('/me', authenticate, (req, res) => {
-    return res.status(200).json({
-        message: 'Authentication successful',
-        user: req.user,
-    });
-});
-
-router.get(
-    '/admin-test',
-    authenticate,
-    authorizeRole('Admin'),
-    (req, res) => {
-        return res.status(200).json({
-            message: 'Welcome, Admin!',
-            user: req.user,
-        });
-    }
-);
 
 
 module.exports = router;

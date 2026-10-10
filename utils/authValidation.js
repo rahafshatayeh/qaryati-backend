@@ -24,7 +24,12 @@ const loginSchema = z.object({
     password: z.string().min(1, 'Password is required'),
 });
 
+const userIdSchema = z.coerce.number().int().positive();
+
 module.exports = {
     registerSchema,
     loginSchema,
+    userIdSchema,
 };
+
+

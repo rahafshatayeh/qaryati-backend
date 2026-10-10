@@ -29,9 +29,32 @@ const createUser = (userData) => {
     return db.insert(users).values(userData).returning().get();
 };
 
+
+const updateUserRole = (userId, role) => {
+    return db
+        .update(users)
+        .set({ role, updatedAt: new Date() })
+        .where(eq(users.id, userId))
+        .returning()
+        .get();
+};
+
+
+
+const findUserById = (userId) => {
+    return db
+        .select()
+        .from(users)
+        .where(eq(users.id, userId))
+        .get();
+};
+
+
 module.exports = {
     findUserByEmail,
     findUserByUsername,
     findUserByEmailOrUsername,
     createUser,
+    updateUserRole,
+    findUserById,
 };
