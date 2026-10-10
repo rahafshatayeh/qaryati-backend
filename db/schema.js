@@ -47,7 +47,6 @@ const villageNames = sqliteTable('village_names', {
       .default(sql`(unixepoch())`),
 });
 
-
 const users = sqliteTable('users', {
   id: integer('id').primaryKey({ autoIncrement: true }),
 
@@ -72,9 +71,55 @@ const users = sqliteTable('users', {
       .default(sql`(unixepoch())`),
 });
 
+const villageHistory = sqliteTable('village_history', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+
+  villageId: integer('village_id')
+      .notNull()
+      .unique()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
+  overview: text('overview').notNull(),
+
+  source: text('source').notNull(),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+
+  updatedAt: integer('updated_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
+const historicalEvents = sqliteTable('historical_events', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
+  title: text('title').notNull(),
+
+  description: text('description').notNull(),
+
+  dateYear: text('date_year'),
+
+  source: text('source').notNull(),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+
+  updatedAt: integer('updated_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
 
 module.exports = {
   villages,
   villageNames,
   users,
+  villageHistory,
+  historicalEvents,
 };
