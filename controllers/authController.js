@@ -1,6 +1,7 @@
 
 const authService = require('../services/userService');
 const jwt = require('jsonwebtoken');
+const {userIdSchema, changePasswordSchema } = require("../utils/authValidation");
 
 const register = async (req, res, next) => {
     try {
@@ -61,8 +62,33 @@ const login = async (req, res, next) => {
     }
 };
 
+
+const changePassword = async (req, res, next) => {
+    try {
+
+        const result = await authService.changeUserPassword({
+            userId: req.user.userId,
+            currentPassword: req.body.currentPassword,
+            newPassword: req.body.newPassword,
+        });
+
+        return res.status(200).json(result);
+
+    } catch (error) {
+        if ([400, 404].includes(error.statusCode)) {
+            return res.status(error.statusCode).json({
+                message: error.message,
+            });
+        }
+
+        return next(error);
+    }
+};
+
+
 module.exports = {
     register,
     login,
+    changePassword,
 };
 
