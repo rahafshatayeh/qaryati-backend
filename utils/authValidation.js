@@ -24,12 +24,31 @@ const loginSchema = z.object({
     password: z.string().min(1, 'Password is required'),
 });
 
+
+
+const changePasswordSchema = z
+    .object({
+        currentPassword: z
+            .string()
+            .min(1, 'Current password is required')
+            .max(72, 'Current password is too long'),
+
+        newPassword: z
+            .string()
+            .min(8, 'New password must be at least 8 characters')
+            .max(72, 'New password is too long'),
+    });
+
+
 const userIdSchema = z.coerce.number().int().positive();
+
+
 
 module.exports = {
     registerSchema,
     loginSchema,
     userIdSchema,
+    changePasswordSchema,
 };
 
 

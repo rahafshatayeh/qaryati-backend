@@ -50,6 +50,20 @@ const findUserById = (userId) => {
 };
 
 
+const updateUserPassword = (userId, passwordHash) => {
+    return db
+        .update(users)
+        .set({
+            passwordHash,
+            updatedAt: new Date(),
+        })
+        .where(eq(users.id, userId))
+        .returning()
+        .get();
+};
+
+
+
 module.exports = {
     findUserByEmail,
     findUserByUsername,
@@ -57,4 +71,5 @@ module.exports = {
     createUser,
     updateUserRole,
     findUserById,
+    updateUserPassword,
 };
