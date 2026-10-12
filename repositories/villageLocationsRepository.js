@@ -57,7 +57,7 @@ const createVillageLocation= (locationData) => {
     return db.insert(villageLocations).values(locationData).returning().get();
 };
 const updateVillageLocationByVillageId= (villageId, locationData) => {
-    return db.update(villageLocations).set(locationData).where(eq(villageLocations.villageId, villageId)).returning().get();
+    return db.update(villageLocations).set({ ...locationData, updatedAt: new Date() }).where(eq(villageLocations.villageId, villageId)).returning().get();
 };
 const deleteVillageLocationByVillageId = (villageId) => {
     return db.delete(villageLocations)
