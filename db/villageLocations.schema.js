@@ -47,7 +47,6 @@ const neighboringLocations = sqliteTable('neighboring_locations', {
 
   neighborName: text('neighbor_name').notNull(),
 
-  // Type of neighbor (e.g., 'village', 'city', 'town')
   neighborType: text('neighbor_type'),
 
   // Direction (e.g., 'north', 'south-east')

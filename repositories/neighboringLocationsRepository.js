@@ -28,7 +28,7 @@ const createNeighboringLocation = (locationData) => {
 
 const updateNeighboringLocationById = (id, locationData) => {
     return db.update(neighboringLocations)
-        .set(locationData)
+        .set({ ...locationData, updatedAt: new Date() })
         .where(eq(neighboringLocations.id, id))
         .returning()
         .get();
