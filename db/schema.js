@@ -116,6 +116,48 @@ const historicalEvents = sqliteTable('historical_events', {
       .default(sql`(unixepoch())`),
 });
 
+const villageOverviewRequests = sqliteTable('village_overview_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  villageId: integer('village_id').notNull(),
+  actionType: text('action_type').notNull(),
+  overview: text('overview').notNull(),
+  source: text('source'),
+  userId: integer('user_id').notNull(),
+  status: text('status').notNull().default('PENDING'),
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+});
+
+const historicalEventRequests = sqliteTable('historical_event_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  villageId: integer('village_id').notNull(),
+  actionType: text('action_type').notNull(),
+  targetEventId: integer('target_event_id'),
+  title: text('title').notNull(),
+  description: text('description').notNull(),
+  eventDate: text('event_date').notNull(),
+  source: text('source'),
+  userId: integer('user_id').notNull(),
+  status: text('status').notNull().default('PENDING'),
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+});
+
+const villageOverviewDeletionRequests = sqliteTable('village_overview_deletion_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  villageId: integer('village_id').notNull(),
+  userId: integer('user_id').notNull(),
+  status: text('status').notNull().default('PENDING'),
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+});
+
+const historicalEventDeletionRequests = sqliteTable('historical_event_deletion_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  villageId: integer('village_id').notNull(),
+  targetEventId: integer('target_event_id').notNull(),
+  userId: integer('user_id').notNull(),
+  status: text('status').notNull().default('PENDING'),
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+});
+
 module.exports = {
   villages,
   villageNames,
