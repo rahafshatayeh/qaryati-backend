@@ -88,8 +88,12 @@ const submitEventDeletionRequest = (userId, villageId, targetEventId) => {
 };
 
 
-const getOverviewRequests = (status, actionType) => historyRepository.getAllOverviewRequests(status, actionType);
-const getEventRequests = (status, actionType) => historyRepository.getAllEventRequests(status, actionType);
+const getOverviewRequests = (actionType) =>
+    historyRepository.getAllOverviewRequests(actionType);
+
+const getEventRequests = (actionType) =>
+    historyRepository.getAllEventRequests(actionType);
+
 const getOverviewDeletionRequests = (status) => historyRepository.getAllOverviewDeletionRequests(status);
 const getEventDeletionRequests = (status) => historyRepository.getAllEventDeletionRequests(status);
 
@@ -100,13 +104,13 @@ const approveOverviewRequest = (requestId) => {
 
     saveVillageHistory(req.villageId, { overview: req.overview, source: req.source });
 
-    return historyRepository.updateOverviewRequestStatus(requestId, 'APPROVED');
+  return historyRepository.deleteOverviewRequest(requestId);
 };
 
 const rejectOverviewRequest = (requestId) => {
     const req = historyRepository.getOverviewRequestById(requestId);
     if (!req) throw new Error('Request not found');
-    return historyRepository.updateOverviewRequestStatus(requestId, 'REJECTED');
+   return historyRepository.deleteOverviewRequest(requestId);
 };
 
 
@@ -131,15 +135,15 @@ const approveEventRequest = (requestId) => {
         });
     }
 
-    return historyRepository.updateEventRequestStatus(requestId, 'APPROVED');
+   return historyRepository.deleteEventRequest(requestId);
 };
 
 const rejectEventRequest = (requestId) => {
     const req = historyRepository.getEventRequestById(requestId);
     if (!req) throw new Error('Request not found');
-    return historyRepository.updateEventRequestStatus(requestId, 'REJECTED');
+    if (req.status !== 'PENDING') throw new Error('Request already processed');
+    return historyRepository.deleteEventRequest(requestId);
 };
-
 
 const approveOverviewDeletionRequest = (requestId) => {
     const req = historyRepository.getOverviewDeletionRequestById(requestId);
@@ -147,14 +151,15 @@ const approveOverviewDeletionRequest = (requestId) => {
     if (req.status !== 'PENDING') throw new Error('Request already processed');
 
     removeVillageHistory(req.villageId);
-
-    return historyRepository.updateOverviewDeletionRequestStatus(requestId, 'APPROVED');
+    return historyRepository.deleteOverviewDeletionRequest(requestId);
 };
 
 const rejectOverviewDeletionRequest = (requestId) => {
     const req = historyRepository.getOverviewDeletionRequestById(requestId);
     if (!req) throw new Error('Request not found');
-    return historyRepository.updateOverviewDeletionRequestStatus(requestId, 'REJECTED');
+    if (req.status !== 'PENDING') throw new Error('Request already processed');
+
+    return historyRepository.deleteOverviewDeletionRequest(requestId);
 };
 
 const approveEventDeletionRequest = (requestId) => {
@@ -163,14 +168,15 @@ const approveEventDeletionRequest = (requestId) => {
     if (req.status !== 'PENDING') throw new Error('Request already processed');
 
     removeHistoricalEvent(req.targetEventId);
-
-    return historyRepository.updateEventDeletionRequestStatus(requestId, 'APPROVED');
+    return historyRepository.deleteEventDeletionRequest(requestId);
 };
 
 const rejectEventDeletionRequest = (requestId) => {
     const req = historyRepository.getEventDeletionRequestById(requestId);
     if (!req) throw new Error('Request not found');
-    return historyRepository.updateEventDeletionRequestStatus(requestId, 'REJECTED');
+    if (req.status !== 'PENDING') throw new Error('Request already processed');
+
+    return historyRepository.deleteEventDeletionRequest(requestId);
 };
 
 

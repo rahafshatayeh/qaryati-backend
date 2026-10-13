@@ -59,14 +59,32 @@ const createOverviewRequest = (data) => {
     return db.insert(villageOverviewRequests).values(data).returning().get();
 };
 
-const getAllOverviewRequests = (status, actionType) => {
-    let query = db.select().from(villageOverviewRequests);
-    if (status && actionType) {
-        query = query.where(and(eq(villageOverviewRequests.status, status), eq(villageOverviewRequests.actionType, actionType)));
-    } else if (status) {
-        query = query.where(eq(villageOverviewRequests.status, status));
+const getAllOverviewRequests = (actionType) => {
+    const conditions = [eq(villageOverviewRequests.status, 'PENDING')];
+
+    if (actionType) {
+        conditions.push(eq(villageOverviewRequests.actionType, actionType));
     }
-    return query.all();
+
+    return db
+        .select()
+        .from(villageOverviewRequests)
+        .where(and(...conditions))
+        .all();
+};
+
+const getAllEventRequests = (actionType) => {
+    const conditions = [eq(historicalEventRequests.status, 'PENDING')];
+
+    if (actionType) {
+        conditions.push(eq(historicalEventRequests.actionType, actionType));
+    }
+
+    return db
+        .select()
+        .from(historicalEventRequests)
+        .where(and(...conditions))
+        .all();
 };
 
 const getOverviewRequestById = (id) => {
@@ -81,15 +99,6 @@ const createEventRequest = (data) => {
     return db.insert(historicalEventRequests).values(data).returning().get();
 };
 
-const getAllEventRequests = (status, actionType) => {
-    let query = db.select().from(historicalEventRequests);
-    if (status && actionType) {
-        query = query.where(and(eq(historicalEventRequests.status, status), eq(historicalEventRequests.actionType, actionType)));
-    } else if (status) {
-        query = query.where(eq(historicalEventRequests.status, status));
-    }
-    return query.all();
-};
 
 const getEventRequestById = (id) => {
     return db.select().from(historicalEventRequests).where(eq(historicalEventRequests.id, id)).get();
@@ -116,13 +125,6 @@ const createOverviewDeletionRequest = (data) => {
     return db.insert(villageOverviewDeletionRequests).values(data).returning().get();
 };
 
-const getAllOverviewDeletionRequests = (status) => {
-    let query = db.select().from(villageOverviewDeletionRequests);
-    if (status) {
-        query = query.where(eq(villageOverviewDeletionRequests.status, status));
-    }
-    return query.all();
-};
 
 const getOverviewDeletionRequestById = (id) => {
     return db.select().from(villageOverviewDeletionRequests).where(eq(villageOverviewDeletionRequests.id, id)).get();
@@ -137,12 +139,20 @@ const createEventDeletionRequest = (data) => {
     return db.insert(historicalEventDeletionRequests).values(data).returning().get();
 };
 
-const getAllEventDeletionRequests = (status) => {
-    let query = db.select().from(historicalEventDeletionRequests);
-    if (status) {
-        query = query.where(eq(historicalEventDeletionRequests.status, status));
-    }
-    return query.all();
+const getAllOverviewDeletionRequests = () => {
+    return db
+        .select()
+        .from(villageOverviewDeletionRequests)
+        .where(eq(villageOverviewDeletionRequests.status, 'PENDING'))
+        .all();
+};
+
+const getAllEventDeletionRequests = () => {
+    return db
+        .select()
+        .from(historicalEventDeletionRequests)
+        .where(eq(historicalEventDeletionRequests.status, 'PENDING'))
+        .all();
 };
 
 const getEventDeletionRequestById = (id) => {
@@ -153,8 +163,36 @@ const updateEventDeletionRequestStatus = (id, status) => {
     return db.update(historicalEventDeletionRequests).set({ status }).where(eq(historicalEventDeletionRequests.id, id)).returning().get();
 };
 
+const deleteOverviewRequest = (id) =>
+    db.delete(villageOverviewRequests)
+        .where(eq(villageOverviewRequests.id, id))
+        .returning()
+        .get();
+
+const deleteEventRequest = (id) =>
+    db.delete(historicalEventRequests)
+        .where(eq(historicalEventRequests.id, id))
+        .returning()
+        .get();
+
+const deleteOverviewDeletionRequest = (id) =>
+    db.delete(villageOverviewDeletionRequests)
+        .where(eq(villageOverviewDeletionRequests.id, id))
+        .returning()
+        .get();
+
+const deleteEventDeletionRequest = (id) =>
+    db.delete(historicalEventDeletionRequests)
+        .where(eq(historicalEventDeletionRequests.id, id))
+        .returning()
+        .get();
+
 module.exports = {
     getVillageHistoryByVillageId,
+    deleteOverviewRequest,
+    deleteEventRequest,
+    deleteOverviewDeletionRequest,
+    deleteEventDeletionRequest,
     createVillageHistory,
     updateVillageHistory,
     deleteVillageHistory,

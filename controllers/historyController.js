@@ -57,8 +57,8 @@ const requestEventDeletion = (req, res) => {
 
 const fetchOverviewRequests = (req, res) => {
     try {
-        const { status, actionType } = req.query;
-        const requests = historyService.getOverviewRequests(status, actionType);
+        const { actionType } = req.query;
+        const requests = historyService.getOverviewRequests(actionType);
         return res.status(200).json({ success: true, data: requests });
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
@@ -67,8 +67,8 @@ const fetchOverviewRequests = (req, res) => {
 
 const fetchEventRequests = (req, res) => {
     try {
-        const { status, actionType } = req.query;
-        const requests = historyService.getEventRequests(status, actionType);
+        const { actionType } = req.query;
+        const requests = historyService.getEventRequests(actionType);
         return res.status(200).json({ success: true, data: requests });
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
