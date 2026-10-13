@@ -55,17 +55,34 @@ const submitEventRequest = (userId, villageId, data) => {
     if (data.actionType === 'update' && !data.targetEventId) {
         throw new Error('Target event ID is required for update action.');
     }
-    return historyRepository.createEventRequest({
-        userId,
-        villageId,
-        actionType: data.actionType,
-        targetEventId: data.targetEventId || null,
-        title: data.title,
-        description: data.description,
-        eventDate: data.eventDate,
-        source: data.source,
-        status: 'PENDING'
-    });
+    if (data.actionType === 'update')
+    {
+        return historyRepository.createEventRequest({
+            userId,
+            villageId,
+            actionType: data.actionType,
+            targetEventId: data.targetEventId,
+            title: data.title,
+            description: data.description,
+            eventDate: data.eventDate,
+            source: data.source,
+            status: 'PENDING'
+        });
+    }
+    else if (data.actionType === 'create')
+    {
+        return historyRepository.createEventRequest({
+            userId,
+            villageId,
+            actionType: data.actionType,
+            targetEventId: null,
+            title: data.title,
+            description: data.description,
+            eventDate: data.eventDate,
+            source: data.source,
+            status: 'PENDING'
+        });
+    }
 };
 
 

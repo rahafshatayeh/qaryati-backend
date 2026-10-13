@@ -118,44 +118,94 @@ const historicalEvents = sqliteTable('historical_events', {
 
 const villageOverviewRequests = sqliteTable('village_overview_requests', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  villageId: integer('village_id').notNull(),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
   actionType: text('action_type').notNull(),
+
   overview: text('overview').notNull(),
+
   source: text('source'),
+
   userId: integer('user_id').notNull(),
+
   status: text('status').notNull().default('PENDING'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .$defaultFn(() => new Date()),
 });
 
 const historicalEventRequests = sqliteTable('historical_event_requests', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  villageId: integer('village_id').notNull(),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
   actionType: text('action_type').notNull(),
-  targetEventId: integer('target_event_id'),
+
+  targetEventId: integer('target_event_id')
+      .references(() => historicalEvents.id, { onDelete: 'set null' }),
+
+  targetEventTitle: text('target_event_title'),
+
   title: text('title').notNull(),
+
   description: text('description').notNull(),
+
   eventDate: text('event_date').notNull(),
+
   source: text('source'),
-  userId: integer('user_id').notNull(),
+
+  userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+
   status: text('status').notNull().default('PENDING'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .$defaultFn(() => new Date()),
 });
 
 const villageOverviewDeletionRequests = sqliteTable('village_overview_deletion_requests', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  villageId: integer('village_id').notNull(),
-  userId: integer('user_id').notNull(),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
+  userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+
   status: text('status').notNull().default('PENDING'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .$defaultFn(() => new Date()),
 });
 
 const historicalEventDeletionRequests = sqliteTable('historical_event_deletion_requests', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  villageId: integer('village_id').notNull(),
-  targetEventId: integer('target_event_id').notNull(),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
+  targetEventId: integer('target_event_id')
+      .references(() => historicalEvents.id, { onDelete: 'set null' }),
+
   userId: integer('user_id').notNull(),
+
   status: text('status').notNull().default('PENDING'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .$defaultFn(() => new Date()),
 });
 
 module.exports = {
@@ -164,4 +214,8 @@ module.exports = {
   users,
   villageHistory,
   historicalEvents,
+  villageOverviewRequests,
+  historicalEventRequests,
+  villageOverviewDeletionRequests,
+  historicalEventDeletionRequests,
 };
