@@ -7,7 +7,6 @@ const authorizeRole = require('../middlewares/authorizeRole');
 
 router.get(
     '/villages/:villageId/history',
-    authenticate,
     historyController.getVillageHistory
 );
 
@@ -18,21 +17,9 @@ router.post(
 );
 
 router.post(
-    '/villages/:villageId/history/event-request',
-    authenticate,
-    historyController.requestEventChange
-);
-
-router.post(
     '/villages/:villageId/history/overview-deletion',
     authenticate,
     historyController.requestOverviewDeletion
-);
-
-router.post(
-    '/villages/:villageId/history/event-deletion',
-    authenticate,
-    historyController.requestEventDeletion
 );
 
 router.get(
@@ -43,24 +30,10 @@ router.get(
 );
 
 router.get(
-    '/admin/history/event-requests',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.fetchEventRequests
-);
-
-router.get(
     '/admin/history/overview-deletion-requests',
     authenticate,
     authorizeRole('Admin'),
     historyController.fetchOverviewDeletionRequests
-);
-
-router.get(
-    '/admin/history/event-deletion-requests',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.fetchEventDeletionRequests
 );
 
 router.patch(
@@ -71,26 +44,11 @@ router.patch(
 );
 
 router.patch(
-    '/admin/history/event-request/:requestId',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.handleEventRequestDecision
-);
-
-router.patch(
     '/admin/history/overview-deletion/:requestId',
     authenticate,
     authorizeRole('Admin'),
     historyController.handleOverviewDeletionDecision
 );
-
-router.patch(
-    '/admin/history/event-deletion/:requestId',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.handleEventDeletionDecision
-);
-
 
 router.post(
     '/admin/villages/:villageId/history',
@@ -104,27 +62,6 @@ router.delete(
     authenticate,
     authorizeRole('Admin'),
     historyController.adminDeleteHistoryController
-);
-
-router.post(
-    '/admin/villages/:villageId/history/events',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.adminAddEventController
-);
-
-router.patch(
-    '/admin/history/events/:eventId',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.adminUpdateEventController
-);
-
-router.delete(
-    '/admin/history/events/:eventId',
-    authenticate,
-    authorizeRole('Admin'),
-    historyController.adminDeleteEventController
 );
 
 module.exports = router;
