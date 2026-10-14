@@ -23,18 +23,18 @@ const register = async (req, res, next) => {
 
 const login = async (req, res, next) => {
     try {
-        const user = await authService.loginUser(req.body);
+        const userAndToken = await authService.loginUser(req.body);
 
-       
+
 
         return res.status(200).json({
             message: 'Login successful',
-            token,
+            token: userAndToken.token,
             user: {
-                id: user.id,
-                username: user.username,
-                email: user.email,
-                role: user.role,
+                id: userAndToken.user.id,
+                username: userAndToken.user.username,
+                email: userAndToken.user.email,
+                role: userAndToken.user.role,
             },
         });
         } catch (error) {
