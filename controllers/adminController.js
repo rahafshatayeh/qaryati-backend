@@ -1,14 +1,13 @@
 const { userIdSchema, registerSchema} = require('../utils/authValidation');
 const adminService = require('../services/adminService');
+const { Errors } = require('../utils/AppError');
 
 const promoteUserToAdmin = (req, res, next) => {
     try {
         const result = userIdSchema.safeParse(req.params.userId);
 
         if (!result.success) {
-            return res.status(400).json({
-                message: 'Invalid user ID',
-            });
+            return next(Errors.invalidInput('Invalid user ID', result.error.issues));
         }
 
         const userId = result.data;
@@ -20,12 +19,6 @@ const promoteUserToAdmin = (req, res, next) => {
             user,
         });
     } catch (error) {
-        if (error.statusCode === 404 || error.statusCode === 409) {
-            return res.status(error.statusCode).json({
-                message: error.message,
-            });
-        }
-
         next(error);
     }
 };
@@ -34,13 +27,7 @@ const createAdmin = async (req, res, next) => {
     const result = registerSchema.safeParse(req.body);
 
     if (!result.success) {
-        return res.status(400).json({
-            message: 'Validation failed',
-            errors: result.error.issues.map((issue) => ({
-                field: issue.path.join('.'),
-                message: issue.message,
-            })),
-        });
+        return next(Errors.invalidInput('Validation failed', result.error.issues));
     }
 
     try {
@@ -51,12 +38,6 @@ const createAdmin = async (req, res, next) => {
             user: admin,
         });
     } catch (error) {
-        if (error.statusCode === 409) {
-            return res.status(409).json({
-                message: error.message,
-            });
-        }
-
         next(error);
     }
 };

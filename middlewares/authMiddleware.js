@@ -1,13 +1,11 @@
-
 const jwt = require('jsonwebtoken');
+const { Errors } = require('../utils/AppError');
 
 const authenticate = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({
-            message: 'Authentication token is required',
-        });
+        return next(Errors.authTokenRequired());
     }
 
     const token = authHeader.split(' ')[1];
@@ -18,9 +16,7 @@ const authenticate = (req, res, next) => {
         next();
 
     } catch (error) {
-        return res.status(401).json({
-            message: 'Invalid or expired token',
-        });
+        return next(Errors.invalidToken());
     }
 };
 

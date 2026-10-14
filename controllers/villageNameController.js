@@ -1,23 +1,20 @@
 const villageNameService = require('../services/villageNameService');
 const villageService = require('../services/villageService');
+const { Errors } = require('../utils/AppError');
 const { villageIdSchema } = require('../utils/villageValidation');
 const { villageNameSchema } = require('../utils/villageNameValidation');
 
-const getNamesByVillageId = (req, res) => {
+const getNamesByVillageId = (req, res, next) => {
     const id = villageIdSchema.safeParse(req.params.villageId);
 
     if (!id.success) {
-        return res.status(400).json({
-            message: 'Invalid village ID',
-        });
+        return next(Errors.invalidInput('Invalid village ID', id.error.issues));
     }
 
     const village = villageService.getVillageById(id.data);
 
     if (!village) {
-        return res.status(404).json({
-            message: 'Village not found',
-        });
+        return next(Errors.villageNotFound());
     }
 
     const names = villageNameService.getNamesByVillageId(id.data);
@@ -28,30 +25,23 @@ const getNamesByVillageId = (req, res) => {
     });
 };
 
-const createVillageName = (req, res) => {
+const createVillageName = (req, res, next) => {
     const id = villageIdSchema.safeParse(req.params.villageId);
 
     if (!id.success) {
-        return res.status(400).json({
-            message: 'Invalid village ID',
-        });
+        return next(Errors.invalidInput('Invalid village ID', id.error.issues));
     }
 
     const village = villageService.getVillageById(id.data);
 
     if (!village) {
-        return res.status(404).json({
-            message: 'Village not found',
-        });
+        return next(Errors.villageNotFound());
     }
 
     const validationResult = villageNameSchema.safeParse(req.body);
 
     if (!validationResult.success) {
-        return res.status(400).json({
-            message: 'Invalid village name data',
-            errors: validationResult.error.issues,
-        });
+        return next(Errors.invalidInput('Invalid village name data', validationResult.error.issues));
     }
 
     const newName = villageNameService.createVillageName({
@@ -65,22 +55,23 @@ const createVillageName = (req, res) => {
     });
 };
 
-const updateVillageName = (req, res) => {
+const updateVillageName = (req, res, next) => {
     const id = villageIdSchema.safeParse(req.params.villageId);
     const nameId = villageIdSchema.safeParse(req.params.nameId);
 
     if (!id.success || !nameId.success) {
-        return res.status(400).json({
-            message: 'Invalid village ID or name ID',
-        });
+        return next(
+            Errors.invalidInput('Invalid village ID or name ID', [
+                ...(id.success ? [] : id.error.issues),
+                ...(nameId.success ? [] : nameId.error.issues),
+            ])
+        );
     }
 
     const village = villageService.getVillageById(id.data);
 
     if (!village) {
-        return res.status(404).json({
-            message: 'Village not found',
-        });
+        return next(Errors.villageNotFound());
     }
 
     const existingName = villageNameService.getVillageNameById(
@@ -88,18 +79,13 @@ const updateVillageName = (req, res) => {
     );
 
     if (!existingName || existingName.villageId !== id.data) {
-        return res.status(404).json({
-            message: 'Village name not found',
-        });
+        return next(Errors.villageNameNotFound());
     }
 
     const validationResult = villageNameSchema.safeParse(req.body);
 
     if (!validationResult.success) {
-        return res.status(400).json({
-            message: 'Invalid village name data',
-            errors: validationResult.error.issues,
-        });
+        return next(Errors.invalidInput('Invalid village name data', validationResult.error.issues));
     }
 
     const updatedName = villageNameService.updateVillageName(
@@ -113,22 +99,23 @@ const updateVillageName = (req, res) => {
     });
 };
 
-const deleteVillageName = (req, res) => {
+const deleteVillageName = (req, res, next) => {
     const id = villageIdSchema.safeParse(req.params.villageId);
     const nameId = villageIdSchema.safeParse(req.params.nameId);
 
     if (!id.success || !nameId.success) {
-        return res.status(400).json({
-            message: 'Invalid village ID or name ID',
-        });
+        return next(
+            Errors.invalidInput('Invalid village ID or name ID', [
+                ...(id.success ? [] : id.error.issues),
+                ...(nameId.success ? [] : nameId.error.issues),
+            ])
+        );
     }
 
     const village = villageService.getVillageById(id.data);
 
     if (!village) {
-        return res.status(404).json({
-            message: 'Village not found',
-        });
+        return next(Errors.villageNotFound());
     }
 
     const existingName = villageNameService.getVillageNameById(
@@ -136,9 +123,7 @@ const deleteVillageName = (req, res) => {
     );
 
     if (!existingName || existingName.villageId !== id.data) {
-        return res.status(404).json({
-            message: 'Village name not found',
-        });
+        return next(Errors.villageNameNotFound());
     }
 
     villageNameService.deleteVillageName(nameId.data);

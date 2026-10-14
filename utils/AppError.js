@@ -1,0 +1,44 @@
+class AppError extends Error {
+  constructor(statusCode, code, message, details = []) {
+    super(message);
+    this.statusCode = statusCode;
+    this.code = code;
+    this.details = details;
+  }
+}
+const formatIssues = (issues) =>
+  issues.map((issue) => ({
+    field: issue.path.join('.'),
+    message: issue.message,
+  }));
+
+const Errors = {
+  emailExists: () => new AppError(409, 'EMAIL_ALREADY_EXISTS', 'Email is already registered'),
+  usernameTaken: () => new AppError(409, 'USERNAME_ALREADY_TAKEN', 'Username is already taken'),
+  invalidCredentials: () => new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email/username or password'),
+  userNotFound: () => new AppError(404, 'USER_NOT_FOUND', 'User not found'),
+  currentPasswordIncorrect: () => new AppError(400, 'CURRENT_PASSWORD_INCORRECT', 'Current password is incorrect'),
+  samePassword: () => new AppError(400, 'PASSWORD_UNCHANGED', 'New password must be different from current password'),
+
+  invalidInput: (message, issues) =>
+    new AppError(400, 'VALIDATION_FAILED', message, formatIssues(issues)),
+  villageNotFound: () => new AppError(404, 'VILLAGE_NOT_FOUND', 'Village not found'),
+  userAlreadyAdmin: () => new AppError(409, 'USER_ALREADY_ADMIN', 'User is already an Admin'),
+  invalidActionType: () => new AppError(400, 'INVALID_ACTION_TYPE', 'Invalid action type. Must be create or update.'),
+  targetEventIdRequiredForUpdate: () => new AppError(400, 'TARGET_EVENT_ID_REQUIRED', 'Target event ID is required for update action.'),
+  targetEventIdRequiredForDeletion: () => new AppError(400, 'TARGET_EVENT_ID_REQUIRED', 'Target event ID is required for deletion.'),
+  requestNotFound: () => new AppError(400, 'REQUEST_NOT_FOUND', 'Request not found'),
+  requestAlreadyProcessed: () => new AppError(400, 'REQUEST_ALREADY_PROCESSED', 'Request already processed'),
+  invalidDecision: () => new AppError(400, 'INVALID_DECISION', 'Invalid decision. Must be APPROVED or REJECTED'),
+  authTokenRequired: () => new AppError(401, 'AUTH_TOKEN_REQUIRED', 'Authentication token is required'),
+  invalidToken: () => new AppError(401, 'INVALID_TOKEN', 'Invalid or expired token'),
+  authRequired: () => new AppError(401, 'AUTH_REQUIRED', 'Authentication required'),
+  forbidden: () => new AppError(403, 'FORBIDDEN', 'You do not have permission to perform this action'),
+  villageLocationNotFound: () => new AppError(404, 'VILLAGE_LOCATION_NOT_FOUND', 'Village location not found'),
+  villageLocationAlreadyExists: () => new AppError(409, 'VILLAGE_LOCATION_ALREADY_EXISTS', 'Village location already exists for this village'),
+  neighboringLocationNotFound: () => new AppError(404, 'NEIGHBORING_LOCATION_NOT_FOUND', 'Neighboring location not found'),
+  villageNameNotFound: () => new AppError(404, 'VILLAGE_NAME_NOT_FOUND', 'Village name not found'),
+
+};
+
+module.exports = { AppError, Errors };
