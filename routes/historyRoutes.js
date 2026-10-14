@@ -91,4 +91,40 @@ router.patch(
     historyController.handleEventDeletionDecision
 );
 
+
+router.post(
+    '/admin/villages/:villageId/history',
+    authenticate,
+    authorizeRole('Admin'),
+    historyController.adminSaveHistoryController
+);
+
+router.delete(
+    '/admin/villages/:villageId/history',
+    authenticate,
+    authorizeRole('Admin'),
+    historyController.adminDeleteHistoryController
+);
+
+router.post(
+    '/admin/villages/:villageId/history/events',
+    authenticate,
+    authorizeRole('Admin'),
+    historyController.adminAddEventController
+);
+
+router.patch(
+    '/admin/history/events/:eventId',
+    authenticate,
+    authorizeRole('Admin'),
+    historyController.adminUpdateEventController
+);
+
+router.delete(
+    '/admin/history/events/:eventId',
+    authenticate,
+    authorizeRole('Admin'),
+    historyController.adminDeleteEventController
+);
+
 module.exports = router;
