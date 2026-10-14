@@ -1,12 +1,15 @@
 const historyRepository = require('../repositories/historyRepository');
+const landmarkRepository = require('../repositories/landmarkRepository');
 const { Errors } = require('../utils/AppError');
 
 const getHistoryByVillage = (villageId) => {
     const history = historyRepository.getVillageHistoryByVillageId(villageId);
     const events = historyRepository.getHistoricalEventsByVillageId(villageId);
+    const landmarks = landmarkRepository.getAllLandmarksByVillageId(villageId);
     return {
         history: history || null,
-        events: events || []
+        events: events || [],
+        landmarks: landmarks || []
     };
 };
 
@@ -121,13 +124,14 @@ const approveOverviewRequest = (requestId) => {
     if (req.status !== 'PENDING') throw Errors.requestAlreadyProcessed();
 
     saveVillageHistory(req.villageId, { overview: req.overview, source: req.source });
-
+    historyRepository.updateOverviewRequestStatus("Approve");
   return historyRepository.deleteOverviewRequest(requestId);
 };
 
 const rejectOverviewRequest = (requestId) => {
     const req = historyRepository.getOverviewRequestById(requestId);
     if (!req) throw Errors.requestNotFound();
+    historyRepository.updateOverviewRequestStatus("Reject");
    return historyRepository.deleteOverviewRequest(requestId);
 };
 
@@ -152,7 +156,7 @@ const approveEventRequest = (requestId) => {
             source: req.source
         });
     }
-
+    historyRepository.updateEventRequestStatus("Approve");
    return historyRepository.deleteEventRequest(requestId);
 };
 
@@ -160,6 +164,7 @@ const rejectEventRequest = (requestId) => {
     const req = historyRepository.getEventRequestById(requestId);
     if (!req) throw Errors.requestNotFound();
     if (req.status !== 'PENDING') throw Errors.requestAlreadyProcessed();
+    historyRepository.updateEventRequestStatus("Reject");
     return historyRepository.deleteEventRequest(requestId);
 };
 
@@ -169,6 +174,7 @@ const approveOverviewDeletionRequest = (requestId) => {
     if (req.status !== 'PENDING') throw Errors.requestAlreadyProcessed();
 
     removeVillageHistory(req.villageId);
+    historyRepository.updateOverviewDeletionRequestStatus("Approve");
     return historyRepository.deleteOverviewDeletionRequest(requestId);
 };
 
@@ -176,6 +182,7 @@ const rejectOverviewDeletionRequest = (requestId) => {
     const req = historyRepository.getOverviewDeletionRequestById(requestId);
     if (!req) throw Errors.requestNotFound();
     if (req.status !== 'PENDING') throw Errors.requestAlreadyProcessed();
+    historyRepository.updateOverviewDeletionRequestStatus("Reject");
 
     return historyRepository.deleteOverviewDeletionRequest(requestId);
 };
@@ -186,6 +193,7 @@ const approveEventDeletionRequest = (requestId) => {
     if (req.status !== 'PENDING') throw Errors.requestAlreadyProcessed();
 
     removeHistoricalEvent(req.targetEventId);
+    historyRepository.updateEventDeletionRequestStatus("Approve");
     return historyRepository.deleteEventDeletionRequest(requestId);
 };
 
@@ -193,10 +201,36 @@ const rejectEventDeletionRequest = (requestId) => {
     const req = historyRepository.getEventDeletionRequestById(requestId);
     if (!req) throw Errors.requestNotFound();
     if (req.status !== 'PENDING') throw Errors.requestAlreadyProcessed();
-
+    historyRepository.updateEventDeletionRequestStatus("Reject");
     return historyRepository.deleteEventDeletionRequest(requestId);
 };
 
+
+const adminSaveVillageHistory = (villageId, data) => {
+    return saveVillageHistory(villageId, data);
+};
+
+const adminRemoveVillageHistory = (villageId) => {
+    const history = historyRepository.getVillageHistoryByVillageId(villageId);
+    if (!history) throw Errors.villageNotFound();
+    return removeVillageHistory(villageId);
+};
+
+const adminCreateHistoricalEvent = (villageId, data) => {
+    return addEventToVillage(villageId, data);
+};
+
+const adminUpdateHistoricalEvent = (eventId, data) => {
+    const event = historyRepository.getHistoricalEventById(eventId);
+    if (!event) throw Errors.requestNotFound();
+    return modifyHistoricalEvent(eventId, data);
+};
+
+const adminDeleteHistoricalEvent = (eventId) => {
+    const event = historyRepository.getHistoricalEventById(eventId);
+    if (!event) throw Errors.requestNotFound();
+    return removeHistoricalEvent(eventId);
+};
 
 module.exports = {
     getHistoryByVillage,
@@ -221,4 +255,9 @@ module.exports = {
     rejectOverviewDeletionRequest,
     approveEventDeletionRequest,
     rejectEventDeletionRequest,
+    adminSaveVillageHistory,
+    adminRemoveVillageHistory,
+    adminCreateHistoricalEvent,
+    adminUpdateHistoricalEvent,
+    adminDeleteHistoricalEvent,
 };

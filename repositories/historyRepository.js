@@ -31,7 +31,7 @@ const deleteVillageHistory = (villageId) => {
 };
 
 const getHistoricalEventsByVillageId = (villageId) => {
-    return db.select().from(historicalEvents).where(eq(historicalEvents.villageId, villageId)).all();
+    return db.select().from(historicalEvents).where(eq(historicalEvents.villageId, villageId)).orderBy(asc(historicalEvents.dateYear)).all()
 };
 
 const getHistoricalEventById = (eventId) => {
@@ -186,6 +186,7 @@ const deleteEventDeletionRequest = (id) =>
         .where(eq(historicalEventDeletionRequests.id, id))
         .returning()
         .get();
+
 
 module.exports = {
     getVillageHistoryByVillageId,

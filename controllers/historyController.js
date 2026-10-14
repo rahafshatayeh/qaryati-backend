@@ -176,6 +176,56 @@ const handleEventDeletionDecision = (req, res, next) => {
     }
 };
 
+const adminSaveHistoryController = (req, res, next) => {
+    try {
+        const { villageId } = req.params;
+        const result = historyService.adminSaveVillageHistory(villageId, req.body);
+        return res.status(200).json({ success: true, message: 'Village history saved successfully by admin', data: result });
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const adminDeleteHistoryController = (req, res, next) => {
+    try {
+        const { villageId } = req.params;
+        const result = historyService.adminRemoveVillageHistory(villageId);
+        return res.status(200).json({ success: true, message: 'Village history deleted successfully by admin', data: result });
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const adminAddEventController = (req, res, next) => {
+    try {
+        const { villageId } = req.params;
+        const result = historyService.adminCreateHistoricalEvent(villageId, req.body);
+        return res.status(201).json({ success: true, message: 'Historical event added successfully by admin', data: result });
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const adminUpdateEventController = (req, res, next) => {
+    try {
+        const { eventId } = req.params;
+        const result = historyService.adminUpdateHistoricalEvent(eventId, req.body);
+        return res.status(200).json({ success: true, message: 'Historical event updated successfully by admin', data: result });
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const adminDeleteEventController = (req, res, next) => {
+    try {
+        const { eventId } = req.params;
+        const result = historyService.adminDeleteHistoricalEvent(eventId);
+        return res.status(200).json({ success: true, message: 'Historical event deleted successfully by admin', data: result });
+    } catch (error) {
+        return next(error);
+    }
+};
+
 module.exports = {
     getVillageHistory,
     requestOverviewChange,
@@ -190,4 +240,9 @@ module.exports = {
     handleEventRequestDecision,
     handleOverviewDeletionDecision,
     handleEventDeletionDecision,
+    adminSaveHistoryController,
+    adminDeleteHistoryController,
+    adminAddEventController,
+    adminUpdateEventController,
+    adminDeleteEventController
 };
