@@ -1,21 +1,16 @@
 const villageLocationRepository = require('../repositories/villageLocationRepository');
 const villageRepository = require('../repositories/villageRepository');
+const { Errors } = require('../utils/AppError');
 
 const getVillageLocationByVillageId = (villageId) => {
     const village = villageRepository.getVillageById(villageId);
     if (!village) {
-        const error = new Error('Village not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_NOT_FOUND';
-        throw error;
+        throw Errors.villageNotFound();
     }
 
     const location = villageLocationRepository.getVillageLocationByVillageId(villageId);
     if (!location) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
 
     return {
@@ -28,10 +23,7 @@ const getVillageLocationByVillageId = (villageId) => {
 const getVillageLatitudeByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageLatitudeByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -43,10 +35,7 @@ const getVillageLatitudeByVillageId = (villageId) => {
 const getVillageLongitudeByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageLongitudeByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -58,10 +47,7 @@ const getVillageLongitudeByVillageId = (villageId) => {
 const getVillageLocationSummaryByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageLocationSummaryByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -73,10 +59,7 @@ const getVillageLocationSummaryByVillageId = (villageId) => {
 const getVillageCoordinatesByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageCoordinatesByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -88,10 +71,7 @@ const getVillageCoordinatesByVillageId = (villageId) => {
 const getVillageTerrainByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageTerrainByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -103,10 +83,7 @@ const getVillageTerrainByVillageId = (villageId) => {
 const getVillageAccessDescriptionByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageAccessDescriptionByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -118,10 +95,7 @@ const getVillageAccessDescriptionByVillageId = (villageId) => {
 const getVillageMeasurementsByVillageId = (villageId) => {
     const data = villageLocationRepository.getVillageMeasurementsByVillageId(villageId);
     if (!data) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
     return {
         success: true,
@@ -133,19 +107,13 @@ const getVillageMeasurementsByVillageId = (villageId) => {
 const createVillageLocation = (locationData) => {
     const village = villageRepository.getVillageById(locationData.villageId);
     if (!village) {
-        const error = new Error('Village not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_NOT_FOUND';
-        throw error;
+        throw Errors.villageNotFound();
     }
 
    
     const existingLocation = villageLocationRepository.getVillageLocationByVillageId(locationData.villageId);
     if (existingLocation) {
-        const error = new Error('Village location already exists for this village');
-        error.statusCode = 409;
-        error.errorCode = 'VILLAGE_LOCATION_ALREADY_EXISTS';
-        throw error;
+        throw Errors.villageLocationAlreadyExists();
     }
 
     const newLocation = villageLocationRepository.createVillageLocation(locationData);
@@ -159,10 +127,7 @@ const createVillageLocation = (locationData) => {
 const updateVillageLocationByVillageId = (villageId, locationData) => {
     const existing = villageLocationRepository.getVillageLocationByVillageId(villageId);
     if (!existing) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
 
     const updated = villageLocationRepository.updateVillageLocationByVillageId(villageId, locationData);
@@ -176,10 +141,7 @@ const updateVillageLocationByVillageId = (villageId, locationData) => {
 const deleteVillageLocationByVillageId = (villageId) => {
     const existing = villageLocationRepository.getVillageLocationByVillageId(villageId);
     if (!existing) {
-        const error = new Error('Village location not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.villageLocationNotFound();
     }
 
     villageLocationRepository.deleteVillageLocationByVillageId(villageId);

@@ -1,13 +1,11 @@
 const neighboringLocationRepository = require('../repositories/neighboringLocationRepository');
 const villageRepository = require('../repositories/villageRepository');
+const { Errors } = require('../utils/AppError');
 
 const getNeighboringLocationsByVillageId = (villageId) => {
     const village = villageRepository.getVillageById(villageId);
     if (!village) {
-        const error = new Error('Village not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_NOT_FOUND';
-        throw error;
+        throw Errors.villageNotFound();
     }
 
     const locations = neighboringLocationRepository.getNeighboringLocationsByVillageId(villageId);
@@ -21,10 +19,7 @@ const getNeighboringLocationsByVillageId = (villageId) => {
 const getNeighboringLocationById = (id) => {
     const location = neighboringLocationRepository.getNeighboringLocationById(id);
     if (!location) {
-        const error = new Error('Neighboring location not found');
-        error.statusCode = 404;
-        error.errorCode = 'NEIGHBORING_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.neighboringLocationNotFound();
     }
     return {
         success: true,
@@ -36,10 +31,7 @@ const getNeighboringLocationById = (id) => {
 const createNeighboringLocation = (locationData) => {
     const village = villageRepository.getVillageById(locationData.villageId);
     if (!village) {
-        const error = new Error('Village not found');
-        error.statusCode = 404;
-        error.errorCode = 'VILLAGE_NOT_FOUND';
-        throw error;
+        throw Errors.villageNotFound();
     }
 
     const newLocation = neighboringLocationRepository.createNeighboringLocation(locationData);
@@ -53,19 +45,13 @@ const createNeighboringLocation = (locationData) => {
 const updateNeighboringLocationById = (id, locationData) => {
     const existingLocation = neighboringLocationRepository.getNeighboringLocationById(id);
     if (!existingLocation) {
-        const error = new Error('Neighboring location not found');
-        error.statusCode = 404;
-        error.errorCode = 'NEIGHBORING_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.neighboringLocationNotFound();
     }
 
     if (locationData.villageId && locationData.villageId !== existingLocation.villageId) {
         const village = villageRepository.getVillageById(locationData.villageId);
         if (!village) {
-            const error = new Error('Village not found');
-            error.statusCode = 404;
-            error.errorCode = 'VILLAGE_NOT_FOUND';
-            throw error;
+            throw Errors.villageNotFound();
         }
     }
 
@@ -80,10 +66,7 @@ const updateNeighboringLocationById = (id, locationData) => {
 const deleteNeighboringLocationById = (id) => {
     const existingLocation = neighboringLocationRepository.getNeighboringLocationById(id);
     if (!existingLocation) {
-        const error = new Error('Neighboring location not found');
-        error.statusCode = 404;
-        error.errorCode = 'NEIGHBORING_LOCATION_NOT_FOUND';
-        throw error;
+        throw Errors.neighboringLocationNotFound();
     }
 
     neighboringLocationRepository.deleteNeighboringLocationById(id);

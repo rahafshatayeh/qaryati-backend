@@ -4,7 +4,7 @@ const villageRoutes = require('./routes/villageRoutes');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 require('dotenv').config();
-
+const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const historyRoutes = require('./routes/historyRoutes');
 const app = express();
 
@@ -19,6 +19,9 @@ const PORT = 3000;
 
 
 app.use('/api/v1/history', historyRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

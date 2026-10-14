@@ -1,19 +1,16 @@
 const bcrypt = require('bcryptjs');
 const userRepository = require('../repositories/userRepository');
+const { Errors } = require('../utils/AppError');
 
 const promoteUserToAdmin = (userId) => {
     const existingUser = userRepository.findUserById(userId);
 
     if (!existingUser) {
-        const error = new Error('User not found');
-        error.statusCode = 404;
-        throw error;
+        throw Errors.userNotFound();
     }
 
     if (existingUser.role === 'Admin') {
-        const error = new Error('User is already an Admin');
-        error.statusCode = 409;
-        throw error;
+        throw Errors.userAlreadyAdmin();
     }
 
     const user = userRepository.updateUserRole(userId, 'Admin');
@@ -30,17 +27,13 @@ const createAdmin = async ({ username, email, password }) => {
     const existingEmail = userRepository.findUserByEmail(email);
 
     if (existingEmail) {
-        const error = new Error('Email is already registered');
-        error.statusCode = 409;
-        throw error;
+        throw Errors.emailExists();
     }
 
     const existingUsername = userRepository.findUserByUsername(username);
 
     if (existingUsername) {
-        const error = new Error('Username is already taken');
-        error.statusCode = 409;
-        throw error;
+        throw Errors.usernameTaken();
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
