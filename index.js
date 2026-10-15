@@ -9,6 +9,7 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const historyRoutes = require('./routes/historyRoutes');
 const eventRoutes = require('./routes/eventRoutes');
 const landmarkRoutes = require('./routes/landmarkRoutes');
+const cultureRoutes = require('./routes/cultureRoutes');
 const app = express();
 
 app.use(express.json());
@@ -22,6 +23,7 @@ const PORT = 3000;
 app.use('/api/v1/events', eventRoutes);
 app.use('/api/v1/historyies', historyRoutes);
 app.use('/api/v1/landmarks', landmarkRoutes);
+app.use('/api/v1/cultures', cultureRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
