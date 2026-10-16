@@ -11,6 +11,7 @@ const eventRoutes = require('./routes/eventRoutes');
 const landmarkRoutes = require('./routes/landmarkRoutes');
 const cultureRoutes = require('./routes/cultureRoutes');
 const villageLocationRoutes = require('./routes/geographyRoutes');
+const agricultureRoutes = require('./routes/agricultureRoutes');
 const app = express();
 
 app.use(express.json());
@@ -26,7 +27,7 @@ app.use('/api/v1/historyies', historyRoutes);
 app.use('/api/v1/landmarks', landmarkRoutes);
 app.use('/api/v1/cultures', cultureRoutes);
 app.use('/api/v1', villageLocationRoutes); 
-
+app.use('/api/v1', agricultureRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

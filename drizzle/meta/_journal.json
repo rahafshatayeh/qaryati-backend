@@ -36,6 +36,13 @@
       "when": 1791979954382,
       "tag": "0004_nebulous_nekra",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1792161550637,
+      "tag": "0005_ambiguous_stryfe",
+      "breakpoints": true
     }
   ]
 }

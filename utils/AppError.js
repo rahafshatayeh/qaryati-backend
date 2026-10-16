@@ -40,6 +40,17 @@ const Errors = {
   villageNameNotFound: () => new AppError(404, 'VILLAGE_NAME_NOT_FOUND', 'Village name not found'),
   landmarkNotFound: () => new AppError(404, 'LANDMARK_NOT_FOUND', 'Landmark not found'),
   culturalNotFound: () => new AppError(404, 'CULTURAL_CHARACTERISTIC_NOT_FOUND', 'Cultural characteristic not found'),
+  cropNotFound: () =>
+  new AppError(404, 'CROP_NOT_FOUND', 'Crop not found'),
+
+cropAlreadyExists: () =>
+  new AppError(409, 'CROP_ALREADY_EXISTS', 'Crop already exists'),
+
+villageCropAlreadyExists: () =>
+  new AppError(409, 'VILLAGE_CROP_ALREADY_EXISTS', 'Crop is already linked to this village'),
+
+villageCropNotFound: () =>
+  new AppError(404, 'VILLAGE_CROP_NOT_FOUND', 'Crop is not linked to this village'),
 };
 
 module.exports = { AppError, Errors };

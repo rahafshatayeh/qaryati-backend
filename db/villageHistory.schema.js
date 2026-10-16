@@ -1,6 +1,6 @@
 const {sqliteTable, integer, text} = require("drizzle-orm/sqlite-core");
 const {sql} = require("drizzle-orm");
-
+const { villages, users } = require('./schema');
 const villageHistory = sqliteTable('village_history', {
     id: integer('id').primaryKey({ autoIncrement: true }),
 
