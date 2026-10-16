@@ -1,0 +1,47 @@
+const express = require('express');
+const validate = require('../middlewares/validate');
+const { createCropSchema } = require('../utils/agricultureValidation');
+const router = express.Router();
+
+const agricultureController = require('../controllers/agricultureController');
+const authenticate = require('../middlewares/authMiddleware');
+const authorizeRole = require('../middlewares/authorizeRole');
+
+router.get(
+    '/crops',
+    agricultureController.getAllCrops
+);
+
+router.get(
+    '/crops/:cropId',
+    agricultureController.getCropById
+);
+
+router.get(
+    '/villages/:villageId/crops',
+    agricultureController.getCropsByVillageId
+);
+
+router.post(
+    '/admin/crops',
+    authenticate,
+    authorizeRole('Admin'),
+    validate(createCropSchema),
+    agricultureController.createCrop
+);
+
+router.post(
+    '/admin/villages/:villageId/crops/:cropId',
+    authenticate,
+    authorizeRole('Admin'),
+    agricultureController.addCropToVillage
+);
+
+router.delete(
+    '/admin/villages/:villageId/crops/:cropId',
+    authenticate,
+    authorizeRole('Admin'),
+    agricultureController.removeCropFromVillage
+);
+
+module.exports = router;
