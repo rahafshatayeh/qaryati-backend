@@ -1,0 +1,76 @@
+const villageLocationService = require('../services/villageLocationService');
+const { Errors } = require('../utils/AppError');
+const { villageIdSchema } = require('../utils/villageValidation');
+
+const parseVillageId = (req) => {
+    const result = villageIdSchema.safeParse(req.params.villageId);
+
+    if (!result.success) {
+        throw Errors.invalidInput('Invalid village ID', result.error.issues);
+    }
+
+    return result.data;
+};
+
+// Shared handler for all read endpoints that only need the village id
+const getByVillageId = (serviceFn) => (req, res, next) => {
+    try {
+        const villageId = parseVillageId(req);
+        return res.status(200).json(serviceFn(villageId));
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const getVillageLocation = getByVillageId(villageLocationService.getVillageLocationByVillageId);
+const getVillageLatitude = getByVillageId(villageLocationService.getVillageLatitudeByVillageId);
+const getVillageLongitude = getByVillageId(villageLocationService.getVillageLongitudeByVillageId);
+const getVillageLocationSummary = getByVillageId(villageLocationService.getVillageLocationSummaryByVillageId);
+const getVillageCoordinates = getByVillageId(villageLocationService.getVillageCoordinatesByVillageId);
+const getVillageTerrain = getByVillageId(villageLocationService.getVillageTerrainByVillageId);
+const getVillageAccessDescription = getByVillageId(villageLocationService.getVillageAccessDescriptionByVillageId);
+const getVillageMeasurements = getByVillageId(villageLocationService.getVillageMeasurementsByVillageId);
+
+const createVillageLocation = (req, res, next) => {
+    try {
+        const villageId = parseVillageId(req);
+        const result = villageLocationService.createVillageLocation({ ...req.body, villageId });
+        return res.status(201).json(result);
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const updateVillageLocation = (req, res, next) => {
+    try {
+        const villageId = parseVillageId(req);
+        const result = villageLocationService.updateVillageLocationByVillageId(villageId, req.body);
+        return res.status(200).json(result);
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const deleteVillageLocation = (req, res, next) => {
+    try {
+        const villageId = parseVillageId(req);
+        const result = villageLocationService.deleteVillageLocationByVillageId(villageId);
+        return res.status(200).json(result);
+    } catch (error) {
+        return next(error);
+    }
+};
+
+module.exports = {
+    getVillageLocation,
+    getVillageLatitude,
+    getVillageLongitude,
+    getVillageLocationSummary,
+    getVillageCoordinates,
+    getVillageTerrain,
+    getVillageAccessDescription,
+    getVillageMeasurements,
+    createVillageLocation,
+    updateVillageLocation,
+    deleteVillageLocation,
+};
