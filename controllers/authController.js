@@ -24,9 +24,6 @@ const register = async (req, res, next) => {
 const login = async (req, res, next) => {
     try {
         const userAndToken = await authService.loginUser(req.body);
-
-
-
         return res.status(200).json({
             message: 'Login successful',
             token: userAndToken.token,
