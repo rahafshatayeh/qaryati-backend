@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const userRepository = require('../repositories/userRepository');
 const { Errors } = require('../utils/AppError');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const registerUser = async ({ username, email, password }) => {
     const existingEmail = userRepository.findUserByEmail(email);
@@ -29,7 +29,7 @@ const registerUser = async ({ username, email, password }) => {
 };
 
 const loginUser = async ({ emailOrUsername, password }) => {
-    const user = userRepository.findUserByEmailOrUsername(emailOrUsername);
+    const user = await userRepository.findUserByEmailOrUsername(emailOrUsername);
 
     if (!user) {
         throw Errors.invalidCredentials();
@@ -40,11 +40,7 @@ const loginUser = async ({ emailOrUsername, password }) => {
     if (!isPasswordValid) {
         throw Errors.invalidCredentials();
     }
-const token = jwt.sign(
-        { userId: user.id, role: user.role }, 
-        JWT_SECRET, 
-        { expiresIn: '24h' }
-    );
+        const token = jwt.sign({ userId: user.id, role: user.role }, JWT_SECRET, { expiresIn: '24h' });
 
     
     return { user, token };

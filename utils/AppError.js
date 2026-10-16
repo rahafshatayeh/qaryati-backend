@@ -38,7 +38,8 @@ const Errors = {
   villageLocationAlreadyExists: () => new AppError(409, 'VILLAGE_LOCATION_ALREADY_EXISTS', 'Village location already exists for this village'),
   neighboringLocationNotFound: () => new AppError(404, 'NEIGHBORING_LOCATION_NOT_FOUND', 'Neighboring location not found'),
   villageNameNotFound: () => new AppError(404, 'VILLAGE_NAME_NOT_FOUND', 'Village name not found'),
-
+  landmarkNotFound: () => new AppError(404, 'LANDMARK_NOT_FOUND', 'Landmark not found'),
+  culturalNotFound: () => new AppError(404, 'CULTURAL_CHARACTERISTIC_NOT_FOUND', 'Cultural characteristic not found'),
 };
 
 module.exports = { AppError, Errors };
