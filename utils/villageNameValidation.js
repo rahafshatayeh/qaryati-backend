@@ -1,7 +1,7 @@
-
 const { z } = require('zod');
+
 const villageNameSchema = z.object({
-    name: z.string().trim().min(1, 'Name is required').max(30, 'Name must be at most 30 characters'),
+    name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be at most 100 characters'),
 
     type: z.enum([
         'historical',

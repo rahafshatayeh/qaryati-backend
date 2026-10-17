@@ -1,4 +1,3 @@
-
 const { z } = require('zod');
 
 const registerSchema = z.object({
@@ -24,31 +23,29 @@ const loginSchema = z.object({
     password: z.string().min(1, 'Password is required'),
 });
 
+const changePasswordSchema = z.object({
+    currentPassword: z
+        .string()
+        .min(1, 'Current password is required')
+        .max(72, 'Current password is too long'),
 
+    newPassword: z
+        .string()
+        .min(8, 'New password must be at least 8 characters')
+        .max(72, 'New password is too long'),
+});
 
-const changePasswordSchema = z
-    .object({
-        currentPassword: z
-            .string()
-            .min(1, 'Current password is required')
-            .max(72, 'Current password is too long'),
+const userIdSchema = z.coerce
+    .number()
+    .int('User id must be an integer')
+    .positive('User id must be a positive number');
 
-        newPassword: z
-            .string()
-            .min(8, 'New password must be at least 8 characters')
-            .max(72, 'New password is too long'),
-    });
-
-
-const userIdSchema = z.coerce.number().int().positive();
-
-
+const userIdParamsSchema = z.object({ userId: userIdSchema });
 
 module.exports = {
     registerSchema,
     loginSchema,
-    userIdSchema,
     changePasswordSchema,
+    userIdSchema,
+    userIdParamsSchema,
 };
-
-

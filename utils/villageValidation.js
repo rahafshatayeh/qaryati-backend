@@ -1,17 +1,21 @@
 const { z } = require('zod');
 
+const requiredText = (label, max) =>
+    z.string().trim().min(1, `${label} is required`).max(max, `${label} must be at most ${max} characters`);
+
+const optionalText = (label, max) =>
+    z.string().trim().max(max, `${label} must be at most ${max} characters`).optional();
+
+const startsWithLetterOrDigit = /^[\p{L}\p{N}]/u;
+
 const villageSchema = z.object({
-    currentName: z.string().min(1, 'Current name is required'),
-
-    englishName: z.string().optional(),
-
-    governorate: z.string().min(1, 'Governorate is required'),
-
-    municipality: z.string().optional(),
-
-    nameMeaning: z.string().optional(),
-
-    nameOrigin: z.string().optional(),
+    currentName: requiredText('Current name', 100)
+        .regex(startsWithLetterOrDigit, 'Current name must start with a letter or digit'),
+    englishName: optionalText('English name', 100),
+    governorate: requiredText('Governorate', 50),
+    municipality: optionalText('Municipality', 100),
+    nameMeaning: optionalText('Name meaning', 1000),
+    nameOrigin: optionalText('Name origin', 1000),
 });
 
 const villageIdSchema = z.coerce
@@ -19,30 +23,37 @@ const villageIdSchema = z.coerce
     .int('Village id must be an integer')
     .positive('Village id must be a positive number');
 
+const nameIdSchema = z.coerce
+    .number()
+    .int('Name id must be an integer')
+    .positive('Name id must be a positive number');
 
-const paginationSchema = z.object({
-    page: z.coerce.number().int('Page must be an integer').positive('Page must be a positive number'),
+// Path params
+const villageIdParamsSchema = z.object({ id: villageIdSchema });
+const villageParentParamsSchema = z.object({ villageId: villageIdSchema });
+const villageNameParamsSchema = z.object({ villageId: villageIdSchema, nameId: nameIdSchema });
+
+// Query params for GET /villages
+const listVillagesQuerySchema = z.object({
+    page: z.coerce.number().int('Page must be an integer').positive('Page must be a positive number').default(1),
     limit: z.coerce
         .number()
         .int('Limit must be an integer')
         .positive('Limit must be a positive number')
-        .max(100, 'Limit must be at most 100'),
-});
-
-const sortingSchema = z.object({
+        .max(100, 'Limit must be at most 100')
+        .default(10),
+    search: z.string().trim().max(100, 'Search must be at most 100 characters').default(''),
     sortBy: z.enum(['currentName', 'englishName', 'governorate']).default('currentName'),
     order: z.enum(['asc', 'desc']).default('asc'),
-});
-
-const filteringSchema = z.object({
-    governorate: z.string().max(25, 'Governorate filter must be at most 25 characters').optional(),
-    municipality: z.string().max(25, 'Municipality filter must be at most 25 characters').optional(),
+    governorate: z.string().trim().max(50, 'Governorate filter must be at most 50 characters').optional(),
+    municipality: z.string().trim().max(100, 'Municipality filter must be at most 100 characters').optional(),
 });
 
 module.exports = {
     villageSchema,
     villageIdSchema,
-    paginationSchema,
-    sortingSchema,
-    filteringSchema,
+    villageIdParamsSchema,
+    villageParentParamsSchema,
+    villageNameParamsSchema,
+    listVillagesQuerySchema,
 };

@@ -43,6 +43,13 @@
       "when": 1792161550637,
       "tag": "0005_ambiguous_stryfe",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1792265290714,
+      "tag": "0006_sudden_ikaris",
+      "breakpoints": true
     }
   ]
 }
