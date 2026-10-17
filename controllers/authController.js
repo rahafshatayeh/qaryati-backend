@@ -1,6 +1,5 @@
 
 const authService = require('../services/userService');
-const jwt = require('jsonwebtoken');
 
 const register = async (req, res, next) => {
     try {

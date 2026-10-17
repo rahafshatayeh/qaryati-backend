@@ -1,14 +1,14 @@
 const { AppError } = require('../utils/AppError');
 
-const validate = (schema) => (req, res, next) => {
-    const result = schema.safeParse(req.body);
+const validateQuery = (schema) => (req, res, next) => {
+    const result = schema.safeParse(req.query);
 
     if (!result.success) {
         return next(
             new AppError(
                 400,
                 'VALIDATION_FAILED',
-                'Validation failed',
+                'Invalid query parameters',
                 result.error.issues.map((issue) => ({
                     field: issue.path.join('.'),
                     message: issue.message,
@@ -17,8 +17,8 @@ const validate = (schema) => (req, res, next) => {
         );
     }
 
-    req.body = result.data;
+    req.validated = { ...req.validated, query: result.data };
     next();
 };
 
-module.exports = validate;
+module.exports = validateQuery;
