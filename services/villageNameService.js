@@ -1,4 +1,3 @@
-
 const villageNameRepository = require('../repositories/villageNameRepository');
 
 const getNamesByVillageId = (villageId) => {
@@ -9,16 +8,16 @@ const getVillageNameById = (id) => {
     return villageNameRepository.getVillageNameById(id);
 };
 
-const createVillageName = (nameData) => {
-    return villageNameRepository.createVillageName(nameData);
+const createVillageName = (nameData, adminId) => {
+    return villageNameRepository.createVillageName(nameData, adminId);
 };
 
-const updateVillageName = (id, nameData) => {
-    return villageNameRepository.updateVillageName(id, nameData);
+const updateVillageName = (id, nameData, adminId) => {
+    return villageNameRepository.updateVillageName(id, nameData, adminId);
 };
 
-const deleteVillageName = (id) => {
-    return villageNameRepository.deleteVillageName(id);
+const deleteVillageName = (id, adminId) => {
+    return villageNameRepository.deleteVillageName(id, adminId);
 };
 
 module.exports = {

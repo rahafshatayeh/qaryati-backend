@@ -22,8 +22,7 @@ const createVillageName = (req, res, next) => {
         return next(Errors.villageNotFound());
     }
 
-    const newName = villageNameService.createVillageName({ villageId, ...req.body });
-
+    const newName = villageNameService.createVillageName({ villageId, ...req.body }, req.user.userId);
     res.status(201).json({
         message: 'Village name created successfully',
         data: newName,
@@ -42,8 +41,7 @@ const updateVillageName = (req, res, next) => {
         return next(Errors.villageNameNotFound());
     }
 
-    const updatedName = villageNameService.updateVillageName(nameId, req.body);
-
+    const updatedName = villageNameService.updateVillageName(nameId, req.body, req.user.userId);
     res.status(200).json({
         message: 'Village name updated successfully',
         data: updatedName,
@@ -62,7 +60,7 @@ const deleteVillageName = (req, res, next) => {
         return next(Errors.villageNameNotFound());
     }
 
-    villageNameService.deleteVillageName(nameId);
+    villageNameService.deleteVillageName(nameId, req.user.userId);
 
     res.status(200).json({ message: 'Village name deleted successfully' });
 };

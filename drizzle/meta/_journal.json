@@ -50,6 +50,27 @@
       "when": 1792265290714,
       "tag": "0006_sudden_ikaris",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1792340678998,
+      "tag": "0007_dusty_namorita",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1792342947386,
+      "tag": "0008_small_lily_hollister",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1792343206057,
+      "tag": "0009_dark_arachne",
+      "breakpoints": true
     }
   ]
 }
