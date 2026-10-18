@@ -38,8 +38,8 @@ const villageNames = sqliteTable(
       id: integer('id').primaryKey({ autoIncrement: true }),
 
       villageId: integer('village_id')
-          .notNull()
-          .references(() => villages.id),
+            .notNull()
+            .references(() => villages.id, { onDelete: 'cascade' }),
 
       name: text('name').notNull(),
 
@@ -84,8 +84,118 @@ const users = sqliteTable('users', {
       .default(sql`(unixepoch())`),
 });
 
+
+
+const villageRequests = sqliteTable('village_requests', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+
+    action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+    villageId: integer('village_id').references(() => villages.id, { onDelete: 'cascade' }),
+
+    currentName: text('current_name'),
+    englishName: text('english_name'),
+    governorate: text('governorate'),
+    municipality: text('municipality'),
+    nameMeaning: text('name_meaning'),
+    nameOrigin: text('name_origin'),
+
+    requestedBy: integer('requested_by')
+        .notNull()
+        .references(() => users.id),
+
+    createdAt: integer('created_at', { mode: 'timestamp' })
+        .notNull()
+        .default(sql`(unixepoch())`),
+});
+
+const villageRequestHistory = sqliteTable('village_request_history', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+
+    action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+    villageId: integer('village_id'),
+
+    decision: text('decision', { enum: ['approved', 'rejected'] }).notNull(),
+
+    requestedData: text('requested_data', { mode: 'json' }),
+
+    previousData: text('previous_data', { mode: 'json' }),
+
+    requestedBy: integer('requested_by')
+        .notNull()
+        .references(() => users.id),
+    requestedAt: integer('requested_at', { mode: 'timestamp' }).notNull(),
+
+    reviewedBy: integer('reviewed_by')
+        .notNull()
+        .references(() => users.id),
+    reviewNote: text('review_note'),
+    reviewedAt: integer('reviewed_at', { mode: 'timestamp' })
+        .notNull()
+        .default(sql`(unixepoch())`),
+});
+
+
+const villageNameRequests = sqliteTable('village_name_requests', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+
+    action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+    villageId: integer('village_id')
+        .notNull()
+        .references(() => villages.id, { onDelete: 'cascade' }),
+
+    villageNameId: integer('village_name_id').references(() => villageNames.id, {
+        onDelete: 'cascade',
+    }),
+
+    name: text('name'),
+    type: text('type'),
+    source: text('source'),
+
+    requestedBy: integer('requested_by')
+        .notNull()
+        .references(() => users.id),
+
+    createdAt: integer('created_at', { mode: 'timestamp' })
+        .notNull()
+        .default(sql`(unixepoch())`),
+});
+
+const villageNameRequestHistory = sqliteTable('village_name_request_history', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+
+    action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+    villageId: integer('village_id').notNull(),
+    villageNameId: integer('village_name_id'),
+
+    decision: text('decision', { enum: ['approved', 'rejected'] }).notNull(),
+
+    requestedData: text('requested_data', { mode: 'json' }),
+    previousData: text('previous_data', { mode: 'json' }),
+
+    requestedBy: integer('requested_by')
+        .notNull()
+        .references(() => users.id),
+    requestedAt: integer('requested_at', { mode: 'timestamp' }).notNull(),
+
+    reviewedBy: integer('reviewed_by')
+        .notNull()
+        .references(() => users.id),
+    reviewNote: text('review_note'),
+    reviewedAt: integer('reviewed_at', { mode: 'timestamp' })
+        .notNull()
+        .default(sql`(unixepoch())`),
+});
+
 module.exports = {
-  villages,
-  villageNames,
-  users,
+    villages,
+    villageNames,
+    users,
+    villageRequests,
+    villageRequestHistory,
+    villageNameRequests,
+    villageNameRequestHistory,
 };

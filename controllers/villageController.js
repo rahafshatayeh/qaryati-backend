@@ -39,14 +39,14 @@ const getVillageById = (req, res, next) => {
 };
 
 const createVillage = (req, res) => {
-    const village = villageService.createVillage(req.body);
+    const village = villageService.createVillage(req.body, req.user.userId);
     res.status(201).json(village);
 };
 
 const updateVillage = (req, res, next) => {
     const { id } = req.validated.params;
 
-    const village = villageService.updateVillage(id, req.body);
+    const village = villageService.updateVillage(id, req.body, req.user.userId);
     if (!village) return next(Errors.villageNotFound());
 
     res.status(200).json(village);
@@ -55,7 +55,7 @@ const updateVillage = (req, res, next) => {
 const deleteVillage = (req, res, next) => {
     const { id } = req.validated.params;
 
-    const village = villageService.deleteVillage(id);
+    const village = villageService.deleteVillage(id, req.user.userId);
     if (!village) return next(Errors.villageNotFound());
 
     res.status(200).json({ message: 'Village deleted successfully' });

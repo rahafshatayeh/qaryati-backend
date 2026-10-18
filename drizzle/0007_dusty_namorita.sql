@@ -1,0 +1,40 @@
+CREATE TABLE `village_requests` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`action` text NOT NULL,
+	`village_id` integer,
+	`current_name` text,
+	`english_name` text,
+	`governorate` text,
+	`municipality` text,
+	`name_meaning` text,
+	`name_origin` text,
+	`status` text DEFAULT 'pending' NOT NULL,
+	`requested_by` integer NOT NULL,
+	`reviewed_by` integer,
+	`review_note` text,
+	`created_at` integer DEFAULT (unixepoch()) NOT NULL,
+	`reviewed_at` integer,
+	FOREIGN KEY (`village_id`) REFERENCES `villages`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`requested_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`reviewed_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+CREATE TABLE `village_name_requests` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`action` text NOT NULL,
+	`village_id` integer NOT NULL,
+	`village_name_id` integer,
+	`name` text,
+	`type` text,
+	`source` text,
+	`status` text DEFAULT 'pending' NOT NULL,
+	`requested_by` integer NOT NULL,
+	`reviewed_by` integer,
+	`review_note` text,
+	`created_at` integer DEFAULT (unixepoch()) NOT NULL,
+	`reviewed_at` integer,
+	FOREIGN KEY (`village_id`) REFERENCES `villages`(`id`) ON UPDATE no action ON DELETE cascade,
+	FOREIGN KEY (`village_name_id`) REFERENCES `village_names`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`requested_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`reviewed_by`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE no action
+);

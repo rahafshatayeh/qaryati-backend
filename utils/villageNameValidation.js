@@ -7,7 +7,6 @@ const villageNameSchema = z.object({
         'historical',
         'alternative',
         'transliteration',
-        'former',
     ]),
 
     source: z.string().trim().max(250, 'Source must be at most 250 characters').optional(),

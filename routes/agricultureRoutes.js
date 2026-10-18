@@ -1,5 +1,5 @@
 const express = require('express');
-const validate = require('../middlewares/validateBody');
+const validateBody = require('../middlewares/validateBody');
 const { createCropSchema } = require('../utils/agricultureValidation');
 const router = express.Router();
 
@@ -26,7 +26,7 @@ router.post(
     '/admin/crops',
     authenticate,
     authorizeRole('Admin'),
-    validate(createCropSchema),
+    validateBody(createCropSchema),
     agricultureController.createCrop
 );
 

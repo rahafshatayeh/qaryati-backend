@@ -12,6 +12,9 @@ const landmarkRoutes = require('./routes/landmarkRoutes');
 const cultureRoutes = require('./routes/cultureRoutes');
 const villageLocationRoutes = require('./routes/geographyRoutes');
 const agricultureRoutes = require('./routes/agricultureRoutes');
+const villageRequestRoutes = require('./routes/villageRequestRoutes');
+const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
+
 const app = express();
 
 app.use(express.json());
@@ -19,6 +22,8 @@ app.use(express.json());
 app.use('/api/v1/villages', villageRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/village-requests', villageRequestRoutes);
+app.use('/api/v1/village-name-requests', villageNameRequestRoutes);
 
 const PORT = 3000;
 

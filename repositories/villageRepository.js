@@ -1,6 +1,6 @@
 const { eq, like, or, and, asc, desc, count, inArray } = require('drizzle-orm');
 const { db } = require('../db');
-const { villages, villageNames } = require('../db/schema');
+const { villages, villageNames, villageRequestHistory } = require('../db/schema');
 
 const buildConditions = ({ search, governorate, municipality }) => {
     const conditions = [];
@@ -56,21 +56,80 @@ const getVillageById = (id) => {
     return db.select().from(villages).where(eq(villages.id, id)).get();
 };
 
-const createVillage = (villageData) => {
-    return db.insert(villages).values(villageData).returning().get();
+const logDirectChange = (tx, { action, villageId, requestedData, previousData, adminId }) => {
+    const now = new Date();
+
+    tx.insert(villageRequestHistory)
+        .values({
+            action,
+            villageId,
+            decision: 'approved',
+            requestedData: requestedData ?? null,
+            previousData: previousData ?? null,
+            requestedBy: adminId,
+            requestedAt: now,
+            reviewedBy: adminId,
+            reviewNote: 'Direct admin change',
+            reviewedAt: now,
+        })
+        .run();
 };
 
-const updateVillage = (id, villageData) => {
-    return db
-        .update(villages)
-        .set({ ...villageData, updatedAt: new Date() })
-        .where(eq(villages.id, id))
-        .returning()
-        .get();
+const createVillage = (villageData, adminId) => {
+    return db.transaction((tx) => {
+        const village = tx.insert(villages).values(villageData).returning().get();
+
+        logDirectChange(tx, {
+            action: 'create',
+            villageId: village.id,
+            requestedData: villageData,
+            adminId,
+        });
+
+        return village;
+    });
 };
 
-const deleteVillage = (id) => {
-    return db.delete(villages).where(eq(villages.id, id)).returning().get();
+const updateVillage = (id, villageData, adminId) => {
+    return db.transaction((tx) => {
+        const previous = tx.select().from(villages).where(eq(villages.id, id)).get();
+        if (!previous) return undefined;
+
+        const village = tx
+            .update(villages)
+            .set({ ...villageData, updatedAt: new Date() })
+            .where(eq(villages.id, id))
+            .returning()
+            .get();
+
+        logDirectChange(tx, {
+            action: 'update',
+            villageId: id,
+            requestedData: villageData,
+            previousData: previous,
+            adminId,
+        });
+
+        return village;
+    });
+};
+
+const deleteVillage = (id, adminId) => {
+    return db.transaction((tx) => {
+        const previous = tx.select().from(villages).where(eq(villages.id, id)).get();
+        if (!previous) return undefined;
+
+        tx.delete(villages).where(eq(villages.id, id)).run();
+
+        logDirectChange(tx, {
+            action: 'delete',
+            villageId: id,
+            previousData: previous,
+            adminId,
+        });
+
+        return previous;
+    });
 };
 
 module.exports = {

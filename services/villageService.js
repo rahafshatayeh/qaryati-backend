@@ -13,16 +13,16 @@ const getVillageById = (id) => {
     return villageRepository.getVillageById(id);
 };
 
-const createVillage = (villageData) => {
-    return villageRepository.createVillage(villageData);
+const createVillage = (villageData, adminId) => {
+    return villageRepository.createVillage(villageData, adminId);
 };
 
-const updateVillage = (id, villageData) => {
-    return villageRepository.updateVillage(id, villageData);
+const updateVillage = (id, villageData, adminId) => {
+    return villageRepository.updateVillage(id, villageData, adminId);
 };
 
-const deleteVillage = (id) => {
-    return villageRepository.deleteVillage(id);
+const deleteVillage = (id, adminId) => {
+    return villageRepository.deleteVillage(id, adminId);
 };
 
 module.exports = {
