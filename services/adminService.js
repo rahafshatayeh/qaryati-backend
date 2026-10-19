@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const userRepository = require('../repositories/userRepository');
 const { Errors } = require('../utils/AppError');
+const { bcryptRounds } = require('../config');
 
 const promoteUserToAdmin = (userId) => {
     const existingUser = userRepository.findUserById(userId);
@@ -36,7 +37,7 @@ const createAdmin = async ({ username, email, password }) => {
         throw Errors.usernameTaken();
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, bcryptRounds);
 
     const admin = userRepository.createUser({
         username,

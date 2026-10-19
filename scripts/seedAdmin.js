@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const bcrypt = require('bcryptjs');
+const { bcryptRounds } = require('../config');
 const userRepository = require('../repositories/userRepository');
 const { registerSchema } = require('../utils/authValidation');
 
@@ -32,7 +33,7 @@ const seedAdmin = async () => {
         return;
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, bcryptRounds);
 
     userRepository.createUser({ username, email, passwordHash, role: 'Admin' });
 
