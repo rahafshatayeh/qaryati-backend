@@ -104,19 +104,18 @@ const getVillageMeasurementsByVillageId = (villageId) => {
     };
 };
 
-const createVillageLocation = (locationData) => {
+const createVillageLocation = (locationData, adminId) => {
     const village = villageRepository.getVillageById(locationData.villageId);
     if (!village) {
         throw Errors.villageNotFound();
     }
 
-   
     const existingLocation = villageLocationRepository.getVillageLocationByVillageId(locationData.villageId);
     if (existingLocation) {
         throw Errors.villageLocationAlreadyExists();
     }
 
-    const newLocation = villageLocationRepository.createVillageLocation(locationData);
+    const newLocation = villageLocationRepository.createVillageLocation(locationData, adminId);
     return {
         success: true,
         message: 'Village location created successfully',
@@ -124,13 +123,13 @@ const createVillageLocation = (locationData) => {
     };
 };
 
-const updateVillageLocationByVillageId = (villageId, locationData) => {
+const updateVillageLocationByVillageId = (villageId, locationData, adminId) => {
     const existing = villageLocationRepository.getVillageLocationByVillageId(villageId);
     if (!existing) {
         throw Errors.villageLocationNotFound();
     }
 
-    const updated = villageLocationRepository.updateVillageLocationByVillageId(villageId, locationData);
+    const updated = villageLocationRepository.updateVillageLocationByVillageId(villageId, locationData, adminId);
     return {
         success: true,
         message: 'Village location updated successfully',
@@ -138,13 +137,13 @@ const updateVillageLocationByVillageId = (villageId, locationData) => {
     };
 };
 
-const deleteVillageLocationByVillageId = (villageId) => {
+const deleteVillageLocationByVillageId = (villageId, adminId) => {
     const existing = villageLocationRepository.getVillageLocationByVillageId(villageId);
     if (!existing) {
         throw Errors.villageLocationNotFound();
     }
 
-    villageLocationRepository.deleteVillageLocationByVillageId(villageId);
+    villageLocationRepository.deleteVillageLocationByVillageId(villageId, adminId);
     return {
         success: true,
         message: 'Village location deleted successfully',
