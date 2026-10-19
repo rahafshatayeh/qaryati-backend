@@ -2,8 +2,7 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const userRepository = require('../repositories/userRepository');
 const { Errors } = require('../utils/AppError');
-
-const JWT_SECRET = process.env.JWT_SECRET;
+const { jwtSecret, jwtExpiresIn, bcryptRounds } = require('../config');
 
 const registerUser = async ({ username, email, password }) => {
     const existingEmail = userRepository.findUserByEmail(email);
@@ -18,7 +17,7 @@ const registerUser = async ({ username, email, password }) => {
         throw Errors.usernameTaken();
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, bcryptRounds);
 
     return userRepository.createUser({
         username,
@@ -29,7 +28,7 @@ const registerUser = async ({ username, email, password }) => {
 };
 
 const loginUser = async ({ emailOrUsername, password }) => {
-    const user = await userRepository.findUserByEmailOrUsername(emailOrUsername);
+    const user = userRepository.findUserByEmailOrUsername(emailOrUsername);
 
     if (!user) {
         throw Errors.invalidCredentials();
@@ -40,13 +39,13 @@ const loginUser = async ({ emailOrUsername, password }) => {
     if (!isPasswordValid) {
         throw Errors.invalidCredentials();
     }
-        const token = jwt.sign({ userId: user.id, role: user.role }, JWT_SECRET, { expiresIn: '24h' });
 
-    
+    const token = jwt.sign({ userId: user.id, role: user.role }, jwtSecret, {
+        expiresIn: jwtExpiresIn,
+    });
+
     return { user, token };
 };
-
-
 
 const changeUserPassword = async ({ userId, currentPassword, newPassword }) => {
     const user = userRepository.findUserById(userId);
@@ -55,10 +54,7 @@ const changeUserPassword = async ({ userId, currentPassword, newPassword }) => {
         throw Errors.userNotFound();
     }
 
-    const isCurrentPasswordValid = await bcrypt.compare(
-        currentPassword,
-        user.passwordHash
-    );
+    const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.passwordHash);
 
     if (!isCurrentPasswordValid) {
         throw Errors.currentPasswordIncorrect();
@@ -68,13 +64,12 @@ const changeUserPassword = async ({ userId, currentPassword, newPassword }) => {
         throw Errors.samePassword();
     }
 
-    const newPasswordHash = await bcrypt.hash(newPassword, 10);
+    const newPasswordHash = await bcrypt.hash(newPassword, bcryptRounds);
 
     userRepository.updateUserPassword(userId, newPasswordHash);
 
     return { message: 'Password changed successfully' };
 };
-
 
 module.exports = {
     registerUser,

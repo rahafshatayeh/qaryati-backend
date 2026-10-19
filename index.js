@@ -1,4 +1,4 @@
-require('dotenv').config();
+const config = require('./config');
 
 const express = require('express');
 
@@ -14,10 +14,13 @@ const villageLocationRoutes = require('./routes/geographyRoutes');
 const agricultureRoutes = require('./routes/agricultureRoutes');
 const villageRequestRoutes = require('./routes/villageRequestRoutes');
 const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
+const cors = require('cors');
+const { apiLimiter } = require('./middlewares/rateLimiter');
 
 const app = express();
-
+app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json());
+app.use('/api', apiLimiter);
 
 app.use('/api/v1/villages', villageRoutes);
 app.use('/api/v1/auth', authRoutes);
@@ -36,6 +39,4 @@ app.use('/api/v1', agricultureRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+app.listen(config.port, () => console.log(`Server is running on port ${config.port}`));
