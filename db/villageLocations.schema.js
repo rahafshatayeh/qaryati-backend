@@ -1,6 +1,6 @@
 const { sqliteTable, integer, text, real } = require('drizzle-orm/sqlite-core');
 const { sql } = require('drizzle-orm');
-const { villages } = require('./schema');
+const { villages, users } = require('./schema');
 
 const villageLocations = sqliteTable('village_locations', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -9,6 +9,7 @@ const villageLocations = sqliteTable('village_locations', {
       .notNull()
       .unique()
       .references(() => villages.id, { onDelete: 'cascade' }),
+
   latitude: real('latitude').notNull(),
 
   longitude: real('longitude').notNull(),
@@ -36,8 +37,6 @@ const villageLocations = sqliteTable('village_locations', {
       .default(sql`(unixepoch())`),
 });
 
-
-
 const neighboringLocations = sqliteTable('neighboring_locations', {
   id: integer('id').primaryKey({ autoIncrement: true }),
 
@@ -61,8 +60,69 @@ const neighboringLocations = sqliteTable('neighboring_locations', {
   createdAt: integer('created_at', { mode: 'timestamp' })
     .notNull()
     .default(sql`(unixepoch())`),
-    updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`),
+
+  updatedAt: integer('updated_at', { mode: 'timestamp' })
+    .notNull()
+    .default(sql`(unixepoch())`),
 });
 
+const villageLocationRequests = sqliteTable('village_location_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
 
-module.exports = { villageLocations, neighboringLocations };
+  action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
+  latitude: real('latitude'),
+  longitude: real('longitude'),
+  coordinatesSource: text('coordinates_source'),
+  locationSummary: text('location_summary'),
+  terrain: text('terrain'),
+  accessDescription: text('access_description'),
+  elevationMeters: real('elevation_meters'),
+  landAreaDunums: real('land_area_dunums'),
+  measurementsSource: text('measurements_source'),
+
+  requestedBy: integer('requested_by')
+      .notNull()
+      .references(() => users.id),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
+const villageLocationHistory = sqliteTable('village_location_history', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+
+  action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+  villageId: integer('village_id').notNull(), // بدون FK عشان السجل يضل بعد الحذف
+
+  decision: text('decision', { enum: ['approved', 'rejected'] }).notNull(),
+
+  requestedData: text('requested_data', { mode: 'json' }),
+  previousData: text('previous_data', { mode: 'json' }),
+
+  requestedBy: integer('requested_by')
+      .notNull()
+      .references(() => users.id),
+  requestedAt: integer('requested_at', { mode: 'timestamp' }).notNull(),
+
+  reviewedBy: integer('reviewed_by')
+      .notNull()
+      .references(() => users.id),
+  reviewNote: text('review_note'),
+  reviewedAt: integer('reviewed_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
+module.exports = {
+  villageLocations,
+  neighboringLocations,
+  villageLocationRequests,
+  villageLocationHistory,
+};

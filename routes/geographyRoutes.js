@@ -3,7 +3,11 @@ const villageLocationController = require('../controllers/villageLocationControl
 const neighboringLocationController = require('../controllers/neighboringLocationController');
 const authenticate = require('../middlewares/authMiddleware');
 const authorizeRole = require('../middlewares/authorizeRole');
-
+const validateBody = require('../middlewares/validateBody');
+const {
+    createLocationDataSchema,
+    updateLocationDataSchema,
+} = require('../utils/villageLocationRequestValidation');
 const router = express.Router();
 
 
@@ -18,6 +22,7 @@ router.post(
     '/villages/:villageId/location',
     authenticate,
     authorizeRole('Admin'),
+    validateBody(createLocationDataSchema),
     villageLocationController.createVillageLocation
 );
 
@@ -25,6 +30,7 @@ router.put(
     '/villages/:villageId/location',
     authenticate,
     authorizeRole('Admin'),
+    validateBody(updateLocationDataSchema),
     villageLocationController.updateVillageLocation
 );
 
@@ -35,11 +41,9 @@ router.delete(
     villageLocationController.deleteVillageLocation
 );
 
-// ---------- Neighboring locations: read ----------
 router.get('/villages/:villageId/neighboring-locations', neighboringLocationController.getNeighboringLocationsByVillage);
 router.get('/villages/:villageId/neighboring-locations/:id', neighboringLocationController.getNeighboringLocation);
 
-// ---------- Neighboring locations: write (Admin) ----------
 router.post(
     '/villages/:villageId/neighboring-locations',
     authenticate,

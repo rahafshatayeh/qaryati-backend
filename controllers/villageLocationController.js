@@ -34,7 +34,10 @@ const getVillageMeasurements = getByVillageId(villageLocationService.getVillageM
 const createVillageLocation = (req, res, next) => {
     try {
         const villageId = parseVillageId(req);
-        const result = villageLocationService.createVillageLocation({ ...req.body, villageId });
+        const result = villageLocationService.createVillageLocation(
+            { ...req.body, villageId },
+            req.user.userId
+        );
         return res.status(201).json(result);
     } catch (error) {
         return next(error);
@@ -44,7 +47,11 @@ const createVillageLocation = (req, res, next) => {
 const updateVillageLocation = (req, res, next) => {
     try {
         const villageId = parseVillageId(req);
-        const result = villageLocationService.updateVillageLocationByVillageId(villageId, req.body);
+        const result = villageLocationService.updateVillageLocationByVillageId(
+            villageId,
+            req.body,
+            req.user.userId
+        );
         return res.status(200).json(result);
     } catch (error) {
         return next(error);
@@ -54,7 +61,10 @@ const updateVillageLocation = (req, res, next) => {
 const deleteVillageLocation = (req, res, next) => {
     try {
         const villageId = parseVillageId(req);
-        const result = villageLocationService.deleteVillageLocationByVillageId(villageId);
+        const result = villageLocationService.deleteVillageLocationByVillageId(
+            villageId,
+            req.user.userId
+        );
         return res.status(200).json(result);
     } catch (error) {
         return next(error);
