@@ -2,11 +2,21 @@ const neighboringLocationRepository = require('../repositories/neighboringLocati
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
 
-const getNeighboringLocationsByVillageId = (villageId) => {
+const assertVillageExists = (villageId) => {
     const village = villageRepository.getVillageById(villageId);
-    if (!village) {
-        throw Errors.villageNotFound();
+    if (!village) throw Errors.villageNotFound();
+};
+
+const getOwnedNeighbor = (villageId, id) => {
+    const location = neighboringLocationRepository.getNeighboringLocationById(id);
+    if (!location || location.villageId !== villageId) {
+        throw Errors.neighboringLocationNotFound();
     }
+    return location;
+};
+
+const getNeighboringLocationsByVillageId = (villageId) => {
+    assertVillageExists(villageId);
 
     const locations = neighboringLocationRepository.getNeighboringLocationsByVillageId(villageId);
     return {
@@ -16,11 +26,8 @@ const getNeighboringLocationsByVillageId = (villageId) => {
     };
 };
 
-const getNeighboringLocationById = (id) => {
-    const location = neighboringLocationRepository.getNeighboringLocationById(id);
-    if (!location) {
-        throw Errors.neighboringLocationNotFound();
-    }
+const getNeighboringLocationById = (villageId, id) => {
+    const location = getOwnedNeighbor(villageId, id);
     return {
         success: true,
         message: 'Neighboring location retrieved successfully',
@@ -28,13 +35,10 @@ const getNeighboringLocationById = (id) => {
     };
 };
 
-const createNeighboringLocation = (locationData) => {
-    const village = villageRepository.getVillageById(locationData.villageId);
-    if (!village) {
-        throw Errors.villageNotFound();
-    }
+const createNeighboringLocation = (locationData, adminId) => {
+    assertVillageExists(locationData.villageId);
 
-    const newLocation = neighboringLocationRepository.createNeighboringLocation(locationData);
+    const newLocation = neighboringLocationRepository.createNeighboringLocation(locationData, adminId);
     return {
         success: true,
         message: 'Neighboring location created successfully',
@@ -42,20 +46,14 @@ const createNeighboringLocation = (locationData) => {
     };
 };
 
-const updateNeighboringLocationById = (id, locationData) => {
-    const existingLocation = neighboringLocationRepository.getNeighboringLocationById(id);
-    if (!existingLocation) {
-        throw Errors.neighboringLocationNotFound();
-    }
+const updateNeighboringLocationById = (villageId, id, locationData, adminId) => {
+    getOwnedNeighbor(villageId, id);
 
-    if (locationData.villageId && locationData.villageId !== existingLocation.villageId) {
-        const village = villageRepository.getVillageById(locationData.villageId);
-        if (!village) {
-            throw Errors.villageNotFound();
-        }
-    }
-
-    const updatedLocation = neighboringLocationRepository.updateNeighboringLocationById(id, locationData);
+    const updatedLocation = neighboringLocationRepository.updateNeighboringLocationById(
+        id,
+        locationData,
+        adminId
+    );
     return {
         success: true,
         message: 'Neighboring location updated successfully',
@@ -63,13 +61,10 @@ const updateNeighboringLocationById = (id, locationData) => {
     };
 };
 
-const deleteNeighboringLocationById = (id) => {
-    const existingLocation = neighboringLocationRepository.getNeighboringLocationById(id);
-    if (!existingLocation) {
-        throw Errors.neighboringLocationNotFound();
-    }
+const deleteNeighboringLocationById = (villageId, id, adminId) => {
+    getOwnedNeighbor(villageId, id);
 
-    neighboringLocationRepository.deleteNeighboringLocationById(id);
+    neighboringLocationRepository.deleteNeighboringLocationById(id, adminId);
     return {
         success: true,
         message: 'Neighboring location deleted successfully',

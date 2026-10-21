@@ -8,6 +8,11 @@ const {
     createLocationDataSchema,
     updateLocationDataSchema,
 } = require('../utils/villageLocationRequestValidation');
+const {
+    createNeighborDataSchema,
+    updateNeighborDataSchema,
+} = require('../utils/neighboringLocationValidation');
+
 const router = express.Router();
 
 
@@ -48,6 +53,7 @@ router.post(
     '/villages/:villageId/neighboring-locations',
     authenticate,
     authorizeRole('Admin'),
+    validateBody(createNeighborDataSchema),
     neighboringLocationController.createNeighboringLocation
 );
 
@@ -55,6 +61,7 @@ router.put(
     '/villages/:villageId/neighboring-locations/:id',
     authenticate,
     authorizeRole('Admin'),
+    validateBody(updateNeighborDataSchema),
     neighboringLocationController.updateNeighboringLocation
 );
 
@@ -66,3 +73,5 @@ router.delete(
 );
 
 module.exports = router;
+
+

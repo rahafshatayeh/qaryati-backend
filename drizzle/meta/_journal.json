@@ -85,6 +85,13 @@
       "when": 1792438965887,
       "tag": "0011_adorable_iron_monger",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1792584949104,
+      "tag": "0012_giant_juggernaut",
+      "breakpoints": true
     }
   ]
 }
