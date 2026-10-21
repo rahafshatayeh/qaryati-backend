@@ -15,6 +15,7 @@ const agricultureRoutes = require('./routes/agricultureRoutes');
 const villageRequestRoutes = require('./routes/villageRequestRoutes');
 const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
 const villageLocationRequestRoutes = require('./routes/villageLocationRequestRoutes');
+const neighboringLocationRequestRoutes = require('./routes/neighboringLocationRequestRoutes');
 
 const cors = require('cors');
 const { apiLimiter } = require('./middlewares/rateLimiter');
@@ -30,6 +31,8 @@ app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/village-requests', villageRequestRoutes);
 app.use('/api/v1/village-name-requests', villageNameRequestRoutes);
 app.use('/api/v1/village-location-requests', villageLocationRequestRoutes);
+app.use('/api/v1/neighboring-location-requests', neighboringLocationRequestRoutes);
+
 const PORT = 3000;
 
 app.use('/api/v1/events', eventRoutes);

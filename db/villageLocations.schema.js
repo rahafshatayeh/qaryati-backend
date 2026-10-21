@@ -119,10 +119,64 @@ const villageLocationHistory = sqliteTable('village_location_history', {
       .notNull()
       .default(sql`(unixepoch())`),
 });
+const neighboringLocationRequests = sqliteTable('neighboring_location_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
 
+  action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+  villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
+
+  neighboringLocationId: integer('neighboring_location_id')
+      .references(() => neighboringLocations.id, { onDelete: 'cascade' }),
+
+  neighborName: text('neighbor_name'),
+  neighborType: text('neighbor_type'),
+  direction: text('direction'),
+  distanceKm: real('distance_km'),
+  sourceInfo: text('source_info'),
+
+  requestedBy: integer('requested_by')
+      .notNull()
+      .references(() => users.id),
+
+  createdAt: integer('created_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
+const neighboringLocationHistory = sqliteTable('neighboring_location_history', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+
+  action: text('action', { enum: ['create', 'update', 'delete'] }).notNull(),
+
+  villageId: integer('village_id').notNull(),
+  neighboringLocationId: integer('neighboring_location_id'),
+
+  decision: text('decision', { enum: ['approved', 'rejected'] }).notNull(),
+
+  requestedData: text('requested_data', { mode: 'json' }),
+  previousData: text('previous_data', { mode: 'json' }),
+
+  requestedBy: integer('requested_by')
+      .notNull()
+      .references(() => users.id),
+  requestedAt: integer('requested_at', { mode: 'timestamp' }).notNull(),
+
+  reviewedBy: integer('reviewed_by')
+      .notNull()
+      .references(() => users.id),
+  reviewNote: text('review_note'),
+  reviewedAt: integer('reviewed_at', { mode: 'timestamp' })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
 module.exports = {
   villageLocations,
   neighboringLocations,
   villageLocationRequests,
   villageLocationHistory,
+  neighboringLocationRequests,
+  neighboringLocationHistory,
 };

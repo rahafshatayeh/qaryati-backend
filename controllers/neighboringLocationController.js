@@ -37,8 +37,9 @@ const getNeighboringLocationsByVillage = (req, res, next) => {
 
 const getNeighboringLocation = (req, res, next) => {
     try {
+        const villageId = parseVillageId(req);
         const id = parseLocationId(req);
-        const result = neighboringLocationService.getNeighboringLocationById(id);
+        const result = neighboringLocationService.getNeighboringLocationById(villageId, id);
         return res.status(200).json(result);
     } catch (error) {
         return next(error);
@@ -48,7 +49,10 @@ const getNeighboringLocation = (req, res, next) => {
 const createNeighboringLocation = (req, res, next) => {
     try {
         const villageId = parseVillageId(req);
-        const result = neighboringLocationService.createNeighboringLocation({ ...req.body, villageId });
+        const result = neighboringLocationService.createNeighboringLocation(
+            { ...req.body, villageId },
+            req.user.userId
+        );
         return res.status(201).json(result);
     } catch (error) {
         return next(error);
@@ -57,8 +61,14 @@ const createNeighboringLocation = (req, res, next) => {
 
 const updateNeighboringLocation = (req, res, next) => {
     try {
+        const villageId = parseVillageId(req);
         const id = parseLocationId(req);
-        const result = neighboringLocationService.updateNeighboringLocationById(id, req.body);
+        const result = neighboringLocationService.updateNeighboringLocationById(
+            villageId,
+            id,
+            req.body,
+            req.user.userId
+        );
         return res.status(200).json(result);
     } catch (error) {
         return next(error);
@@ -67,8 +77,13 @@ const updateNeighboringLocation = (req, res, next) => {
 
 const deleteNeighboringLocation = (req, res, next) => {
     try {
+        const villageId = parseVillageId(req);
         const id = parseLocationId(req);
-        const result = neighboringLocationService.deleteNeighboringLocationById(id);
+        const result = neighboringLocationService.deleteNeighboringLocationById(
+            villageId,
+            id,
+            req.user.userId
+        );
         return res.status(200).json(result);
     } catch (error) {
         return next(error);
