@@ -1,6 +1,6 @@
 const villageRequestRepository = require('../repositories/villageRequestRepository');
 const villageRepository = require('../repositories/villageRepository');
-const { Errors } = require('../utils/AppError');
+const { AppError, Errors } = require('../utils/AppError');
 
 const submitRequest = (userId, { action, villageId, data }) => {
     if (action !== 'create') {
@@ -26,7 +26,7 @@ const getPendingRequests = () => {
 
 const review = (requestId, decision, adminId, reviewNote) => {
     const request = villageRequestRepository.getRequestById(requestId);
-    if (!request) throw Errors.notFound('Request not found');
+    if (!request) throw new AppError(404, 'REQUEST_NOT_FOUND', 'Request not found');
 
     if (decision === 'approved' && request.action !== 'create') {
         const village = villageRepository.getVillageById(request.villageId);

@@ -14,4 +14,6 @@ module.exports = {
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
     bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
     corsOrigin: process.env.CORS_ORIGIN || '*',
+    dbFile: process.env.DB_FILE || 'sqlite.db',
+    isTest: process.env.NODE_ENV === 'test',
 };
