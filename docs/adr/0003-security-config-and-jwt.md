@@ -14,7 +14,7 @@ The API needs authentication, protection against brute force and abuse, and safe
   - `apiLimiter`: 300 requests per 15 minutes on the whole API.
   - `authLimiter`: 20 requests per 15 minutes on register, login and change-password.
   - Exceeding a limit returns HTTP 429.
-- **CORS** is enabled via the `cors` package with configured origins.
+- **CORS** is enabled via the `cors` package; the allowed origin comes from `CORS_ORIGIN` (`*` in the example file, to be restricted in production).
 - **Helmet is not used.** This is a JSON API without HTML responses, so most Helmet headers add little value for this project.
 - **JWT** carries the user id and role and expires after 24 hours.
 - **Wrong current password** on change-password returns 400 (validation-style error), not 401, to avoid confusing it with an invalid or expired token.
