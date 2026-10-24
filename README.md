@@ -1,60 +1,198 @@
-# Qaryati API - Project Overview
+# Qaryati API
 
-Qaryati is a layered Node.js/Express backend API for Palestinian villages knowledge management, backed by PostgreSQL[cite: 2, 4].
+Qaryati is a layered Node.js / Express backend for managing knowledge about Palestinian villages. It uses SQLite through Drizzle ORM, JWT authentication and an Admin/User approval workflow for data changes.
+
+## Tech stack
+
+- Node.js, Express 5
+- SQLite (better-sqlite3) with Drizzle ORM and drizzle-kit migrations
+- zod for request validation
+- jsonwebtoken and bcryptjs for authentication
+- express-rate-limit and cors for API protection
+- Jest and Supertest for tests
+
+## Architecture
+
+Requests flow through four layers:
+
+```
+routes -> middlewares -> controllers -> services -> repositories -> database
+```
+
+| Folder | Responsibility |
+|---|---|
+| `config/` | Central environment configuration (fails fast if `JWT_SECRET` is missing) |
+| `db/` | Database connection (`index.js`) and Drizzle schema (`schema.js`) |
+| `routes/` | Endpoint definitions under `/api/v1` |
+| `middlewares/` | Auth, role check, body/query/params validation, rate limiting, error handler |
+| `controllers/` | Read the request, call a service, send the response |
+| `services/` | Business rules (permissions, request workflow, transactions) |
+| `repositories/` | The only layer that talks to the database |
+| `utils/` | zod schemas, `AppError` |
+| `scripts/` | Utility scripts (e.g. `seedAdmin.js`) |
+| `tests/` | Integration tests and `tests/unit/` unit tests |
+| `drizzle/` | Generated SQL migrations |
+| `docs/` | Postman collection and ADRs |
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env      # then fill in the values
+npm run db:generate       # only when schema.js changed
+npm run db:migrate
+npm run seed:admin        # creates the first Admin
+npm run dev
+```
+
+### Environment variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `JWT_SECRET` | yes | Secret used to sign tokens. The server refuses to start without it. |
+| `JWT_EXPIRES_IN` | no | Token lifetime, for example `24h` |
+| `PORT` | no | Server port |
+| `DB_FILE` | no | SQLite file path (`:memory:` in tests) |
+| `BCRYPT_ROUNDS` | no | Password hashing cost, for example `10` (lowered in tests) |
+| `CORS_ORIGIN` | no | Allowed origin(s). `*` allows any origin; set a real origin in production. |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | for seeding | Used by `npm run seed:admin` to create the first Admin |
+
+`.env.example` lists every variable with placeholder values. Copy it to `.env` and change the values. Never commit `.env`, and never reuse a real password in `.env.example`.
+
+### npm scripts
+
+| Script | Purpose |
+|---|---|
+| `npm start` | Run the server (`node index.js`) |
+| `npm run dev` | Run with auto-reload (`nodemon index.js`) |
+| `npm test` | Run all tests (`jest --runInBand`) |
+| `npm run lint` | Check code quality with ESLint |
+| `npm run lint:fix` | Fix fixable ESLint problems |
+| `npm run format` | Format all files with Prettier |
+| `npm run db:generate` | Generate SQL migrations from `db/schema.js` |
+| `npm run db:migrate` | Apply migrations to the SQLite file |
+| `npm run db:studio` | Open Drizzle Studio to browse the data |
+| `npm run seed:admin` | Create the first Admin from the `ADMIN_*` variables |
+
+### Workflow for database changes
+
+1. Edit `db/schema.js`.
+2. Run `npm run db:generate`.
+3. Run `npm run db:migrate`.
+4. Commit `db/schema.js` and the generated files in `./drizzle`.
 
 ---
 
-## Directory Structure
+# Authentication, Users and Villages (Part 1)
 
-- config/: Database connections (pg) and environment configurations[cite: 4, 5].
-- controllers/: Handles HTTP requests, input validation, and API responses[cite: 4].
-- models/: Defines data schemas and database entity structures.
-- repositories/: Handles direct database operations (ORM / Raw SQL queries)[cite: 4].
-- services/: Contains core business logic and external API integrations[cite: 3, 4, 5].
-- routes/: API endpoint definitions (e.g., /api/v1/...)[cite: 4, 6].
-- middlewares/: Express middlewares (Auth JWT, rate limiting, error handling)[cite: 4, 5, 6].
-- utils/: Helper functions, error classes, and logging utilities[cite: 5].
-- tests/: Unit and integration test suites[cite: 5].
+## Roles and permissions
 
----
+Only two roles exist: **Admin** and **User**.
 
-## Configuration Files
+| Action | Anonymous | User | Admin |
+|---|---|---|---|
+| Register / login | yes | yes | yes |
+| Read villages and names | yes | yes | yes |
+| Submit a change request (create / update / delete) | no | yes | yes |
+| Change villages and names directly | no | no | yes |
+| Approve or reject requests | no | no | yes |
+| Promote a user to Admin / create Admin | no | no | yes |
 
-- index.js: Server entry point.
-- .env: Stores local sensitive variables (DB credentials, secret keys)[cite: 5].
-- .gitignore: Prevents uploading node_modules/ and .env to Git repositories[cite: 5].
-- .eslintrc.json: Enforces code quality rules and catches syntax errors[cite: 5].
-- .prettierrc: Enforces consistent code formatting across all team members[cite: 5].
-- .prettierignore: Excludes specific files/folders from automatic formatting.
+## Authentication
 
----
+- `POST /auth/register` and `POST /auth/login` return a JWT.
+- Send it as `Authorization: Bearer <token>` on protected routes.
+- The token contains the user id and role and expires after 24 hours.
+- Passwords are hashed with bcrypt and never returned by the API.
+- Change password requires the current password. A wrong current password returns **400**.
+- **Known trade-off:** the role is stored in the token, so a role change takes effect only after the token expires or the user logs in again (up to 24 hours). See ADR 0003.
 
-## Commands and Scripts
+## Data model
 
-### Setup Commands
+- `users`: accounts with a role (Admin or User).
+- `villages`: village identity (Arabic and English name, governorate, municipality, name meaning and origin).
+- `village_names`: alternative names of a village. Type is one of `alternative`, `transliteration`, `historical`.
+- `village_requests` / `village_name_requests`: **pending** requests only.
+- `village_request_history` / `village_name_request_history`: every decision (approved, rejected, or a direct admin change). They have **no foreign key** to villages or village names (only to users), so history survives deletion.
 
-- npm init -y
-  - Purpose: Initializes package.json with default settings.
-  - Usage: Run once at project initialization.
-- npm install express dotenv cors pg
-  - Purpose: Installs core server runtime packages (Express framework, environment loader, CORS handler, PostgreSQL driver)[cite: 4].
-  - Usage: Run during setup or after cloning the repository.
-- npm install -D nodemon eslint prettier eslint-config-prettier eslint-plugin-prettier
-  - Purpose: Installs dev-only tools for auto-reloading, linting, and formatting.
-  - Usage: Run during initial developer setup.
+### Change-request workflow
 
-### NPM Scripts
+1. A User submits a request (create, update or delete). It is stored in the pending table.
+2. An Admin lists pending requests and approves or rejects one.
+3. In **one transaction**: the change is applied (approve only), a history row is written, and the pending row is deleted.
+4. Direct Admin changes skip the request but are still written to history ("Direct admin change").
 
-- start: npm start - Runs the server in production mode (node index.js).
-- dev: npm run dev - Runs the server with auto-reload on file changes (nodemon index.js).
-- lint: npm run lint - Scans codebase for quality and style issues using ESLint.
-- lint:fix: npm run lint:fix - Automatically fixes fixable ESLint errors.
-- format: npm run format - Formats all code files based on .prettierrc rules.
-### Workflow for Database Changes
+Deleting a village is a **hard delete**; its names are removed by `ON DELETE CASCADE` (foreign keys are enabled with `PRAGMA foreign_keys = ON`). See ADR 0001 and ADR 0002.
 
-Whenever you need to modify or create database tables:
+## Village API features
 
-1. Update or define models in `db/schema.js`.
-2. Run `npm run db:generate` to produce the SQL migration scripts.
-3. Run `npm run db:migrate` to execute the SQL scripts and update `sqlite.db`.
-4. Commit both `db/schema.js` and the newly generated files in the `./drizzle` folder to Git.
+The village list endpoint supports:
+
+- **Search** by current name and by alternative names
+- **Filter** (for example by governorate)
+- **Sort** with an allow-listed sort field and direction
+- **Pagination** with `page` and `limit`
+
+Query, params and body are each validated by their own middleware (`validateQuery`, `validateParams`, `validateBody`).
+
+The exact paths, parameters and example responses are in the Postman collection: `docs/qaryati.postman_collection.json`.
+
+## Error model
+
+All errors use one JSON shape, produced by `middlewares/errorHandler.js`:
+
+```json
+{
+  "success": false,
+  "timestamp": "2026-10-24T10:00:00.000Z",
+  "status": 404,
+  "code": "REQUEST_NOT_FOUND",
+  "message": "Request not found",
+  "path": "/api/v1/village-requests/99/approve",
+  "errors": []
+}
+```
+
+- Known errors are thrown as `new AppError(status, code, message, details)`.
+- Validation failures return 400 and list the problems in `errors`.
+- Unknown errors return 500 with the code `INTERNAL_ERROR` and a generic message; internals are never leaked.
+
+| Status | Meaning |
+|---|---|
+| 400 | Invalid input or malformed JSON |
+| 401 | Missing or invalid token |
+| 403 | Authenticated but not allowed (role) |
+| 404 | Resource not found |
+| 409 | Conflict (for example duplicate) |
+| 429 | Too many requests (rate limit) |
+| 500 | Unexpected server error |
+
+## Indexing
+
+Indexes defined in `db/schema.js`:
+
+| Index | Column | Why |
+|---|---|---|
+| `idx_villages_current_name` | `villages.current_name` | Search and sort by name |
+| `idx_villages_governorate` | `villages.governorate` | Filter by governorate |
+| `idx_village_names_village_id` | `village_names.village_id` | Fast lookup of a village's names and cascade delete |
+
+## Security
+
+- `JWT_SECRET` is required at startup.
+- Rate limits: 300 requests / 15 min for the whole API, 20 requests / 15 min on register, login and change-password (HTTP 429 when exceeded).
+- CORS is configured through `CORS_ORIGIN` (`*` in the example file; restrict it in production).
+- Request input is validated with zod before reaching controllers.
+
+## Testing
+
+```bash
+npm test
+```
+
+118 tests run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
+
+## Documentation
+
+- API: `docs/qaryati.postman_collection.json` (import into Postman; variables `baseUrl` and `token`)
+- Design decisions: `docs/adr/`
