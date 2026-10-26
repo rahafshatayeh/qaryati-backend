@@ -92,6 +92,13 @@
       "when": 1792584949104,
       "tag": "0012_giant_juggernaut",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1793012198591,
+      "tag": "0013_lucky_carlie_cooper",
+      "breakpoints": true
     }
   ]
 }

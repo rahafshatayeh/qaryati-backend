@@ -13,6 +13,7 @@ const landmarkRoutes = require('./routes/landmarkRoutes');
 const cultureRoutes = require('./routes/cultureRoutes');
 const villageLocationRoutes = require('./routes/geographyRoutes');
 const agricultureRoutes = require('./routes/agricultureRoutes');
+const economyRoutes = require('./routes/economyRoutes');
 const villageRequestRoutes = require('./routes/villageRequestRoutes');
 const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
 const villageLocationRequestRoutes = require('./routes/villageLocationRequestRoutes');
@@ -39,6 +40,7 @@ app.use('/api/v1/landmarks', landmarkRoutes);
 app.use('/api/v1/cultures', cultureRoutes);
 app.use('/api/v1', villageLocationRoutes);
 app.use('/api/v1', agricultureRoutes);
+app.use('/api/v1', economyRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
