@@ -51,6 +51,18 @@ villageCropAlreadyExists: () =>
 
 villageCropNotFound: () =>
   new AppError(404, 'VILLAGE_CROP_NOT_FOUND', 'Crop is not linked to this village'),
+
+activityNotFound: () =>
+    new AppError(404, 'ACTIVITY_NOT_FOUND', 'Economic activity not found'),
+
+  activityAlreadyExists: () =>
+    new AppError(409, 'ACTIVITY_ALREADY_EXISTS', 'Economic activity already exists'),
+
+  villageActivityAlreadyExists: () =>
+    new AppError(409, 'VILLAGE_ACTIVITY_ALREADY_EXISTS', 'Activity is already linked to this village'),
+
+  villageActivityNotFound: () =>
+    new AppError(404, 'VILLAGE_ACTIVITY_NOT_FOUND', 'Activity is not linked to this village'),
 };
 
 module.exports = { AppError, Errors };
