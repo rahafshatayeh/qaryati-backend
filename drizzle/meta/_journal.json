@@ -92,6 +92,20 @@
       "when": 1792584949104,
       "tag": "0012_giant_juggernaut",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1793119424426,
+      "tag": "0013_dark_dragon_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1793119607136,
+      "tag": "0014_massive_speedball",
+      "breakpoints": true
     }
   ]
 }
