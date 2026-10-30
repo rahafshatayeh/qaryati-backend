@@ -1,0 +1,8 @@
+$kind: http-request
+description: |-
+  Admin only. Promotes an existing user to Admin.  
+  Returns 400 if the user is already an Admin, 404 if the user does not exist.
+url: "{{baseUrl}}/admin/users/2/promote"
+method: PATCH
+examples: ./.resources/Promote user to Admin.resources/examples
+order: 1000

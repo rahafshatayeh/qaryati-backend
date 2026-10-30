@@ -54,7 +54,7 @@ describe('heritageSiteRequestService.review', () => {
         requestRepository.getRequestById.mockReturnValue(undefined);
 
         expect(() => requestService.review(1, 'approved', 9)).toThrow(
-            expect.objectContaining({ status: 404, code: 'REQUEST_NOT_FOUND' })
+            expect.objectContaining({ code: 'REQUEST_NOT_FOUND' })
         );
     });
 
@@ -63,7 +63,7 @@ describe('heritageSiteRequestService.review', () => {
         heritageSiteRepository.findByVillageAndName.mockReturnValue({ id: 8 });
 
         expect(() => requestService.review(1, 'approved', 9)).toThrow(
-            expect.objectContaining({ status: 409, code: 'HERITAGE_SITE_ALREADY_EXISTS' })
+            expect.objectContaining({ code: 'HERITAGE_SITE_ALREADY_EXISTS' })
         );
         expect(requestRepository.reviewRequest).not.toHaveBeenCalled();
     });

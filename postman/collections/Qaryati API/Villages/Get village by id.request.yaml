@@ -1,0 +1,6 @@
+$kind: http-request
+description: Public. Returns one village by id.
+url: "{{baseUrl}}/villages/1"
+method: GET
+examples: ./.resources/Get village by id.resources/examples
+order: 2000

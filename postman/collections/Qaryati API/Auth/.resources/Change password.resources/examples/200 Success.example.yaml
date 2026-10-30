@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/change-password"
+  method: PATCH
+  body:
+    type: json
+    content: "{\r
+
+      \  \"currentPassword\": \"<currentPassword>\",\r
+
+      \  \"newPassword\": \"<newPassword>\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Password changed successfully"
+      }
+order: 1000

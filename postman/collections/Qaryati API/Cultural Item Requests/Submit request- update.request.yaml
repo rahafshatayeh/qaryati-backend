@@ -1,0 +1,21 @@
+$kind: http-request
+name: "Submit request: update"
+description: Proposes a change to an existing record.
+url: "{{baseUrl}}/cultural-item-requests"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "update",
+      "villageId": 1,
+      "culturalItemId": 1,
+      "data": {
+        "name": "Tatreez embroidery",
+        "category": "craft",
+        "description": "Updated description of the embroidery.",
+        "source": "Women's cooperative"
+      }
+    }
+examples: ./.resources/Submit request- update.resources/examples
+order: 2000

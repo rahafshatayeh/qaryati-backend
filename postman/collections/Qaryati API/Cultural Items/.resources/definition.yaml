@@ -1,0 +1,3 @@
+$kind: collection
+description: Cultural items of a village (crafts, food, agricultural practices) with their source. Reading is public. Direct create, update and delete are Admin only. Users propose changes through Cultural Item Requests.
+order: 11000

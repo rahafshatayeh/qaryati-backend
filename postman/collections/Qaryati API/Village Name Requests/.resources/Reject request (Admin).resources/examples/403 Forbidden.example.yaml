@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-name-requests/7/reject"
+  method: PATCH
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T21:13:08.995Z",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "You do not have permission to perform this action",
+        "path": "/api/v1/village-name-requests/7/reject",
+        "errors": []
+      }
+order: 1000

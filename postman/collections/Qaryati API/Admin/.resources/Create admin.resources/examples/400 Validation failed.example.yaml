@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/admins"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"username\": \"admin\",\r
+
+      \  \"email\": \"admin@example.com\"\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T17:16:16.305Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/admin/admins",
+        "errors": [
+          {
+            "field": "password",
+            "message": "Invalid input: expected string, received undefined"
+          }
+        ]
+      }
+order: 2000

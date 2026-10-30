@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/4/names"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"type\": \"transliteration\",\r
+
+      \  \"source\": \"Optional source or reference\"\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:19:16.648Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/villages/4/names",
+        "errors": [
+          {
+            "field": "name",
+            "message": "Invalid input: expected string, received undefined"
+          }
+        ]
+      }
+order: 2000

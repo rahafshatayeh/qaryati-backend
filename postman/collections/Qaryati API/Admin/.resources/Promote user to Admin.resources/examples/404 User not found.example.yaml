@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users/9999/promote"
+  method: PATCH
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T17:13:01.610Z",
+        "status": 404,
+        "code": "USER_NOT_FOUND",
+        "message": "User not found",
+        "path": "/api/v1/admin/users/9999/promote",
+        "errors": []
+      }
+order: 2000

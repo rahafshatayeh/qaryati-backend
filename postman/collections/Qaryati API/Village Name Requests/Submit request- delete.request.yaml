@@ -1,0 +1,18 @@
+$kind: http-request
+name: "Submit request: delete"
+description: Any logged-in user. Submits a request to delete a name of a village. The name is deleted only after admin approval.
+url: "{{baseUrl}}/village-name-requests"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"action\": \"delete\",\r
+
+    \  \"villageId\": 12,\r
+
+    \  \"villageNameId\": 7\r
+
+    }"
+examples: ./.resources/Submit request- delete.resources/examples
+order: 3000

@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Returns the heritage sites of a village. Public.
+
+  Query params:
+  - page (default 1)
+  - limit (default 10, max 100)
+  - type (archaeological_site | traditional_building | spring | religious_site | viewpoint | other)
+  - search (by name)
+  - sortBy (name | type | createdAt)
+  - order (asc | desc)
+
+  Response: { villageId, data: [...], pagination: { page, limit, total, totalPages } }
+url: "{{baseUrl}}/villages/1/heritage-sites?page=1&limit=10"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: limit
+    value: "10"
+  - key: type
+    value: religious_site
+    disabled: true
+  - key: search
+    value: mosque
+    disabled: true
+  - key: sortBy
+    value: name
+    disabled: true
+  - key: order
+    value: asc
+    disabled: true
+auth:
+  type: noauth
+examples: ./.resources/List heritage sites.resources/examples
+order: 1000

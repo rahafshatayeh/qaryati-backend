@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"currentName\": \"Burqa Village\",\r
+
+      \  \"englishName\": \"Burqa\",\r
+
+      \  \"governorate\": \"Nablus\",\r
+
+      \  \"municipality\": \"Burqa Municipality\",\r
+
+      \  \"nameMeaning\": \"Optional meaning of the name\",\r
+
+      \  \"nameOrigin\": \"Optional origin of the name\"\r
+
+      }"
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T19:56:41.943Z",
+        "status": 401,
+        "code": "AUTH_TOKEN_REQUIRED",
+        "message": "Authentication token is required",
+        "path": "/api/v1/villages",
+        "errors": []
+      }
+order: 4000

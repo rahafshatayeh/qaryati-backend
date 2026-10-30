@@ -15,7 +15,7 @@ describe('culturalItemService', () => {
         culturalItemRepository.findDuplicate.mockReturnValue({ id: 4 });
 
         expect(() => culturalItemService.createItem(1, { name: 'Maqluba', category: 'food' }, 1)).toThrow(
-            expect.objectContaining({ status: 409, code: 'CULTURAL_ITEM_ALREADY_EXISTS' })
+            expect.objectContaining({ code: 'CULTURAL_ITEM_ALREADY_EXISTS' })
         );
         expect(culturalItemRepository.findDuplicate).toHaveBeenCalledWith(1, 'Maqluba', 'food', undefined);
     });

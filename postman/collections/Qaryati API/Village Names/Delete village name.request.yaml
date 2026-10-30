@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Admin only. Deletes one name of a village. The deleted data is saved in the audit history.
+
+  Path parameters:
+
+  - villageId: id of the village
+      
+  - nameId: id of the name (must belong to that village)
+      
+
+  Errors: 400 for invalid ids, 401 without token, 403 for non-admin, 404 if the village or the name does not exist.
+url: "{{baseUrl}}/villages/1/names/1"
+method: DELETE
+examples: ./.resources/Delete village name.resources/examples
+order: 4000

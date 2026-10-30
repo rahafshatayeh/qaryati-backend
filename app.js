@@ -15,7 +15,12 @@ const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
 const villageLocationRequestRoutes = require('./routes/villageLocationRequestRoutes');
 const neighboringLocationRequestRoutes = require('./routes/neighboringLocationRequestRoutes');
 const { apiLimiter } = require('./middlewares/rateLimiter');
-
+const historicalEventRoutes = require('./routes/historicalEventRoutes');
+const historicalEventRequestRoutes = require('./routes/historicalEventRequestRoutes');
+const culturalItemRoutes = require('./routes/culturalItemRoutes');
+const culturalItemRequestRoutes = require('./routes/culturalItemRequestRoutes');
+const villageHistoryRoutes = require('./routes/villageHistoryRoutes');
+const villageHistoryRequestRoutes = require('./routes/villageHistoryRequestRoutes');
 const app = express();
 
 app.use(cors({ origin: config.corsOrigin }));
@@ -30,7 +35,13 @@ app.use('/api/v1/village-requests', villageRequestRoutes);
 app.use('/api/v1/village-name-requests', villageNameRequestRoutes);
 app.use('/api/v1/village-location-requests', villageLocationRequestRoutes);
 app.use('/api/v1/neighboring-location-requests', neighboringLocationRequestRoutes);
+app.use('/api/v1/historical-event-requests', historicalEventRequestRoutes);
+app.use('/api/v1/cultural-item-requests', culturalItemRequestRoutes);
+app.use('/api/v1/village-history-requests', villageHistoryRequestRoutes);
 
+app.use('/api/v1', historicalEventRoutes);
+app.use('/api/v1', culturalItemRoutes);
+app.use('/api/v1', villageHistoryRoutes);
 app.use('/api/v1', villageLocationRoutes);
 app.use('/api/v1', agricultureRoutes);
 app.use('/api/v1', economyRoutes);

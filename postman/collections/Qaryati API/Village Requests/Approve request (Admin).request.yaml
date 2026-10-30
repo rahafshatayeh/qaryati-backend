@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Admin only. Approves a pending request and applies it (create, update or delete the village) in a single transaction. The decision, the requested data, the previous data, the requester and the reviewer are saved in the audit history, and the request is removed from the pending list.
+
+  Body:
+
+  - reviewNote (optional, max 500 chars)
+      
+
+  Errors: 400 for an invalid id or note, 401 without token, 403 for non-admin, 404 if the request does not exist (or was already reviewed) or the village no longer exists.
+url: "{{baseUrl}}/village-requests/5/approve"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \  \"reviewNote\": \"Verified against the municipality records\"\r
+
+    }"
+examples: ./.resources/Approve request (Admin).resources/examples
+order: 6000

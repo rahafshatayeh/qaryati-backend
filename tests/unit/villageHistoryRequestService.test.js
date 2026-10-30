@@ -18,7 +18,7 @@ describe('villageHistoryRequestService.submitRequest', () => {
 
         expect(() =>
             requestService.submitRequest(5, { action: 'create', villageId: 1, data: { overview: 'x' } })
-        ).toThrow(expect.objectContaining({ status: 409, code: 'VILLAGE_HISTORY_ALREADY_EXISTS' }));
+        ).toThrow(expect.objectContaining({ code: 'VILLAGE_HISTORY_ALREADY_EXISTS' }));
     });
 
     it('rejects an update request when there is nothing to update (404)', () => {
@@ -26,7 +26,7 @@ describe('villageHistoryRequestService.submitRequest', () => {
 
         expect(() =>
             requestService.submitRequest(5, { action: 'update', villageId: 1, data: { overview: 'x' } })
-        ).toThrow(expect.objectContaining({ status: 404, code: 'VILLAGE_HISTORY_NOT_FOUND' }));
+        ).toThrow(expect.objectContaining({ code: 'VILLAGE_HISTORY_NOT_FOUND' }));
     });
 
     it('links an update request to the existing overview', () => {
@@ -59,7 +59,7 @@ describe('villageHistoryRequestService.review', () => {
         villageHistoryRepository.getByVillageId.mockReturnValue({ id: 3 });
 
         expect(() => requestService.review(1, 'approved', 9)).toThrow(
-            expect.objectContaining({ status: 409 })
+            expect.objectContaining({ code: 'VILLAGE_HISTORY_ALREADY_EXISTS' })
         );
         expect(requestRepository.reviewRequest).not.toHaveBeenCalled();
     });

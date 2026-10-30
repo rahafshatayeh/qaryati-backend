@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-name-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"delete\",\r
+
+      \  \"villageId\": 12,\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T21:06:05.407Z",
+        "status": 400,
+        "code": "ERROR",
+        "message": "Expected double-quoted property name in JSON at position 46 (line 4 column 1)",
+        "path": "/api/v1/village-name-requests",
+        "errors": []
+      }
+order: 2000

@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-name-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"create\",\r
+
+      \  \"villageId\": 9999,\r
+
+      \  \"data\": {\r
+
+      \    \"name\": \"Burqin\",\r
+
+      \    \"type\": \"transliteration\",\r
+
+      \    \"source\": \"Optional source\"\r
+
+      \  }\r
+
+      }"
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:59:10.322Z",
+        "status": 404,
+        "code": "VILLAGE_NOT_FOUND",
+        "message": "Village not found",
+        "path": "/api/v1/village-name-requests",
+        "errors": []
+      }
+order: 3000

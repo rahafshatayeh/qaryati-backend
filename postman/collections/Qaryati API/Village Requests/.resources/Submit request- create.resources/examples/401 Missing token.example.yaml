@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"foo\",\r
+
+      \  \"data\": {\r
+
+      \    \"currentName\": \"Proposed Village\",\r
+
+      \    \"englishName\": \"Proposed\",\r
+
+      \    \"governorate\": \"Nablus\"\r
+
+      \  }\r
+
+      }"
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:35:41.212Z",
+        "status": 401,
+        "code": "AUTH_TOKEN_REQUIRED",
+        "message": "Authentication token is required",
+        "path": "/api/v1/village-requests",
+        "errors": []
+      }
+order: 4000

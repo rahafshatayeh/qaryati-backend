@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Returns the historical events of a village. Public.
+
+  Query params:
+  - page (default 1)
+  - limit (default 10, max 100)
+  - fromYear / toYear (1 to 2100)
+  - search (by title)
+  - sortBy (eventYear | title | createdAt), default eventYear
+  - order (asc | desc), default asc
+
+  Response: { villageId, data: [...], pagination: {...} }
+url: "{{baseUrl}}/villages/1/events?page=1&limit=10"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: limit
+    value: "10"
+  - key: fromYear
+    value: "1800"
+    disabled: true
+  - key: toYear
+    value: "1948"
+    disabled: true
+  - key: search
+    value: founded
+    disabled: true
+  - key: sortBy
+    value: eventYear
+    disabled: true
+  - key: order
+    value: asc
+    disabled: true
+auth:
+  type: noauth
+examples: ./.resources/List historical events.resources/examples
+order: 1000

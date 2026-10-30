@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/14"
+  method: GET
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:07:15.702Z",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "You do not have permission to perform this action",
+        "path": "/api/v1/villages/14",
+        "errors": []
+      }
+order: 3000

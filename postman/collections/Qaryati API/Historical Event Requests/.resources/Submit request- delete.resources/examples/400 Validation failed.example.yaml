@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/historical-event-requests"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "villageId": 1
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/historical-event-requests",
+        "errors": [
+          {
+            "field": "action",
+            "message": "Invalid input"
+          }
+        ]
+      }
+order: 2000

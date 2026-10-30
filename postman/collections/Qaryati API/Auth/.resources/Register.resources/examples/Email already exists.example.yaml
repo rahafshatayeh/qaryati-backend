@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/register"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"username\": \"newuser\",\r
+
+      \  \"email\": \"user@example.com\",\r
+
+      \  \"password\": \"<password>\"\r
+
+      }"
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T16:45:02.391Z",
+        "status": 409,
+        "code": "EMAIL_ALREADY_EXISTS",
+        "message": "Email is already registered",
+        "path": "/api/v1/auth/register",
+        "errors": []
+      }
+order: 2000

@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/heritage-sites/9999"
+  method: PUT
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Old Mosque",
+        "type": "religious_site",
+        "description": "Updated description of the old mosque.",
+        "source": "Village oral history"
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 404,
+        "code": "HERITAGE_SITE_NOT_FOUND",
+        "message": "Heritage site not found",
+        "path": "/api/v1/villages/1/heritage-sites/9999",
+        "errors": []
+      }
+order: 5000

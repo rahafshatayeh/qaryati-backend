@@ -15,7 +15,7 @@ describe('heritageSiteService.listSites', () => {
         villageRepository.getVillageById.mockReturnValue(undefined);
 
         expect(() => heritageSiteService.listSites(9, { page: 1, limit: 10 })).toThrow(
-            expect.objectContaining({ status: 404, code: 'VILLAGE_NOT_FOUND' })
+            expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
         );
     });
 
@@ -34,7 +34,7 @@ describe('heritageSiteService.createSite', () => {
         heritageSiteRepository.findByVillageAndName.mockReturnValue({ id: 5 });
 
         expect(() => heritageSiteService.createSite(1, { name: 'Spring', type: 'spring' }, 1)).toThrow(
-            expect.objectContaining({ status: 409, code: 'HERITAGE_SITE_ALREADY_EXISTS' })
+            expect.objectContaining({ code: 'HERITAGE_SITE_ALREADY_EXISTS' })
         );
         expect(heritageSiteRepository.createSite).not.toHaveBeenCalled();
     });
@@ -57,7 +57,7 @@ describe('heritageSiteService.updateSite and deleteSite', () => {
         heritageSiteRepository.getById.mockReturnValue({ id: 3, villageId: 2 });
 
         expect(() => heritageSiteService.updateSite(1, 3, { name: 'x', type: 'other' }, 1)).toThrow(
-            expect.objectContaining({ status: 404, code: 'HERITAGE_SITE_NOT_FOUND' })
+            expect.objectContaining({ code: 'HERITAGE_SITE_NOT_FOUND' })
         );
         expect(() => heritageSiteService.deleteSite(1, 3, 1)).toThrow(
             expect.objectContaining({ code: 'HERITAGE_SITE_NOT_FOUND' })

@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages?sortBy=foo"
+  method: GET
+  queryParams:
+    sortBy: foo
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T17:31:45.956Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Invalid query parameters",
+        "path": "/api/v1/villages?sortBy=foo",
+        "errors": [
+          {
+            "field": "sortBy",
+            "message": "Invalid option: expected one of \"currentName\"|\"englishName\"|\"governorate\""
+          }
+        ]
+      }
+order: 5000

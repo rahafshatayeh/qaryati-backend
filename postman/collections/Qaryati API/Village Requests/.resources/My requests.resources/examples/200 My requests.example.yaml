@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-requests/mine"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 7,
+            "action": "delete",
+            "villageId": 15,
+            "currentName": null,
+            "englishName": null,
+            "governorate": null,
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "requestedBy": 17,
+            "createdAt": "2026-10-23T20:40:12.000Z"
+          },
+          {
+            "id": 6,
+            "action": "update",
+            "villageId": 15,
+            "currentName": "New Name",
+            "englishName": "New Name",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "requestedBy": 17,
+            "createdAt": "2026-10-23T20:37:12.000Z"
+          },
+          {
+            "id": 5,
+            "action": "create",
+            "villageId": null,
+            "currentName": "Proposed Village",
+            "englishName": "Proposed",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "requestedBy": 17,
+            "createdAt": "2026-10-23T20:33:47.000Z"
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Admin only. Replaces a name of a village. The previous data is saved in the audit history.
+
+  Path parameters:
+
+  - villageId: id of the village
+      
+  - nameId: id of the name (must belong to that village)
+      
+
+  Body: same as create (name and type are required).
+
+  Errors: 400 for invalid body or ids, 401 without token, 403 for non-admin, 404 if the village or the name does not exist.
+url: "{{baseUrl}}/villages/1/names/1"
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "name": "Burqin Edited",
+      "type": "alternative",
+      "source": "Optional source"
+    }
+examples: ./.resources/Update village name.resources/examples
+order: 3000

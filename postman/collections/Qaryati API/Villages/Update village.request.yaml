@@ -1,0 +1,15 @@
+$kind: http-request
+description: Admin only. Replaces the village data. The previous data is saved in the audit history.
+url: "{{baseUrl}}/villages/1"
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "currentName": "Burqa Village",
+      "englishName": "Burqa",
+      "governorate": "Nablus",
+      "municipality": "Burqa Municipality"
+    }
+examples: ./.resources/Update village.resources/examples
+order: 4000

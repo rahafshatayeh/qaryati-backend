@@ -1,0 +1,12 @@
+$kind: http-request
+description: Rejects a request. Nothing is applied. The decision is logged and the pending row is deleted.
+url: "{{baseUrl}}/heritage-site-requests/1/reject"
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "reviewNote": "Not enough evidence."
+    }
+examples: ./.resources/Reject request (Admin).resources/examples
+order: 7000

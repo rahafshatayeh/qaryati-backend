@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/historical-event-requests"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "action": "update",
+        "villageId": 1,
+        "historicalEventId": 1,
+        "data": {
+          "title": "Village founded",
+          "eventYear": 1850,
+          "description": "Updated description of the event.",
+          "source": "Municipality archive"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Request submitted and waiting for admin review",
+        "data": {
+          "id": 1,
+          "action": "update",
+          "villageId": 1,
+          "historicalEventId": 1,
+          "title": "Village founded",
+          "eventYear": 1850,
+          "description": "Updated description of the event.",
+          "source": "Municipality archive",
+          "requestedBy": 2,
+          "createdAt": "2026-10-30T12:00:00.000Z"
+        }
+      }
+order: 1000

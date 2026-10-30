@@ -1,0 +1,3 @@
+$kind: collection
+description: Users propose creating, updating or deleting heritage sites. An Admin approves or rejects. Decisions are logged in the history table.
+order: 8000

@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/history"
+  method: PUT
+  body:
+    type: json
+    content: |-
+      {
+        "overview": "The village was founded in the 19th century and was known for its olive groves and its spring.",
+        "source": "Municipality archive"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "You do not have permission to perform this action",
+        "path": "/api/v1/villages/1/history",
+        "errors": []
+      }
+order: 5000

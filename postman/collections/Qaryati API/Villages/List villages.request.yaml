@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Public endpoint, no token needed. Returns a paginated list of villages. All query parameters are optional.
+
+  Query parameters:
+
+  - page (default 1): page number
+      
+  - limit (default 10, max 100): results per page
+      
+  - search (max 100 chars): matches anywhere in the current name, English name, or any alternative/historical name
+      
+  - governorate (max 50 chars): exact match filter
+      
+  - municipality (max 100 chars): exact match filter
+      
+  - sortBy (default currentName): currentName, englishName or governorate
+      
+  - order (default asc): asc or desc
+      
+
+  Filters and search combine with AND, then sorting, then pagination.
+
+  Response: page, limit, total, totalPages, the applied filters, and data (array of villages).
+url: "{{baseUrl}}/villages?page=1&limit=15&search=Burqa&sortBy=governorate&order=asc"
+method: GET
+queryParams:
+  page: "1"
+  limit: "15"
+  search: Burqa
+  sortBy: governorate
+  order: asc
+auth:
+  type: noauth
+examples: ./.resources/List villages.resources/examples
+order: 1000

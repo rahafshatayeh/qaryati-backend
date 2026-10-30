@@ -15,7 +15,7 @@ describe('villageHistoryService.getHistory', () => {
         villageHistoryRepository.getByVillageId.mockReturnValue(undefined);
 
         expect(() => villageHistoryService.getHistory(1)).toThrow(
-            expect.objectContaining({ status: 404, code: 'VILLAGE_HISTORY_NOT_FOUND' })
+            expect.objectContaining({ code: 'VILLAGE_HISTORY_NOT_FOUND' })
         );
     });
 

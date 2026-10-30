@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Admin only. Adds a name to a village. The change is recorded in the audit history.
+
+  Body:
+
+  - name (required, max 100 chars)
+      
+  - type (required): alternative, transliteration or historical
+      
+  - source (optional, max 250 chars): reference for the name
+      
+
+  Errors: 400 VALIDATION_FAILED for invalid body, 401 without token, 403 for non-admin, 404 if the village does not exist.
+url: "{{baseUrl}}/villages/1/names"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "name": "Burqin",
+      "type": "transliteration",
+      "source": "Optional source or reference"
+    }
+examples: ./.resources/Create village name.resources/examples
+order: 2000

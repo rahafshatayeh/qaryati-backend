@@ -1,0 +1,6 @@
+$kind: http-request
+description: Deletes a historical event permanently. Admin only.
+url: "{{baseUrl}}/villages/1/events/1"
+method: DELETE
+examples: ./.resources/Delete historical event (Admin).resources/examples
+order: 5000

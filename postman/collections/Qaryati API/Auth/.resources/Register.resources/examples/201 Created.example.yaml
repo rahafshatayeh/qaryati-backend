@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/register"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"username\": \"newuser\",\r
+
+      \  \"email\": \"user@example.com\",\r
+
+      \  \"password\": \"<password>\"\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "User registered successfully",
+        "user": {
+          "id": 15,
+          "username": "newuser",
+          "email": "user@example.com",
+          "role": "User"
+        }
+      }
+order: 1000

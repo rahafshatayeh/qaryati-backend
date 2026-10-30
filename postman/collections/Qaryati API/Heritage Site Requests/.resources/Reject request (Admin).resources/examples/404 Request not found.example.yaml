@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/heritage-site-requests/9999/reject"
+  method: PATCH
+  body:
+    type: json
+    content: |-
+      {
+        "reviewNote": "Not enough evidence."
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 404,
+        "code": "REQUEST_NOT_FOUND",
+        "message": "Request not found",
+        "path": "/api/v1/heritage-site-requests/9999/reject",
+        "errors": []
+      }
+order: 2000

@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/heritage-sites?limit=500"
+  method: GET
+  queryParams:
+    limit: "500"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/villages/1/heritage-sites",
+        "errors": [
+          {
+            "field": "limit",
+            "message": "Limit must be at most 100"
+          }
+        ]
+      }
+order: 3000
