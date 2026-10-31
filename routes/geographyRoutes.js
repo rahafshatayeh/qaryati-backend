@@ -15,7 +15,7 @@ const {
 
 const router = express.Router();
 
-
+router.get('/villages/location/nearby', villageLocationController.getNearbyVillages);
 router.get('/villages/:villageId/location', villageLocationController.getVillageLocation);
 router.get('/villages/:villageId/location/coordinates', villageLocationController.getVillageCoordinates);
 router.get('/villages/:villageId/location/summary', villageLocationController.getVillageLocationSummary);

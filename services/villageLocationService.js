@@ -150,7 +150,23 @@ const deleteVillageLocationByVillageId = (villageId, adminId) => {
         data: null,
     };
 };
+const getNearbyVillages = (query) => {
+    const rows = villageLocationRepository.findNearbyVillageLocations(query);
 
+    return {
+        success: true,
+        message: 'Nearby villages retrieved successfully',
+        data: rows.map((row) => ({
+            ...row,
+            distanceKm: Number(row.distanceKm.toFixed(2)),
+        })),
+        pagination: {
+            limit: query.limit,
+            offset: query.offset,
+            count: rows.length,
+        },
+    };
+};
 module.exports = {
     getVillageLocationByVillageId,
     getVillageLatitudeByVillageId,
@@ -163,4 +179,6 @@ module.exports = {
     createVillageLocation,
     updateVillageLocationByVillageId,
     deleteVillageLocationByVillageId,
+    getNearbyVillages
+
 };

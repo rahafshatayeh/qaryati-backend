@@ -1,6 +1,8 @@
 const villageLocationService = require('../services/villageLocationService');
 const { Errors } = require('../utils/AppError');
 const { villageIdSchema } = require('../utils/villageValidation');
+const { geoSearchQuerySchema } = require('../utils/geoSearchValidation');
+const { geocodingService } = require('../services/geocoding');
 
 const parseVillageId = (req) => {
     const result = villageIdSchema.safeParse(req.params.villageId);
@@ -12,7 +14,6 @@ const parseVillageId = (req) => {
     return result.data;
 };
 
-// Shared handler for all read endpoints that only need the village id
 const getByVillageId = (serviceFn) => (req, res, next) => {
     try {
         const villageId = parseVillageId(req);
@@ -70,7 +71,31 @@ const deleteVillageLocation = (req, res, next) => {
         return next(error);
     }
 };
+const getNearbyVillages = (req, res, next) => {
+    try {
+        const result = geoSearchQuerySchema.safeParse(req.query);
+        if (!result.success) {
+            throw Errors.invalidInput('Invalid query parameters', result.error.issues);
+        }
+        return res.status(200).json(villageLocationService.getNearbyVillages(result.data));
+    } catch (error) {
+        return next(error);
+    }
+};
 
+const geocodeAddress = async (req, res, next) => {
+    try {
+        const result = await geocodingService.geocode(req.query.q);
+
+        if (!result) {
+            return res.status(404).json({ message: 'No coordinates found for this query' });
+        }
+
+        return res.status(200).json({ message: 'Coordinates found', data: result });
+    } catch (err) {
+        return next(err);
+    }
+};
 module.exports = {
     getVillageLocation,
     getVillageLatitude,
@@ -83,4 +108,6 @@ module.exports = {
     createVillageLocation,
     updateVillageLocation,
     deleteVillageLocation,
+    getNearbyVillages,
+    geocodeAddress,
 };

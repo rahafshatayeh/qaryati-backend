@@ -1,4 +1,4 @@
-const { sqliteTable, integer, text, real } = require('drizzle-orm/sqlite-core');
+const { sqliteTable, integer, text, real, index } = require('drizzle-orm/sqlite-core');
 const { sql } = require('drizzle-orm');
 const { villages, users } = require('./schema');
 
@@ -35,7 +35,9 @@ const villageLocations = sqliteTable('village_locations', {
   updatedAt: integer('updated_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),
-});
+}, (t) => ({
+  coordsIdx: index('idx_village_locations_coords').on(t.latitude, t.longitude),
+}));
 
 const neighboringLocations = sqliteTable('neighboring_locations', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -61,10 +63,12 @@ const neighboringLocations = sqliteTable('neighboring_locations', {
     .notNull()
     .default(sql`(unixepoch())`),
 
-  updatedAt: integer('updated_at', { mode: 'timestamp' })
+   updatedAt: integer('updated_at', { mode: 'timestamp' })
     .notNull()
     .default(sql`(unixepoch())`),
-});
+}, (t) => ({
+  villageIdIdx: index('idx_neighboring_locations_village_id').on(t.villageId),
+}));
 
 const villageLocationRequests = sqliteTable('village_location_requests', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -92,7 +96,9 @@ const villageLocationRequests = sqliteTable('village_location_requests', {
   createdAt: integer('created_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),
-});
+}, (t) => ({
+  villageIdIdx: index('idx_village_location_requests_village_id').on(t.villageId),
+}));
 
 const villageLocationHistory = sqliteTable('village_location_history', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -118,7 +124,10 @@ const villageLocationHistory = sqliteTable('village_location_history', {
   reviewedAt: integer('reviewed_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),
-});
+}, (t) => ({
+  villageIdIdx: index('idx_village_location_history_village_id').on(t.villageId),
+}));
+
 const neighboringLocationRequests = sqliteTable('neighboring_location_requests', {
   id: integer('id').primaryKey({ autoIncrement: true }),
 
@@ -144,7 +153,10 @@ const neighboringLocationRequests = sqliteTable('neighboring_location_requests',
   createdAt: integer('created_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),
-});
+}, (t) => ({
+  villageIdIdx: index('idx_neighboring_location_requests_village_id').on(t.villageId),
+  neighborIdIdx: index('idx_neighboring_location_requests_neighbor_id').on(t.neighboringLocationId),
+}));
 
 const neighboringLocationHistory = sqliteTable('neighboring_location_history', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -171,7 +183,9 @@ const neighboringLocationHistory = sqliteTable('neighboring_location_history', {
   reviewedAt: integer('reviewed_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),
-});
+}, (t) => ({
+  villageIdIdx: index('idx_neighboring_location_history_village_id').on(t.villageId),
+}));
 module.exports = {
   villageLocations,
   neighboringLocations,

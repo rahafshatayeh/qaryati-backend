@@ -1,5 +1,5 @@
 const { db } = require('../db');
-const { eq } = require('drizzle-orm');
+const { eq, sql } = require('drizzle-orm');
 const { villageLocations, villageLocationHistory } = require('../db/villageLocations.schema');
 
 const getVillageLocationByVillageId = (villageId) => {
@@ -145,6 +145,37 @@ const deleteVillageLocationByVillageId = (villageId, adminId) => {
     });
 };
 
+const EARTH_RADIUS_KM = 6371;
+const KM_PER_DEGREE_LAT = 111.32;
+
+const findNearbyVillageLocations = ({ lat, lng, radiusKm, limit, offset }) => {
+    const latDelta = radiusKm / KM_PER_DEGREE_LAT;
+    const cosLat = Math.max(Math.cos((lat * Math.PI) / 180), 0.01);
+    const lngDelta = radiusKm / (KM_PER_DEGREE_LAT * cosLat);
+
+    return db.all(sql`
+        SELECT * FROM (
+            SELECT
+                vl.village_id          AS villageId,
+                vl.latitude            AS latitude,
+                vl.longitude           AS longitude,
+                vl.location_summary    AS locationSummary,
+                vl.coordinates_source  AS coordinatesSource,
+                ${EARTH_RADIUS_KM} * 2 * asin(sqrt(
+                    pow(sin(radians(vl.latitude - ${lat}) / 2), 2) +
+                    cos(radians(${lat})) * cos(radians(vl.latitude)) *
+                    pow(sin(radians(vl.longitude - ${lng}) / 2), 2)
+                )) AS distanceKm
+            FROM village_locations vl
+            WHERE vl.latitude  BETWEEN ${lat - latDelta} AND ${lat + latDelta}
+              AND vl.longitude BETWEEN ${lng - lngDelta} AND ${lng + lngDelta}
+        )
+        WHERE distanceKm <= ${radiusKm}
+        ORDER BY distanceKm ASC
+        LIMIT ${limit} OFFSET ${offset}
+    `);
+};
+
 module.exports = {
     getVillageLocationByVillageId,
     getVillageLatitudeByVillageId,
@@ -158,7 +189,8 @@ module.exports = {
     updateVillageLocationByVillageId,
     deleteVillageLocationByVillageId,
     logHistoryEntry,
-    logLocationChange
+    logLocationChange,
+    findNearbyVillageLocations
 };
 
 
