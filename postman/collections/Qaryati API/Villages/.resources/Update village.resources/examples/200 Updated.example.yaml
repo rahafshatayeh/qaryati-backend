@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/4"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \  \"currentName\": \"Burqa Village edited\",\r
+
+      \  \"englishName\": \"Burqa\",\r
+
+      \  \"governorate\": \"Nablus\",\r
+
+      \  \"municipality\": \"Burqa Municipality\",\r
+
+      \  \"nameMeaning\": \"Optional meaning of the name\",\r
+
+      \  \"nameOrigin\": \"Optional origin of the name\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": 4,
+        "currentName": "Burqa Village edited",
+        "englishName": "Burqa",
+        "governorate": "Nablus",
+        "municipality": "Burqa Municipality",
+        "nameMeaning": "Optional meaning of the name",
+        "nameOrigin": "Optional origin of the name",
+        "createdAt": "2026-10-09T11:28:15.000Z",
+        "updatedAt": "2026-10-23T20:00:51.000Z"
+      }
+order: 1000

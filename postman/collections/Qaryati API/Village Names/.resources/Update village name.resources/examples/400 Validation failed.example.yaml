@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/4/names/10"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \  \"name\": \"Burqin Edited\",\r
+
+      \  \"source\": \"Optional source\"\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:24:20.531Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/villages/4/names/10",
+        "errors": [
+          {
+            "field": "type",
+            "message": "Invalid option: expected one of \"historical\"|\"alternative\"|\"transliteration\""
+          }
+        ]
+      }
+order: 3000

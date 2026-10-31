@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-requests/5/approve"
+  method: PATCH
+  body:
+    type: json
+    content: "{\r
+
+      \  \"reviewNote\": \"Verified against the municipality records\"\r
+
+      }"
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:47:41.214Z",
+        "status": 404,
+        "code": "REQUEST_NOT_FOUND",
+        "message": "Request not found",
+        "path": "/api/v1/village-requests/5/approve",
+        "errors": []
+      }
+order: 2000

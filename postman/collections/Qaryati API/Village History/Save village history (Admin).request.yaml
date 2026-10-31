@@ -1,0 +1,13 @@
+$kind: http-request
+description: Creates the overview if the village has none (201), otherwise replaces it (200). Admin only.
+url: "{{baseUrl}}/villages/1/history"
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "overview": "The village was founded in the 19th century and was known for its olive groves and its spring.",
+      "source": "Municipality archive"
+    }
+examples: ./.resources/Save village history (Admin).resources/examples
+order: 2000

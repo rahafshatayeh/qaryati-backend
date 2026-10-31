@@ -1,0 +1,6 @@
+$kind: http-request
+description: Returns the requests submitted by the logged-in user.
+url: "{{baseUrl}}/historical-event-requests/mine"
+method: GET
+examples: ./.resources/My requests.resources/examples
+order: 4000

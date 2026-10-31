@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"delete\",\r
+
+      \  \"villageId\": 15\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Request submitted and waiting for admin review",
+        "data": {
+          "id": 7,
+          "action": "delete",
+          "villageId": 15,
+          "currentName": null,
+          "englishName": null,
+          "governorate": null,
+          "municipality": null,
+          "nameMeaning": null,
+          "nameOrigin": null,
+          "requestedBy": 17,
+          "createdAt": "2026-10-23T20:40:12.000Z"
+        }
+      }
+order: 1000

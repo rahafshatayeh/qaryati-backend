@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users/abc/promote"
+  method: PATCH
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T17:13:33.233Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Invalid path parameters",
+        "path": "/api/v1/admin/users/abc/promote",
+        "errors": [
+          {
+            "field": "userId",
+            "message": "Invalid input: expected number, received NaN"
+          }
+        ]
+      }
+order: 3000

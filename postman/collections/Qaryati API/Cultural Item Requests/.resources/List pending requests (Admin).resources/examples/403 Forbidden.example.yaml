@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cultural-item-requests"
+  method: GET
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "You do not have permission to perform this action",
+        "path": "/api/v1/cultural-item-requests",
+        "errors": []
+      }
+order: 3000

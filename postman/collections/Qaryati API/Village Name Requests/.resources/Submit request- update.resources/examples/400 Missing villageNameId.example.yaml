@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-name-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"update\",\r
+
+      \  \"villageId\": 12,\r
+
+      \  \"data\": {\r
+
+      \    \"name\": \"Burqin Edited\",\r
+
+      \    \"type\": \"alternative\"\r
+
+      \  }\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T21:02:39.845Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/village-name-requests",
+        "errors": [
+          {
+            "field": "villageNameId",
+            "message": "Invalid input: expected number, received NaN"
+          }
+        ]
+      }
+order: 2000

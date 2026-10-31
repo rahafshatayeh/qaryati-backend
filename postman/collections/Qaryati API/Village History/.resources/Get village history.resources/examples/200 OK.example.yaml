@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/history"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 1,
+          "villageId": 1,
+          "overview": "The village was founded in the 19th century and was known for its olive groves and its spring.",
+          "source": "Municipality archive",
+          "createdBy": 1,
+          "createdAt": "2026-10-30T12:00:00.000Z",
+          "updatedAt": "2026-10-30T12:00:00.000Z"
+        }
+      }
+order: 1000

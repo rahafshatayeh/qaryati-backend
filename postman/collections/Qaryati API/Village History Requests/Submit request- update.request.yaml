@@ -1,0 +1,18 @@
+$kind: http-request
+name: "Submit request: update"
+description: Proposes a change to an existing record.
+url: "{{baseUrl}}/village-history-requests"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "update",
+      "villageId": 1,
+      "data": {
+        "overview": "Updated overview of the village history.",
+        "source": "Municipality archive"
+      }
+    }
+examples: ./.resources/Submit request- update.resources/examples
+order: 2000

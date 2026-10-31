@@ -1,0 +1,13 @@
+$kind: http-request
+name: "Submit request: delete"
+url: "{{baseUrl}}/village-requests"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "delete",
+      "villageId": 1
+    }
+examples: ./.resources/Submit request- delete.resources/examples
+order: 3000

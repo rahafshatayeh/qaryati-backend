@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  Admin only. Creates a village. currentName and governorate are required.  
+  The change is recorded in the audit history.
+url: "{{baseUrl}}/villages"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "currentName": "Burqa Village",
+      "englishName": "Burqa",
+      "governorate": "Nablus",
+      "municipality": "Burqa Municipality",
+      "nameMeaning": "Optional meaning of the name",
+      "nameOrigin": "Optional origin of the name"
+    }
+examples: ./.resources/Create village.resources/examples
+order: 3000

@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"foo\",\r
+
+      \  \"data\": {\r
+
+      \    \"currentName\": \"Proposed Village\",\r
+
+      \    \"englishName\": \"Proposed\",\r
+
+      \    \"governorate\": \"Nablus\"\r
+
+      \  }\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:35:16.276Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/village-requests",
+        "errors": [
+          {
+            "field": "action",
+            "message": "Invalid discriminator value. Expected 'create' | 'update' | 'delete'"
+          }
+        ]
+      }
+order: 3000

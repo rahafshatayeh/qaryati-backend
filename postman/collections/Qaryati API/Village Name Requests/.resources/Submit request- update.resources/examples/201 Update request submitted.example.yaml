@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/village-name-requests"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"action\": \"update\",\r
+
+      \  \"villageId\": 12,\r
+
+      \  \"villageNameId\": 7,\r
+
+      \  \"data\": {\r
+
+      \    \"name\": \"Burqin Edited\",\r
+
+      \    \"type\": \"alternative\"\r
+
+      \  }\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Request submitted and waiting for admin review",
+        "data": {
+          "id": 7,
+          "action": "update",
+          "villageId": 12,
+          "villageNameId": 7,
+          "name": "Burqin Edited",
+          "type": "alternative",
+          "source": null,
+          "requestedBy": 17,
+          "createdAt": "2026-10-23T21:01:33.000Z"
+        }
+      }
+order: 1000

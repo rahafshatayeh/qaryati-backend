@@ -1,0 +1,26 @@
+$kind: http-request
+name: "Submit request: update"
+description: Any logged-in user. Submits a request to change an existing village. The village is replaced by data only after admin approval.
+url: "{{baseUrl}}/village-requests"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"action\": \"update\",\r
+
+    \  \"villageId\": 9999,\r
+
+    \  \"data\": {\r
+
+    \    \"currentName\": \"New Name\",\r
+
+    \    \"englishName\": \"New Name\",\r
+
+    \    \"governorate\": \"Nablus\"\r
+
+    \  }\r
+
+    }"
+examples: ./.resources/Submit request- update.resources/examples
+order: 2000

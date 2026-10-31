@@ -1,0 +1,19 @@
+$kind: http-request
+description: |+
+  Creates a historical event directly. Admin only.
+
+  Returns 409 if an event with the same title and year already exists in the village.
+
+url: "{{baseUrl}}/villages/1/events"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "title": "Village founded",
+      "eventYear": 1850,
+      "description": "First families settled near the spring.",
+      "source": "Municipality archive"
+    }
+examples: ./.resources/Create historical event (Admin).resources/examples
+order: 3000

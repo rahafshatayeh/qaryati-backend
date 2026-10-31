@@ -2,6 +2,12 @@
 workspace:
   id: d343ed2f-62b3-468b-8dbb-706ee411fe9b
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Qaryati API: 69e731f2-3916-4029-bd22-1ce5c608b8fd
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

@@ -1,0 +1,19 @@
+$kind: http-request
+description: |+
+  Creates a heritage site directly. Admin only.
+
+  Returns 409 if a site with the same name (ignoring case) already exists in the village.
+
+url: "{{baseUrl}}/villages/1/heritage-sites"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "name": "Old Mosque",
+      "type": "religious_site",
+      "description": "Historic village mosque built in the Ottoman period.",
+      "source": "Village oral history"
+    }
+examples: ./.resources/Create heritage site (Admin).resources/examples
+order: 3000

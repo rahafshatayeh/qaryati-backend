@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/heritage-site-requests"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "action": "delete",
+        "villageId": 1,
+        "heritageSiteId": 1
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 401,
+        "code": "AUTH_TOKEN_REQUIRED",
+        "message": "Authentication token is required",
+        "path": "/api/v1/heritage-site-requests",
+        "errors": []
+      }
+order: 3000

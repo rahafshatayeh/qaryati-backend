@@ -1,2 +1,0 @@
-CREATE INDEX `idx_village_locations_coords` ON `village_locations` (`latitude`,`longitude`);--> statement-breakpoint
-CREATE INDEX `idx_neighboring_locations_village_id` ON `neighboring_locations` (`village_id`);

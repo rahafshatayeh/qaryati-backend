@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/4"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \  \"englishName\": \"Burqa\",\r
+
+      \  \"governorate\": \"Nablus\",\r
+
+      \  \"municipality\": \"Burqa Municipality\",\r
+
+      \  \"nameMeaning\": \"Optional meaning of the name\",\r
+
+      \  \"nameOrigin\": \"Optional origin of the name\"\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:03:46.258Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/villages/4",
+        "errors": [
+          {
+            "field": "currentName",
+            "message": "Invalid input: expected string, received undefined"
+          }
+        ]
+      }
+order: 3000

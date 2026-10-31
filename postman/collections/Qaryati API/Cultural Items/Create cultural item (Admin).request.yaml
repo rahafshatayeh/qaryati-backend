@@ -1,0 +1,19 @@
+$kind: http-request
+description: |+
+  Creates a cultural item directly. Admin only.
+
+  Returns 409 if an item with the same name and category already exists in the village.
+
+url: "{{baseUrl}}/villages/1/cultural-items"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "name": "Tatreez embroidery",
+      "category": "craft",
+      "description": "Traditional cross-stitch embroidery of the village.",
+      "source": "Women's cooperative"
+    }
+examples: ./.resources/Create cultural item (Admin).resources/examples
+order: 3000

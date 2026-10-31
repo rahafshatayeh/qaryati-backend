@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/register"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"username\":\"abc\",\r
+
+      \    \"email\":\"a@b.com\",\r
+
+      \    \"password\":\"<password>\"\r
+
+      }"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T16:45:58.882Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Validation failed",
+        "path": "/api/v1/auth/register",
+        "errors": [
+          {
+            "field": "password",
+            "message": "Password must be at least 8 characters"
+          }
+        ]
+      }
+order: 3000

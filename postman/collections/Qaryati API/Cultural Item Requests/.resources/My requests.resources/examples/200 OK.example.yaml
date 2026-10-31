@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cultural-item-requests/mine"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1,
+            "action": "create",
+            "villageId": 1,
+            "name": "Tatreez embroidery",
+            "category": "craft",
+            "description": "Traditional cross-stitch embroidery of the village.",
+            "source": "Women's cooperative",
+            "requestedBy": 2,
+            "createdAt": "2026-10-30T12:00:00.000Z"
+          }
+        ]
+      }
+order: 1000
