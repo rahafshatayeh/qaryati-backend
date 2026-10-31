@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/4/names/9999"
+  method: DELETE
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T20:29:29.313Z",
+        "status": 404,
+        "code": "VILLAGE_NAME_NOT_FOUND",
+        "message": "Village name not found",
+        "path": "/api/v1/villages/4/names/9999",
+        "errors": []
+      }
+order: 3000

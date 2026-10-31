@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/9999"
+  method: GET
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T17:34:14.523Z",
+        "status": 404,
+        "code": "VILLAGE_NOT_FOUND",
+        "message": "Village not found",
+        "path": "/api/v1/villages/9999",
+        "errors": []
+      }
+order: 2000

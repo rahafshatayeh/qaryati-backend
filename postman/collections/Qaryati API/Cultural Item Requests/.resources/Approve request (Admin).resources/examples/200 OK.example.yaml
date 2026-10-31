@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cultural-item-requests/1/approve"
+  method: PATCH
+  body:
+    type: json
+    content: |-
+      {
+        "reviewNote": "Verified with the village council."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Request approved and applied",
+        "data": {
+          "decision": "approved"
+        }
+      }
+order: 1000

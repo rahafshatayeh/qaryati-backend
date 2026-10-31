@@ -1,0 +1,14 @@
+$kind: http-request
+description: Admin only. Creates a new account directly with role Admin.
+url: "{{baseUrl}}/admin/admins"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "username": "admin2",
+      "email": "admin2@example.com",
+      "password": "<password>"
+    }
+examples: ./.resources/Create admin.resources/examples
+order: 2000

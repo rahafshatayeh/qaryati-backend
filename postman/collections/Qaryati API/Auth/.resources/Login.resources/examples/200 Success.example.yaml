@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/login"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \  \"emailOrUsername\": \"admin\",\r
+
+      \  \"password\": \"<password>\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Login successful",
+        "token": "<token>",
+        "user": {
+          "id": 14,
+          "username": "admin",
+          "email": "admin@example.com",
+          "role": "Admin"
+        }
+      }
+order: 1000

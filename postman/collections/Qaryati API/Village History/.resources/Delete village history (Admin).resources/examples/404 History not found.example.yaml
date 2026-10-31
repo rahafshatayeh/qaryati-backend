@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/history"
+  method: DELETE
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 404,
+        "code": "VILLAGE_HISTORY_NOT_FOUND",
+        "message": "Village history not found",
+        "path": "/api/v1/villages/1/history",
+        "errors": []
+      }
+order: 3000

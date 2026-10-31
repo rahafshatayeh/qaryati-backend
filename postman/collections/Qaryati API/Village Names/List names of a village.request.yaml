@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Public endpoint, no token needed. Returns all names of a village (alternative, transliteration and historical names).
+
+  Path parameter:
+
+  - villageId: id of the village
+      
+
+  Response: villageId and data (array of names with id, name, type, source, createdAt, updatedAt).
+
+  Errors: 400 for an invalid id, 404 if the village does not exist.
+url: "{{baseUrl}}/villages/1/names"
+method: GET
+examples: ./.resources/List names of a village.resources/examples
+order: 1000

@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/heritage-sites"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Old Mosque",
+        "type": "religious_site",
+        "description": "Historic village mosque built in the Ottoman period.",
+        "source": "Village oral history"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "You do not have permission to perform this action",
+        "path": "/api/v1/villages/1/heritage-sites",
+        "errors": []
+      }
+order: 4000

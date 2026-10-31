@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/cultural-items/1"
+  method: PUT
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Tatreez embroidery",
+        "category": "craft",
+        "description": "Updated description of the embroidery.",
+        "source": "Women's cooperative"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 401,
+        "code": "AUTH_TOKEN_REQUIRED",
+        "message": "Authentication token is required",
+        "path": "/api/v1/villages/1/cultural-items/1",
+        "errors": []
+      }
+order: 3000

@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Returns the cultural items of a village. Public.
+
+  Query params:
+  - page (default 1)
+  - limit (default 10, max 100)
+  - category (craft | food | agricultural_practice | other)
+  - search (by name)
+  - sortBy (name | category | createdAt)
+  - order (asc | desc)
+
+  Response: { villageId, data: [...], pagination: {...} }
+url: "{{baseUrl}}/villages/1/cultural-items?page=1&limit=10"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+  - key: limit
+    value: "10"
+  - key: category
+    value: craft
+    disabled: true
+  - key: search
+    value: tatreez
+    disabled: true
+  - key: sortBy
+    value: name
+    disabled: true
+  - key: order
+    value: asc
+    disabled: true
+auth:
+  type: noauth
+examples: ./.resources/List cultural items.resources/examples
+order: 1000

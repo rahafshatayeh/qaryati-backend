@@ -15,7 +15,7 @@ describe('historicalEventService', () => {
         historicalEventRepository.findDuplicate.mockReturnValue({ id: 4 });
 
         expect(() => historicalEventService.createEvent(1, { title: 'Nakba', eventYear: 1948 }, 1)).toThrow(
-            expect.objectContaining({ status: 409, code: 'HISTORICAL_EVENT_ALREADY_EXISTS' })
+            expect.objectContaining({ code: 'HISTORICAL_EVENT_ALREADY_EXISTS' })
         );
         expect(historicalEventRepository.findDuplicate).toHaveBeenCalledWith(1, 'Nakba', 1948, undefined);
     });

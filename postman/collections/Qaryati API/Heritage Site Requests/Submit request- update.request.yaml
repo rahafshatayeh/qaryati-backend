@@ -1,0 +1,21 @@
+$kind: http-request
+name: "Submit request: update"
+description: Proposes a change to an existing record.
+url: "{{baseUrl}}/heritage-site-requests"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "update",
+      "villageId": 1,
+      "heritageSiteId": 1,
+      "data": {
+        "name": "Old Mosque",
+        "type": "religious_site",
+        "description": "Updated description of the old mosque.",
+        "source": "Village oral history"
+      }
+    }
+examples: ./.resources/Submit request- update.resources/examples
+order: 2000

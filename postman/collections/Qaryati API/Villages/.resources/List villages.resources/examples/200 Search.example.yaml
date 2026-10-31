@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages?search=Burqa&limit=15&page=2"
+  method: GET
+  queryParams:
+    search: Burqa
+    limit: "15"
+    page: "2"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "page": 2,
+        "limit": 15,
+        "total": 0,
+        "totalPages": 0,
+        "search": "Burqa",
+        "sortBy": "currentName",
+        "order": "asc",
+        "data": []
+      }
+order: 2000

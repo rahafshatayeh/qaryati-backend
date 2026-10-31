@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Updates a heritage site directly (full replacement). Admin only.
+
+  Required fields are the same as create. Returns 409 if another record in the village already has the same unique value.
+url: "{{baseUrl}}/villages/1/heritage-sites/1"
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "name": "Old Mosque",
+      "type": "religious_site",
+      "description": "Updated description of the old mosque.",
+      "source": "Village oral history"
+    }
+examples: ./.resources/Update heritage site (Admin).resources/examples
+order: 4000

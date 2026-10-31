@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/1/events"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "title": "Village founded",
+        "eventYear": 1850,
+        "description": "First families settled near the spring.",
+        "source": "Municipality archive"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 409,
+        "code": "HISTORICAL_EVENT_ALREADY_EXISTS",
+        "message": "Returns 409 if an event with the same title and year already exists in the village.",
+        "path": "/api/v1/villages/1/events",
+        "errors": []
+      }
+order: 5000

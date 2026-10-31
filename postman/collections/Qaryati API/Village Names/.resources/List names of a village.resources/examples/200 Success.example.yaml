@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/12/names"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "villageId": 12,
+        "data": [
+          {
+            "id": 6,
+            "villageId": 12,
+            "name": "Old Name One",
+            "type": "historical",
+            "source": null,
+            "createdAt": "2026-10-18T19:05:01.000Z",
+            "updatedAt": "2026-10-18T19:05:01.000Z"
+          },
+          {
+            "id": 7,
+            "villageId": 12,
+            "name": "Old Name Two",
+            "type": "alternative",
+            "source": null,
+            "createdAt": "2026-10-18T19:05:11.000Z",
+            "updatedAt": "2026-10-18T19:05:11.000Z"
+          }
+        ]
+      }
+order: 1000

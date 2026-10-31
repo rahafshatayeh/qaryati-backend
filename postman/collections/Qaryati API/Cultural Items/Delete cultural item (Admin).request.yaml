@@ -1,0 +1,6 @@
+$kind: http-request
+description: Deletes a cultural item permanently. Admin only.
+url: "{{baseUrl}}/villages/1/cultural-items/1"
+method: DELETE
+examples: ./.resources/Delete cultural item (Admin).resources/examples
+order: 5000

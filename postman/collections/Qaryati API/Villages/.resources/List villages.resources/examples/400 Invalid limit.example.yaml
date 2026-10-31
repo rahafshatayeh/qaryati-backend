@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages?limit=500"
+  method: GET
+  queryParams:
+    limit: "500"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-23T17:30:59.200Z",
+        "status": 400,
+        "code": "VALIDATION_FAILED",
+        "message": "Invalid query parameters",
+        "path": "/api/v1/villages?limit=500",
+        "errors": [
+          {
+            "field": "limit",
+            "message": "Limit must be at most 100"
+          }
+        ]
+      }
+order: 4000

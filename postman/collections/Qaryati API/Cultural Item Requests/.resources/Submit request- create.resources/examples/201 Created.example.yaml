@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cultural-item-requests"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "action": "create",
+        "villageId": 1,
+        "data": {
+          "name": "Tatreez embroidery",
+          "category": "craft",
+          "description": "Traditional cross-stitch embroidery of the village.",
+          "source": "Women's cooperative"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Request submitted and waiting for admin review",
+        "data": {
+          "id": 1,
+          "action": "create",
+          "villageId": 1,
+          "name": "Tatreez embroidery",
+          "category": "craft",
+          "description": "Traditional cross-stitch embroidery of the village.",
+          "source": "Women's cooperative",
+          "requestedBy": 2,
+          "createdAt": "2026-10-30T12:00:00.000Z"
+        }
+      }
+order: 1000

@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/historical-event-requests"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "action": "create",
+        "villageId": 1,
+        "data": {
+          "title": "Village founded",
+          "eventYear": 1850,
+          "description": "First families settled near the spring.",
+          "source": "Municipality archive"
+        }
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 401,
+        "code": "AUTH_TOKEN_REQUIRED",
+        "message": "Authentication token is required",
+        "path": "/api/v1/historical-event-requests",
+        "errors": []
+      }
+order: 3000

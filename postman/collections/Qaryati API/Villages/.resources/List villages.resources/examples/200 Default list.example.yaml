@@ -1,0 +1,102 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "page": 1,
+        "limit": 10,
+        "total": 7,
+        "totalPages": 1,
+        "search": "",
+        "sortBy": "currentName",
+        "order": "asc",
+        "data": [
+          {
+            "id": 8,
+            "currentName": "بزاريا",
+            "englishName": "Bizzariya",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-09T11:29:09.000Z",
+            "updatedAt": "2026-10-09T11:29:09.000Z"
+          },
+          {
+            "id": 6,
+            "currentName": "بيت إمرين",
+            "englishName": "Beit Imrin",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-09T11:28:41.000Z",
+            "updatedAt": "2026-10-09T11:28:41.000Z"
+          },
+          {
+            "id": 9,
+            "currentName": "ديربلوط",
+            "englishName": "Dar-Baloot",
+            "governorate": "Salfeet",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-10T14:08:31.000Z",
+            "updatedAt": "2026-10-10T14:08:31.000Z"
+          },
+          {
+            "id": 4,
+            "currentName": "سبسطية",
+            "englishName": "Sabastiya",
+            "governorate": "Nablus",
+            "municipality": "Sebastia",
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-09T11:28:15.000Z",
+            "updatedAt": "2026-10-09T11:28:15.000Z"
+          },
+          {
+            "id": 12,
+            "currentName": "قرية اسماء",
+            "englishName": "Names Village",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-18T19:04:19.000Z",
+            "updatedAt": "2026-10-18T19:04:19.000Z"
+          },
+          {
+            "id": 11,
+            "currentName": "قرية جديدة",
+            "englishName": "New Village",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-18T17:36:37.000Z",
+            "updatedAt": "2026-10-18T17:36:37.000Z"
+          },
+          {
+            "id": 7,
+            "currentName": "ياصيد",
+            "englishName": "Yasid",
+            "governorate": "Nablus",
+            "municipality": null,
+            "nameMeaning": null,
+            "nameOrigin": null,
+            "createdAt": "2026-10-09T11:29:01.000Z",
+            "updatedAt": "2026-10-09T11:29:01.000Z"
+          }
+        ]
+      }
+order: 1000

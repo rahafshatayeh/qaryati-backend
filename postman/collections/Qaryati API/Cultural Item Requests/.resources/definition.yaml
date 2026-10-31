@@ -1,0 +1,3 @@
+$kind: collection
+description: Users propose creating, updating or deleting cultural items. An Admin approves or rejects.
+order: 12000

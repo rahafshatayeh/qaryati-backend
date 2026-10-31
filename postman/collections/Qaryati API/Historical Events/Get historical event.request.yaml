@@ -1,0 +1,8 @@
+$kind: http-request
+description: Returns one historical event. Public. Responds 404 if it does not belong to this village.
+url: "{{baseUrl}}/villages/1/events/1"
+method: GET
+auth:
+  type: noauth
+examples: ./.resources/Get historical event.resources/examples
+order: 2000

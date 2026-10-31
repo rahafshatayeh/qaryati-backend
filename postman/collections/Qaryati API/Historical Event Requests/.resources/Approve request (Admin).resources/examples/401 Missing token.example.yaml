@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/historical-event-requests/1/approve"
+  method: PATCH
+  body:
+    type: json
+    content: |-
+      {
+        "reviewNote": "Verified with the village council."
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 401,
+        "code": "AUTH_TOKEN_REQUIRED",
+        "message": "Authentication token is required",
+        "path": "/api/v1/historical-event-requests/1/approve",
+        "errors": []
+      }
+order: 2000

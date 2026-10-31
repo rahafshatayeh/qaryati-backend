@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/4"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": 4,
+        "currentName": "سبسطية",
+        "englishName": "Sabastiya",
+        "governorate": "Nablus",
+        "municipality": "Sebastia",
+        "nameMeaning": null,
+        "nameOrigin": null,
+        "createdAt": "2026-10-09T11:28:15.000Z",
+        "updatedAt": "2026-10-09T11:28:15.000Z"
+      }
+order: 1000

@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/villages/9999/cultural-items"
+  method: GET
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    content-type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "timestamp": "2026-10-30T12:00:00.000Z",
+        "status": 404,
+        "code": "VILLAGE_NOT_FOUND",
+        "message": "Village not found",
+        "path": "/api/v1/villages/9999/cultural-items",
+        "errors": []
+      }
+order: 2000
