@@ -1,7 +1,7 @@
 $kind: http-request
-name: "Submit request: create"
+name: 'Submit request: create'
 description: Any logged-in user proposes a new record. It waits for Admin review.
-url: "{{baseUrl}}/cultural-item-requests"
+url: '{{baseUrl}}/cultural-item-requests'
 method: POST
 body:
   type: json

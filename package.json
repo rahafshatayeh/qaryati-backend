@@ -17,8 +17,12 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "setupFiles": ["./tests/env.js"],
-    "setupFilesAfterEnv": ["./tests/setup.js"]
+    "setupFiles": [
+      "./tests/env.js"
+    ],
+    "setupFilesAfterEnv": [
+      "./tests/setup.js"
+    ]
   },
   "keywords": [],
   "author": "",
@@ -36,10 +40,12 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
+    "globals": "^17.13.0",
     "jest": "^30.5.2",
     "nodemon": "^3.1.14",
     "prettier": "^3.9.9",

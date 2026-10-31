@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/heritage-site-requests/mine"
+  url: '{{baseUrl}}/heritage-site-requests/mine'
   method: GET
 response:
   statusCode: 200

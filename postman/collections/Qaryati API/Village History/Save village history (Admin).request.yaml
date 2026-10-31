@@ -1,6 +1,6 @@
 $kind: http-request
 description: Creates the overview if the village has none (201), otherwise replaces it (200). Admin only.
-url: "{{baseUrl}}/villages/1/history"
+url: '{{baseUrl}}/villages/1/history'
 method: PUT
 body:
   type: json

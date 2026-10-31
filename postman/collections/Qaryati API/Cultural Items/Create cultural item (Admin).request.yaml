@@ -4,7 +4,7 @@ description: |+
 
   Returns 409 if an item with the same name and category already exists in the village.
 
-url: "{{baseUrl}}/villages/1/cultural-items"
+url: '{{baseUrl}}/villages/1/cultural-items'
 method: POST
 body:
   type: json

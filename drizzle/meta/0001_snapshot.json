@@ -140,12 +140,8 @@
           "name": "village_names_village_id_villages_id_fk",
           "tableFrom": "village_names",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -213,16 +209,12 @@
       "indexes": {
         "users_username_unique": {
           "name": "users_username_unique",
-          "columns": [
-            "username"
-          ],
+          "columns": ["username"],
           "isUnique": true
         },
         "users_email_unique": {
           "name": "users_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         }
       },
@@ -282,9 +274,7 @@
       "indexes": {
         "village_history_village_id_unique": {
           "name": "village_history_village_id_unique",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": true
         }
       },
@@ -293,12 +283,8 @@
           "name": "village_history_village_id_villages_id_fk",
           "tableFrom": "village_history",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -375,12 +361,8 @@
           "name": "historical_events_village_id_villages_id_fk",
           "tableFrom": "historical_events",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }

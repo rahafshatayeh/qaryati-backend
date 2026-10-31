@@ -1,6 +1,6 @@
 $kind: http-request
-name: "Submit request: update"
-url: "{{baseUrl}}/village-name-requests"
+name: 'Submit request: update'
+url: '{{baseUrl}}/village-name-requests'
 method: POST
 body:
   type: json

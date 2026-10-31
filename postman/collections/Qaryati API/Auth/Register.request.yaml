@@ -3,7 +3,7 @@ description: |-
   Creates a new account with role User.  
   Username 3-15 chars, valid email, password 8-72 chars.  
   Rate limited: 20 requests per 15 minutes per IP.
-url: "{{baseUrl}}/auth/register"
+url: '{{baseUrl}}/auth/register'
 method: POST
 body:
   type: json

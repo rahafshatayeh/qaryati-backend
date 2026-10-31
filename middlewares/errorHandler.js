@@ -1,21 +1,24 @@
 const { AppError } = require('../utils/AppError');
 
 const notFoundHandler = (req, res, next) => {
-  next(new AppError(404, 'ROUTE_NOT_FOUND', `Route ${req.originalUrl} not found`));
+  next(
+    new AppError(404, 'ROUTE_NOT_FOUND', `Route ${req.originalUrl} not found`)
+  );
 };
 
 const errorHandler = (err, req, res, next) => {
   const status = err.statusCode || err.status || 500;
   const isKnown = err instanceof AppError;
   if (status === 500) console.error(err);
-if (err.name === 'GeocodingError') {
+  if (err.name === 'GeocodingError') {
     const status = err.httpStatus || 503;
     return res.status(status).json({
-        message: status === 503
-            ? 'Geocoding service temporarily unavailable'
-            : err.message,
+      message:
+        status === 503
+          ? 'Geocoding service temporarily unavailable'
+          : err.message,
     });
-}
+  }
   res.status(status).json({
     success: false,
     timestamp: new Date().toISOString(),

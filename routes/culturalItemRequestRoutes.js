@@ -6,34 +6,42 @@ const authorizeRole = require('../middlewares/authorizeRole');
 const validateBody = require('../middlewares/validateBody');
 const validateParams = require('../middlewares/validateParams');
 const {
-    culturalItemRequestSchema,
-    requestIdParamsSchema,
-    reviewNoteSchema,
+  culturalItemRequestSchema,
+  requestIdParamsSchema,
+  reviewNoteSchema,
 } = require('../utils/culturalItemRequestValidation');
 
 const router = express.Router();
 
-
-router.post('/', authenticate, validateBody(culturalItemRequestSchema), controller.submitRequest);
+router.post(
+  '/',
+  authenticate,
+  validateBody(culturalItemRequestSchema),
+  controller.submitRequest
+);
 router.get('/mine', authenticate, controller.getMyRequests);
 
-
-router.get('/', authenticate, authorizeRole('Admin'), controller.getPendingRequests);
-router.patch(
-    '/:id/approve',
-    authenticate,
-    authorizeRole('Admin'),
-    validateParams(requestIdParamsSchema),
-    validateBody(reviewNoteSchema),
-    controller.approveRequest
+router.get(
+  '/',
+  authenticate,
+  authorizeRole('Admin'),
+  controller.getPendingRequests
 );
 router.patch(
-    '/:id/reject',
-    authenticate,
-    authorizeRole('Admin'),
-    validateParams(requestIdParamsSchema),
-    validateBody(reviewNoteSchema),
-    controller.rejectRequest
+  '/:id/approve',
+  authenticate,
+  authorizeRole('Admin'),
+  validateParams(requestIdParamsSchema),
+  validateBody(reviewNoteSchema),
+  controller.approveRequest
+);
+router.patch(
+  '/:id/reject',
+  authenticate,
+  authorizeRole('Admin'),
+  validateParams(requestIdParamsSchema),
+  validateBody(reviewNoteSchema),
+  controller.rejectRequest
 );
 
 module.exports = router;

@@ -1,6 +1,6 @@
 $kind: http-request
 description: Admin only. Returns all pending village requests, newest first.
-url: "{{baseUrl}}/village-requests"
+url: '{{baseUrl}}/village-requests'
 method: GET
 examples: ./.resources/List pending requests (Admin).resources/examples
 order: 5000

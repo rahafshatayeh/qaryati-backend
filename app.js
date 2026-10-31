@@ -34,7 +34,10 @@ app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/village-requests', villageRequestRoutes);
 app.use('/api/v1/village-name-requests', villageNameRequestRoutes);
 app.use('/api/v1/village-location-requests', villageLocationRequestRoutes);
-app.use('/api/v1/neighboring-location-requests', neighboringLocationRequestRoutes);
+app.use(
+  '/api/v1/neighboring-location-requests',
+  neighboringLocationRequestRoutes
+);
 app.use('/api/v1/historical-event-requests', historicalEventRequestRoutes);
 app.use('/api/v1/cultural-item-requests', culturalItemRequestRoutes);
 app.use('/api/v1/village-history-requests', villageHistoryRequestRoutes);

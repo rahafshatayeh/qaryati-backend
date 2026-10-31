@@ -1,6 +1,6 @@
 $kind: http-request
-name: "Submit request: delete"
-url: "{{baseUrl}}/village-requests"
+name: 'Submit request: delete'
+url: '{{baseUrl}}/village-requests'
 method: POST
 body:
   type: json

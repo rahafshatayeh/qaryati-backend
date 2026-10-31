@@ -1,6 +1,6 @@
 $kind: http-request
 description: Approves a request. The change is applied, the decision is logged in the history table, and the pending row is deleted. Conflicts (duplicates, missing targets) are re-checked and return 409 or 404.
-url: "{{baseUrl}}/historical-event-requests/1/approve"
+url: '{{baseUrl}}/historical-event-requests/1/approve'
 method: PATCH
 body:
   type: json

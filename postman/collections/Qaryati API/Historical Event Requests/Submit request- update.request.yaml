@@ -1,7 +1,7 @@
 $kind: http-request
-name: "Submit request: update"
+name: 'Submit request: update'
 description: Proposes a change to an existing record.
-url: "{{baseUrl}}/historical-event-requests"
+url: '{{baseUrl}}/historical-event-requests'
 method: POST
 body:
   type: json

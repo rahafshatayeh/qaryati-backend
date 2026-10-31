@@ -1,5 +1,5 @@
 $kind: http-request
-name: "Submit request: create"
+name: 'Submit request: create'
 description: |-
   Any logged-in user. Submits a request to add a name to a village. Nothing changes until an admin approves it.
 
@@ -19,7 +19,7 @@ description: |-
   For delete: send action, villageId and villageNameId only.
 
   Errors: 400 VALIDATION_FAILED for invalid body, 401 without token, 404 if the village or the name does not exist (or the name belongs to another village).
-url: "{{baseUrl}}/village-name-requests"
+url: '{{baseUrl}}/village-name-requests'
 method: POST
 body:
   type: json

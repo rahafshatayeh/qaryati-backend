@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages/1/events/1"
+  url: '{{baseUrl}}/villages/1/events/1'
   method: DELETE
 response:
   statusCode: 401

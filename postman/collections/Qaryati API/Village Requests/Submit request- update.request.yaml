@@ -1,7 +1,7 @@
 $kind: http-request
-name: "Submit request: update"
+name: 'Submit request: update'
 description: Any logged-in user. Submits a request to change an existing village. The village is replaced by data only after admin approval.
-url: "{{baseUrl}}/village-requests"
+url: '{{baseUrl}}/village-requests'
 method: POST
 body:
   type: json

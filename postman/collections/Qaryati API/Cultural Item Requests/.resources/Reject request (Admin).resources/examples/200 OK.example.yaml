@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/cultural-item-requests/1/reject"
+  url: '{{baseUrl}}/cultural-item-requests/1/reject'
   method: PATCH
   body:
     type: json

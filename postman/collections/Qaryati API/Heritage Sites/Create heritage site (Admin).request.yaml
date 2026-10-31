@@ -4,7 +4,7 @@ description: |+
 
   Returns 409 if a site with the same name (ignoring case) already exists in the village.
 
-url: "{{baseUrl}}/villages/1/heritage-sites"
+url: '{{baseUrl}}/villages/1/heritage-sites'
 method: POST
 body:
   type: json

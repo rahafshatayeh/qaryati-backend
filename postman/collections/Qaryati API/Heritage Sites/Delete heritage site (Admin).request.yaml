@@ -1,6 +1,6 @@
 $kind: http-request
 description: Deletes a heritage site permanently. Admin only.
-url: "{{baseUrl}}/villages/1/heritage-sites/1"
+url: '{{baseUrl}}/villages/1/heritage-sites/1'
 method: DELETE
 examples: ./.resources/Delete heritage site (Admin).resources/examples
 order: 5000

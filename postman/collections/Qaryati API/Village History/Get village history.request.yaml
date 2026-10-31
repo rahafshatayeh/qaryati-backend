@@ -1,6 +1,6 @@
 $kind: http-request
 description: Returns the history overview of a village. Public. One overview per village. 404 if none exists yet.
-url: "{{baseUrl}}/villages/1/history"
+url: '{{baseUrl}}/villages/1/history'
 method: GET
 auth:
   type: noauth

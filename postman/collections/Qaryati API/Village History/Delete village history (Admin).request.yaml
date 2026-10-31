@@ -1,6 +1,6 @@
 $kind: http-request
 description: Deletes the history overview of a village permanently. Admin only.
-url: "{{baseUrl}}/villages/1/history"
+url: '{{baseUrl}}/villages/1/history'
 method: DELETE
 examples: ./.resources/Delete village history (Admin).resources/examples
 order: 3000

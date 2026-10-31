@@ -1,67 +1,100 @@
 const GeocodingError = require('./geocodingError');
 
 const BASE_URL = 'https://nominatim.openstreetmap.org/search';
+const isAbort = (err) => err && err.name === 'AbortError';
 
 const createNominatimProvider = ({
-    userAgent = process.env.GEOCODER_USER_AGENT || 'qaryati-app/1.0 (student project)',
-    countryCodes = process.env.GEOCODER_COUNTRY_CODES || 'ps',
-    baseUrl = BASE_URL,
+  userAgent = process.env.GEOCODER_USER_AGENT ||
+    'qaryati-app/1.0 (student project)',
+  countryCodes = process.env.GEOCODER_COUNTRY_CODES || 'ps',
+  baseUrl = BASE_URL,
 } = {}) => ({
-    name: 'nominatim',
+  name: 'nominatim',
 
-    // Contract: returns { latitude, longitude, displayName, provider } or null if not found.
-    // Throws GeocodingError ({ retryable }) on failure.
-    async geocode(query, { signal } = {}) {
-        const url = new URL(baseUrl);
-        url.search = new URLSearchParams({
-            q: query,
-            format: 'jsonv2',
-            limit: '1',
-            countrycodes: countryCodes,
-            'accept-language': 'ar',
-        }).toString();
+  async geocode(query, { signal } = {}) {
+    const url = new URL(baseUrl);
+    url.search = new URLSearchParams({
+      q: query,
+      format: 'jsonv2',
+      limit: '1',
+      countrycodes: countryCodes,
+      'accept-language': 'ar',
+    }).toString();
 
-        let res;
-        try {
-            res = await fetch(url, {
-                headers: { 'User-Agent': userAgent },
-                signal,
-            });
-        } catch (err) {
-            // network failure or timeout (abort): temporary, worth retrying
-            throw new GeocodingError('Geocoder unreachable', { retryable: true, cause: err });
+    let res;
+    try {
+      res = await fetch(url, {
+        headers: { 'User-Agent': userAgent },
+        signal,
+      });
+    } catch (err) {
+      if (isAbort(err)) {
+        throw new GeocodingError('Geocoding service timed out', {
+          statusCode: 504,
+          code: 'GEOCODING_TIMEOUT',
+          retryable: true,
+          cause: err,
+        });
+      }
+      throw new GeocodingError('Geocoding service is unreachable', {
+        retryable: true,
+        cause: err,
+      });
+    }
+
+    if (!res.ok) {
+      throw new GeocodingError('Geocoding service is temporarily unavailable', {
+        retryable: res.status === 429 || res.status >= 500,
+        upstreamStatus: res.status,
+      });
+    }
+
+    let results;
+    try {
+      results = await res.json();
+    } catch (err) {
+      if (isAbort(err)) {
+        throw new GeocodingError('Geocoding service timed out', {
+          statusCode: 504,
+          code: 'GEOCODING_TIMEOUT',
+          retryable: true,
+          cause: err,
+        });
+      }
+      throw new GeocodingError(
+        'Geocoding service returned an invalid response',
+        {
+          statusCode: 502,
+          code: 'GEOCODING_BAD_RESPONSE',
+          cause: err,
         }
+      );
+    }
 
-        if (!res.ok) {
-            const retryable = res.status === 429 || res.status >= 500;
-            throw new GeocodingError(`Geocoder responded with ${res.status}`, {
-                retryable,
-                status: res.status,
-            });
+    if (!Array.isArray(results) || results.length === 0) return null;
+
+    const latitude = Number(results[0].lat);
+    const longitude = Number(results[0].lon);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      throw new GeocodingError(
+        'Geocoding service returned invalid coordinates',
+        {
+          statusCode: 502,
+          code: 'GEOCODING_BAD_RESPONSE',
         }
+      );
+    }
 
-        let results;
-        try {
-            results = await res.json();
-        } catch (err) {
-            throw new GeocodingError('Geocoder returned an invalid response', { retryable: false, cause: err });
-        }
-
-        if (!Array.isArray(results) || results.length === 0) return null;
-
-        const latitude = Number(results[0].lat);
-        const longitude = Number(results[0].lon);
-        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-            throw new GeocodingError('Geocoder returned invalid coordinates', { retryable: false });
-        }
-
-        return {
-            latitude,
-            longitude,
-            displayName: results[0].display_name,
-            provider: 'nominatim',
-        };
-    },
+    return {
+      latitude,
+      longitude,
+      displayName: String(results[0].display_name ?? '').replace(
+        /[\u200E\u200F]/g,
+        ''
+      ),
+      provider: 'nominatim',
+    };
+  },
 });
 
 module.exports = { createNominatimProvider };

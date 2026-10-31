@@ -10,23 +10,26 @@ const { villageHistorySchema } = require('../utils/villageHistoryValidation');
 
 const router = express.Router();
 
-
-router.get('/villages/:villageId/history', validateParams(villageParentParamsSchema), controller.getHistory);
+router.get(
+  '/villages/:villageId/history',
+  validateParams(villageParentParamsSchema),
+  controller.getHistory
+);
 
 router.put(
-    '/villages/:villageId/history',
-    authenticate,
-    authorizeRole('Admin'),
-    validateParams(villageParentParamsSchema),
-    validateBody(villageHistorySchema),
-    controller.saveHistory
+  '/villages/:villageId/history',
+  authenticate,
+  authorizeRole('Admin'),
+  validateParams(villageParentParamsSchema),
+  validateBody(villageHistorySchema),
+  controller.saveHistory
 );
 router.delete(
-    '/villages/:villageId/history',
-    authenticate,
-    authorizeRole('Admin'),
-    validateParams(villageParentParamsSchema),
-    controller.deleteHistory
+  '/villages/:villageId/history',
+  authenticate,
+  authorizeRole('Admin'),
+  validateParams(villageParentParamsSchema),
+  controller.deleteHistory
 );
 
 module.exports = router;

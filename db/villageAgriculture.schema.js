@@ -1,5 +1,9 @@
-
-const { sqliteTable, integer, text, primaryKey } = require('drizzle-orm/sqlite-core');
+const {
+  sqliteTable,
+  integer,
+  text,
+  primaryKey,
+} = require('drizzle-orm/sqlite-core');
 const { sql } = require('drizzle-orm');
 const { villages } = require('./schema');
 
@@ -13,18 +17,19 @@ const crops = sqliteTable('crops', {
     .default(sql`(unixepoch())`),
 });
 
-const villageCrops = sqliteTable('village_crops', {
-  villageId: integer('village_id')
-    .notNull()
-    .references(() => villages.id, { onDelete: 'cascade' }),
+const villageCrops = sqliteTable(
+  'village_crops',
+  {
+    villageId: integer('village_id')
+      .notNull()
+      .references(() => villages.id, { onDelete: 'cascade' }),
 
-  cropId: integer('crop_id')
-    .notNull()
-    .references(() => crops.id, { onDelete: 'cascade' }),
-
-}, (table) => [
-  primaryKey({ columns: [table.villageId, table.cropId] }),
-]);
+    cropId: integer('crop_id')
+      .notNull()
+      .references(() => crops.id, { onDelete: 'cascade' }),
+  },
+  (table) => [primaryKey({ columns: [table.villageId, table.cropId] })]
+);
 
 module.exports = {
   crops,

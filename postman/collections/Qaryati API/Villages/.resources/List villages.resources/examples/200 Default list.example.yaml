@@ -1,12 +1,12 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages"
+  url: '{{baseUrl}}/villages'
   method: GET
 response:
   statusCode: 200
   statusText: OK
   headers:
-    access-control-allow-origin: "*"
+    access-control-allow-origin: '*'
     content-type: application/json; charset=utf-8
   body:
     type: json

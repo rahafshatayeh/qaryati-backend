@@ -19,20 +19,20 @@ Requests flow through four layers:
 routes -> middlewares -> controllers -> services -> repositories -> database
 ```
 
-| Folder | Responsibility |
-|---|---|
-| `config/` | Central environment configuration (fails fast if `JWT_SECRET` is missing) |
-| `db/` | Database connection (`index.js`) and Drizzle schema (`schema.js`) |
-| `routes/` | Endpoint definitions under `/api/v1` |
-| `middlewares/` | Auth, role check, body/query/params validation, rate limiting, error handler |
-| `controllers/` | Read the request, call a service, send the response |
-| `services/` | Business rules (permissions, request workflow, transactions) |
-| `repositories/` | The only layer that talks to the database |
-| `utils/` | zod schemas, `AppError` |
-| `scripts/` | Utility scripts (e.g. `seedAdmin.js`) |
-| `tests/` | Integration tests and `tests/unit/` unit tests |
-| `drizzle/` | Generated SQL migrations |
-| `docs/` | Postman collection and ADRs |
+| Folder          | Responsibility                                                               |
+| --------------- | ---------------------------------------------------------------------------- |
+| `config/`       | Central environment configuration (fails fast if `JWT_SECRET` is missing)    |
+| `db/`           | Database connection (`index.js`) and Drizzle schema (`schema.js`)            |
+| `routes/`       | Endpoint definitions under `/api/v1`                                         |
+| `middlewares/`  | Auth, role check, body/query/params validation, rate limiting, error handler |
+| `controllers/`  | Read the request, call a service, send the response                          |
+| `services/`     | Business rules (permissions, request workflow, transactions)                 |
+| `repositories/` | The only layer that talks to the database                                    |
+| `utils/`        | zod schemas, `AppError`                                                      |
+| `scripts/`      | Utility scripts (e.g. `seedAdmin.js`)                                        |
+| `tests/`        | Integration tests and `tests/unit/` unit tests                               |
+| `drizzle/`      | Generated SQL migrations                                                     |
+| `docs/`         | Postman collection and ADRs                                                  |
 
 ## Getting started
 
@@ -47,32 +47,32 @@ npm run dev
 
 ### Environment variables
 
-| Variable | Required | Description |
-|---|---|---|
-| `JWT_SECRET` | yes | Secret used to sign tokens. The server refuses to start without it. |
-| `JWT_EXPIRES_IN` | no | Token lifetime, for example `24h` |
-| `PORT` | no | Server port |
-| `DB_FILE` | no | SQLite file path (`:memory:` in tests) |
-| `BCRYPT_ROUNDS` | no | Password hashing cost, for example `10` (lowered in tests) |
-| `CORS_ORIGIN` | no | Allowed origin(s). `*` allows any origin; set a real origin in production. |
-| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | for seeding | Used by `npm run seed:admin` to create the first Admin |
+| Variable                                          | Required    | Description                                                                |
+| ------------------------------------------------- | ----------- | -------------------------------------------------------------------------- |
+| `JWT_SECRET`                                      | yes         | Secret used to sign tokens. The server refuses to start without it.        |
+| `JWT_EXPIRES_IN`                                  | no          | Token lifetime, for example `24h`                                          |
+| `PORT`                                            | no          | Server port                                                                |
+| `DB_FILE`                                         | no          | SQLite file path (`:memory:` in tests)                                     |
+| `BCRYPT_ROUNDS`                                   | no          | Password hashing cost, for example `10` (lowered in tests)                 |
+| `CORS_ORIGIN`                                     | no          | Allowed origin(s). `*` allows any origin; set a real origin in production. |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | for seeding | Used by `npm run seed:admin` to create the first Admin                     |
 
 `.env.example` lists every variable with placeholder values. Copy it to `.env` and change the values. Never commit `.env`, and never reuse a real password in `.env.example`.
 
 ### npm scripts
 
-| Script | Purpose |
-|---|---|
-| `npm start` | Run the server (`node index.js`) |
-| `npm run dev` | Run with auto-reload (`nodemon index.js`) |
-| `npm test` | Run all tests (`jest --runInBand`) |
-| `npm run lint` | Check code quality with ESLint |
-| `npm run lint:fix` | Fix fixable ESLint problems |
-| `npm run format` | Format all files with Prettier |
-| `npm run db:generate` | Generate SQL migrations from `db/schema.js` |
-| `npm run db:migrate` | Apply migrations to the SQLite file |
-| `npm run db:studio` | Open Drizzle Studio to browse the data |
-| `npm run seed:admin` | Create the first Admin from the `ADMIN_*` variables |
+| Script                | Purpose                                             |
+| --------------------- | --------------------------------------------------- |
+| `npm start`           | Run the server (`node index.js`)                    |
+| `npm run dev`         | Run with auto-reload (`nodemon index.js`)           |
+| `npm test`            | Run all tests (`jest --runInBand`)                  |
+| `npm run lint`        | Check code quality with ESLint                      |
+| `npm run lint:fix`    | Fix fixable ESLint problems                         |
+| `npm run format`      | Format all files with Prettier                      |
+| `npm run db:generate` | Generate SQL migrations from `db/schema.js`         |
+| `npm run db:migrate`  | Apply migrations to the SQLite file                 |
+| `npm run db:studio`   | Open Drizzle Studio to browse the data              |
+| `npm run seed:admin`  | Create the first Admin from the `ADMIN_*` variables |
 
 ### Workflow for database changes
 
@@ -89,14 +89,14 @@ npm run dev
 
 Only two roles exist: **Admin** and **User**.
 
-| Action | Anonymous | User | Admin |
-|---|---|---|---|
-| Register / login | yes | yes | yes |
-| Read villages and names | yes | yes | yes |
-| Submit a change request (create / update / delete) | no | yes | yes |
-| Change villages and names directly | no | no | yes |
-| Approve or reject requests | no | no | yes |
-| Promote a user to Admin / create Admin | no | no | yes |
+| Action                                             | Anonymous | User | Admin |
+| -------------------------------------------------- | --------- | ---- | ----- |
+| Register / login                                   | yes       | yes  | yes   |
+| Read villages and names                            | yes       | yes  | yes   |
+| Submit a change request (create / update / delete) | no        | yes  | yes   |
+| Change villages and names directly                 | no        | no   | yes   |
+| Approve or reject requests                         | no        | no   | yes   |
+| Promote a user to Admin / create Admin             | no        | no   | yes   |
 
 ## Authentication
 
@@ -157,24 +157,24 @@ All errors use one JSON shape, produced by `middlewares/errorHandler.js`:
 - Validation failures return 400 and list the problems in `errors`.
 - Unknown errors return 500 with the code `INTERNAL_ERROR` and a generic message; internals are never leaked.
 
-| Status | Meaning |
-|---|---|
-| 400 | Invalid input or malformed JSON |
-| 401 | Missing or invalid token |
-| 403 | Authenticated but not allowed (role) |
-| 404 | Resource not found |
-| 409 | Conflict (for example duplicate) |
-| 429 | Too many requests (rate limit) |
-| 500 | Unexpected server error |
+| Status | Meaning                              |
+| ------ | ------------------------------------ |
+| 400    | Invalid input or malformed JSON      |
+| 401    | Missing or invalid token             |
+| 403    | Authenticated but not allowed (role) |
+| 404    | Resource not found                   |
+| 409    | Conflict (for example duplicate)     |
+| 429    | Too many requests (rate limit)       |
+| 500    | Unexpected server error              |
 
 ## Indexing
 
 Indexes defined in `db/schema.js`:
 
-| Index | Column | Why |
-|---|---|---|
-| `idx_villages_current_name` | `villages.current_name` | Search and sort by name |
-| `idx_villages_governorate` | `villages.governorate` | Filter by governorate |
+| Index                          | Column                     | Why                                                 |
+| ------------------------------ | -------------------------- | --------------------------------------------------- |
+| `idx_villages_current_name`    | `villages.current_name`    | Search and sort by name                             |
+| `idx_villages_governorate`     | `villages.governorate`     | Filter by governorate                               |
 | `idx_village_names_village_id` | `village_names.village_id` | Fast lookup of a village's names and cascade delete |
 
 ## Security

@@ -12,7 +12,7 @@ description: |-
       
 
   Errors: 400 VALIDATION_FAILED for invalid body, 401 without token, 403 for non-admin, 404 if the village does not exist.
-url: "{{baseUrl}}/villages/1/names"
+url: '{{baseUrl}}/villages/1/names'
 method: POST
 body:
   type: json

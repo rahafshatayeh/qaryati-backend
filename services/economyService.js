@@ -49,32 +49,29 @@ const addActivityToVillage = (villageId, activityId, data) => {
     throw Errors.activityNotFound();
   }
 
-  const existingRelation =
-    economyRepository.getVillageActivity(villageId, activityId);
+  const existingRelation = economyRepository.getVillageActivity(
+    villageId,
+    activityId
+  );
 
   if (existingRelation) {
     throw Errors.villageActivityAlreadyExists();
   }
 
-  return economyRepository.addActivityToVillage(
-    villageId,
-    activityId,
-    data
-  );
+  return economyRepository.addActivityToVillage(villageId, activityId, data);
 };
 
 const removeActivityFromVillage = (villageId, activityId) => {
-  const existingRelation =
-    economyRepository.getVillageActivity(villageId, activityId);
+  const existingRelation = economyRepository.getVillageActivity(
+    villageId,
+    activityId
+  );
 
   if (!existingRelation) {
     throw Errors.villageActivityNotFound();
   }
 
-  return economyRepository.removeActivityFromVillage(
-    villageId,
-    activityId
-  );
+  return economyRepository.removeActivityFromVillage(villageId, activityId);
 };
 
 module.exports = {

@@ -1,7 +1,7 @@
 $kind: http-request
-name: "Submit request: delete"
+name: 'Submit request: delete'
 description: Proposes deleting an existing record.
-url: "{{baseUrl}}/heritage-site-requests"
+url: '{{baseUrl}}/heritage-site-requests'
 method: POST
 body:
   type: json

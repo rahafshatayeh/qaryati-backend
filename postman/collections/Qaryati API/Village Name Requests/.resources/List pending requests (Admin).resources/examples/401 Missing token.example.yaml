@@ -1,12 +1,12 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/village-name-requests"
+  url: '{{baseUrl}}/village-name-requests'
   method: GET
 response:
   statusCode: 401
   statusText: Unauthorized
   headers:
-    Access-Control-Allow-Origin: "*"
+    Access-Control-Allow-Origin: '*'
     Content-Type: application/json; charset=utf-8
   body:
     type: json
