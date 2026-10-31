@@ -22,11 +22,11 @@ description: |-
   Filters and search combine with AND, then sorting, then pagination.
 
   Response: page, limit, total, totalPages, the applied filters, and data (array of villages).
-url: "{{baseUrl}}/villages?page=1&limit=15&search=Burqa&sortBy=governorate&order=asc"
+url: '{{baseUrl}}/villages?page=1&limit=15&search=Burqa&sortBy=governorate&order=asc'
 method: GET
 queryParams:
-  page: "1"
-  limit: "15"
+  page: '1'
+  limit: '15'
   search: Burqa
   sortBy: governorate
   order: asc

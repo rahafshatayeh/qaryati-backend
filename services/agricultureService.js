@@ -3,76 +3,82 @@ const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
 
 const getAllCrops = () => {
-    return agricultureRepository.getAllCrops();
+  return agricultureRepository.getAllCrops();
 };
 
 const getCropById = (cropId) => {
-    const crop = agricultureRepository.getCropById(cropId);
+  const crop = agricultureRepository.getCropById(cropId);
 
-    if (!crop) {
-        throw Errors.cropNotFound();
-    }
+  if (!crop) {
+    throw Errors.cropNotFound();
+  }
 
-    return crop;
+  return crop;
 };
 
 const createCrop = (data) => {
-    const existingCrop = agricultureRepository.getCropByName(data.name);
+  const existingCrop = agricultureRepository.getCropByName(data.name);
 
-    if (existingCrop) {
-        throw Errors.cropAlreadyExists();
-    }
+  if (existingCrop) {
+    throw Errors.cropAlreadyExists();
+  }
 
-    return agricultureRepository.createCrop(data);
+  return agricultureRepository.createCrop(data);
 };
 
 const getCropsByVillageId = (villageId) => {
-    const village = villageRepository.getVillageById(villageId);
+  const village = villageRepository.getVillageById(villageId);
 
-    if (!village) {
-        throw Errors.villageNotFound();
-    }
+  if (!village) {
+    throw Errors.villageNotFound();
+  }
 
-    return agricultureRepository.getCropsByVillageId(villageId);
+  return agricultureRepository.getCropsByVillageId(villageId);
 };
 
 const addCropToVillage = (villageId, cropId) => {
-    const village = villageRepository.getVillageById(villageId);
+  const village = villageRepository.getVillageById(villageId);
 
-    if (!village) {
-        throw Errors.villageNotFound();
-    }
+  if (!village) {
+    throw Errors.villageNotFound();
+  }
 
-    const crop = agricultureRepository.getCropById(cropId);
+  const crop = agricultureRepository.getCropById(cropId);
 
-    if (!crop) {
-        throw Errors.cropNotFound();
-    }
+  if (!crop) {
+    throw Errors.cropNotFound();
+  }
 
-    const existingRelation = agricultureRepository.getVillageCrop(villageId, cropId);
+  const existingRelation = agricultureRepository.getVillageCrop(
+    villageId,
+    cropId
+  );
 
-    if (existingRelation) {
-        throw Errors.villageCropAlreadyExists();
-    }
+  if (existingRelation) {
+    throw Errors.villageCropAlreadyExists();
+  }
 
-    return agricultureRepository.addCropToVillage(villageId, cropId);
+  return agricultureRepository.addCropToVillage(villageId, cropId);
 };
 
 const removeCropFromVillage = (villageId, cropId) => {
-    const existingRelation = agricultureRepository.getVillageCrop(villageId, cropId);
+  const existingRelation = agricultureRepository.getVillageCrop(
+    villageId,
+    cropId
+  );
 
-    if (!existingRelation) {
-        throw Errors.villageCropNotFound();
-    }
+  if (!existingRelation) {
+    throw Errors.villageCropNotFound();
+  }
 
-    return agricultureRepository.removeCropFromVillage(villageId, cropId);
+  return agricultureRepository.removeCropFromVillage(villageId, cropId);
 };
 
 module.exports = {
-    getAllCrops,
-    getCropById,
-    createCrop,
-    getCropsByVillageId,
-    addCropToVillage,
-    removeCropFromVillage,
+  getAllCrops,
+  getCropById,
+  createCrop,
+  getCropsByVillageId,
+  addCropToVillage,
+  removeCropFromVillage,
 };

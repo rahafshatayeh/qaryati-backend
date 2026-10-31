@@ -1,6 +1,6 @@
 $kind: http-request
 description: Rejects a request. Nothing is applied. The decision is logged and the pending row is deleted.
-url: "{{baseUrl}}/historical-event-requests/1/reject"
+url: '{{baseUrl}}/historical-event-requests/1/reject'
 method: PATCH
 body:
   type: json

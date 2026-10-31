@@ -11,18 +11,18 @@ description: |-
   - order (asc | desc), default asc
 
   Response: { villageId, data: [...], pagination: {...} }
-url: "{{baseUrl}}/villages/1/events?page=1&limit=10"
+url: '{{baseUrl}}/villages/1/events?page=1&limit=10'
 method: GET
 queryParams:
   - key: page
-    value: "1"
+    value: '1'
   - key: limit
-    value: "10"
+    value: '10'
   - key: fromYear
-    value: "1800"
+    value: '1800'
     disabled: true
   - key: toYear
-    value: "1948"
+    value: '1948'
     disabled: true
   - key: search
     value: founded

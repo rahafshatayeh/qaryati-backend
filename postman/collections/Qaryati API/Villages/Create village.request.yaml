@@ -2,7 +2,7 @@ $kind: http-request
 description: |-
   Admin only. Creates a village. currentName and governorate are required.  
   The change is recorded in the audit history.
-url: "{{baseUrl}}/villages"
+url: '{{baseUrl}}/villages'
 method: POST
 body:
   type: json

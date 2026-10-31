@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/village-requests/9999/reject"
+  url: '{{baseUrl}}/village-requests/9999/reject'
   method: PATCH
   body:
     type: json
@@ -13,7 +13,7 @@ response:
   statusCode: 404
   statusText: Not Found
   headers:
-    Access-Control-Allow-Origin: "*"
+    Access-Control-Allow-Origin: '*'
     Content-Type: application/json; charset=utf-8
   body:
     type: json

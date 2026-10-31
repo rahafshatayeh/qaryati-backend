@@ -1,9 +1,9 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages/1/cultural-items?limit=500"
+  url: '{{baseUrl}}/villages/1/cultural-items?limit=500'
   method: GET
   queryParams:
-    limit: "500"
+    limit: '500'
 response:
   statusCode: 400
   statusText: Bad Request

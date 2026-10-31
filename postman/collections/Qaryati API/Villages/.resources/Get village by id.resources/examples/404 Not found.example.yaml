@@ -1,12 +1,12 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages/9999"
+  url: '{{baseUrl}}/villages/9999'
   method: GET
 response:
   statusCode: 404
   statusText: Not Found
   headers:
-    access-control-allow-origin: "*"
+    access-control-allow-origin: '*'
     content-type: application/json; charset=utf-8
   body:
     type: json

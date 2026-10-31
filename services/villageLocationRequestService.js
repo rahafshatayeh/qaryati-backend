@@ -4,31 +4,32 @@ const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
 
 const pickLocationFields = (data = {}) =>
-    Object.fromEntries(
-        requestRepository.LOCATION_FIELDS.filter((field) => data[field] !== undefined).map(
-            (field) => [field, data[field]]
-        )
-    );
+  Object.fromEntries(
+    requestRepository.LOCATION_FIELDS.filter(
+      (field) => data[field] !== undefined
+    ).map((field) => [field, data[field]])
+  );
 
 const assertActionIsPossible = (action, villageId) => {
-    const existing = locationRepository.getVillageLocationByVillageId(villageId);
+  const existing = locationRepository.getVillageLocationByVillageId(villageId);
 
-    if (action === 'create' && existing) throw Errors.villageLocationAlreadyExists();
-    if (action !== 'create' && !existing) throw Errors.villageLocationNotFound();
+  if (action === 'create' && existing)
+    throw Errors.villageLocationAlreadyExists();
+  if (action !== 'create' && !existing) throw Errors.villageLocationNotFound();
 };
 
 const submitRequest = (userId, villageId, { action, data }) => {
-    const village = villageRepository.getVillageById(villageId);
-    if (!village) throw Errors.villageNotFound();
+  const village = villageRepository.getVillageById(villageId);
+  if (!village) throw Errors.villageNotFound();
 
-    assertActionIsPossible(action, villageId);
+  assertActionIsPossible(action, villageId);
 
-    return requestRepository.createRequest({
-        ...pickLocationFields(data),
-        action,
-        villageId,
-        requestedBy: userId,
-    });
+  return requestRepository.createRequest({
+    ...pickLocationFields(data),
+    action,
+    villageId,
+    requestedBy: userId,
+  });
 };
 
 const getMyRequests = (userId) => requestRepository.getRequestsByUser(userId);
@@ -36,14 +37,19 @@ const getMyRequests = (userId) => requestRepository.getRequestsByUser(userId);
 const getPendingRequests = () => requestRepository.getPendingRequests();
 
 const review = (requestId, decision, adminId, reviewNote) => {
-    const request = requestRepository.getRequestById(requestId);
-   if (!request) throw Errors.requestNotFound();
+  const request = requestRepository.getRequestById(requestId);
+  if (!request) throw Errors.requestNotFound();
 
-    if (decision === 'approved') {
-        assertActionIsPossible(request.action, request.villageId);
-    }
+  if (decision === 'approved') {
+    assertActionIsPossible(request.action, request.villageId);
+  }
 
-    return requestRepository.reviewRequest({ request, decision, adminId, reviewNote });
+  return requestRepository.reviewRequest({
+    request,
+    decision,
+    adminId,
+    reviewNote,
+  });
 };
 
 module.exports = { submitRequest, getMyRequests, getPendingRequests, review };

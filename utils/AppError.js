@@ -13,56 +13,156 @@ const formatIssues = (issues) =>
   }));
 
 const Errors = {
-  emailExists: () => new AppError(409, 'EMAIL_ALREADY_EXISTS', 'Email is already registered'),
-  usernameTaken: () => new AppError(409, 'USERNAME_ALREADY_TAKEN', 'Username is already taken'),
-  invalidCredentials: () => new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email/username or password'),
+  emailExists: () =>
+    new AppError(409, 'EMAIL_ALREADY_EXISTS', 'Email is already registered'),
+  usernameTaken: () =>
+    new AppError(409, 'USERNAME_ALREADY_TAKEN', 'Username is already taken'),
+  invalidCredentials: () =>
+    new AppError(
+      401,
+      'INVALID_CREDENTIALS',
+      'Invalid email/username or password'
+    ),
   userNotFound: () => new AppError(404, 'USER_NOT_FOUND', 'User not found'),
-  currentPasswordIncorrect: () => new AppError(400, 'CURRENT_PASSWORD_INCORRECT', 'Current password is incorrect'),
-  samePassword: () => new AppError(400, 'PASSWORD_UNCHANGED', 'New password must be different from current password'),
+  currentPasswordIncorrect: () =>
+    new AppError(
+      400,
+      'CURRENT_PASSWORD_INCORRECT',
+      'Current password is incorrect'
+    ),
+  samePassword: () =>
+    new AppError(
+      400,
+      'PASSWORD_UNCHANGED',
+      'New password must be different from current password'
+    ),
 
   invalidInput: (message, issues) =>
     new AppError(400, 'VALIDATION_FAILED', message, formatIssues(issues)),
-  villageNotFound: () => new AppError(404, 'VILLAGE_NOT_FOUND', 'Village not found'),
-  userAlreadyAdmin: () => new AppError(409, 'USER_ALREADY_ADMIN', 'User is already an Admin'),
-  invalidActionType: () => new AppError(400, 'INVALID_ACTION_TYPE', 'Invalid action type. Must be create or update.'),
-  targetEventIdRequiredForUpdate: () => new AppError(400, 'TARGET_EVENT_ID_REQUIRED', 'Target event ID is required for update action.'),
-  targetEventIdRequiredForDeletion: () => new AppError(400, 'TARGET_EVENT_ID_REQUIRED', 'Target event ID is required for deletion.'),
-  requestNotFound: () => new AppError(400, 'REQUEST_NOT_FOUND', 'Request not found'),
-  requestAlreadyProcessed: () => new AppError(400, 'REQUEST_ALREADY_PROCESSED', 'Request already processed'),
-  invalidDecision: () => new AppError(400, 'INVALID_DECISION', 'Invalid decision. Must be APPROVED or REJECTED'),
-  authTokenRequired: () => new AppError(401, 'AUTH_TOKEN_REQUIRED', 'Authentication token is required'),
-  invalidToken: () => new AppError(401, 'INVALID_TOKEN', 'Invalid or expired token'),
-  authRequired: () => new AppError(401, 'AUTH_REQUIRED', 'Authentication required'),
-  forbidden: () => new AppError(403, 'FORBIDDEN', 'You do not have permission to perform this action'),
-  villageLocationNotFound: () => new AppError(404, 'VILLAGE_LOCATION_NOT_FOUND', 'Village location not found'),
-  villageLocationAlreadyExists: () => new AppError(409, 'VILLAGE_LOCATION_ALREADY_EXISTS', 'Village location already exists for this village'),
-  neighboringLocationNotFound: () => new AppError(404, 'NEIGHBORING_LOCATION_NOT_FOUND', 'Neighboring location not found'),
-  villageNameNotFound: () => new AppError(404, 'VILLAGE_NAME_NOT_FOUND', 'Village name not found'),
-  landmarkNotFound: () => new AppError(404, 'LANDMARK_NOT_FOUND', 'Landmark not found'),
-  culturalNotFound: () => new AppError(404, 'CULTURAL_CHARACTERISTIC_NOT_FOUND', 'Cultural characteristic not found'),
-  cropNotFound: () =>
-  new AppError(404, 'CROP_NOT_FOUND', 'Crop not found'),
+  villageNotFound: () =>
+    new AppError(404, 'VILLAGE_NOT_FOUND', 'Village not found'),
+  userAlreadyAdmin: () =>
+    new AppError(409, 'USER_ALREADY_ADMIN', 'User is already an Admin'),
+  invalidActionType: () =>
+    new AppError(
+      400,
+      'INVALID_ACTION_TYPE',
+      'Invalid action type. Must be create or update.'
+    ),
+  targetEventIdRequiredForUpdate: () =>
+    new AppError(
+      400,
+      'TARGET_EVENT_ID_REQUIRED',
+      'Target event ID is required for update action.'
+    ),
+  targetEventIdRequiredForDeletion: () =>
+    new AppError(
+      400,
+      'TARGET_EVENT_ID_REQUIRED',
+      'Target event ID is required for deletion.'
+    ),
+  requestNotFound: () =>
+    new AppError(400, 'REQUEST_NOT_FOUND', 'Request not found'),
+  requestAlreadyProcessed: () =>
+    new AppError(400, 'REQUEST_ALREADY_PROCESSED', 'Request already processed'),
+  invalidDecision: () =>
+    new AppError(
+      400,
+      'INVALID_DECISION',
+      'Invalid decision. Must be APPROVED or REJECTED'
+    ),
+  authTokenRequired: () =>
+    new AppError(
+      401,
+      'AUTH_TOKEN_REQUIRED',
+      'Authentication token is required'
+    ),
+  invalidToken: () =>
+    new AppError(401, 'INVALID_TOKEN', 'Invalid or expired token'),
+  authRequired: () =>
+    new AppError(401, 'AUTH_REQUIRED', 'Authentication required'),
+  forbidden: () =>
+    new AppError(
+      403,
+      'FORBIDDEN',
+      'You do not have permission to perform this action'
+    ),
+  villageLocationNotFound: () =>
+    new AppError(
+      404,
+      'VILLAGE_LOCATION_NOT_FOUND',
+      'Village location not found'
+    ),
+  villageLocationAlreadyExists: () =>
+    new AppError(
+      409,
+      'VILLAGE_LOCATION_ALREADY_EXISTS',
+      'Village location already exists for this village'
+    ),
+  locationNotGeocoded: () =>
+    new AppError(
+      404,
+      'LOCATION_NOT_GEOCODED',
+      'Could not find coordinates for the given location'
+    ),
+  neighboringLocationNotFound: () =>
+    new AppError(
+      404,
+      'NEIGHBORING_LOCATION_NOT_FOUND',
+      'Neighboring location not found'
+    ),
+  villageNameNotFound: () =>
+    new AppError(404, 'VILLAGE_NAME_NOT_FOUND', 'Village name not found'),
+  landmarkNotFound: () =>
+    new AppError(404, 'LANDMARK_NOT_FOUND', 'Landmark not found'),
+  culturalNotFound: () =>
+    new AppError(
+      404,
+      'CULTURAL_CHARACTERISTIC_NOT_FOUND',
+      'Cultural characteristic not found'
+    ),
+  cropNotFound: () => new AppError(404, 'CROP_NOT_FOUND', 'Crop not found'),
 
-cropAlreadyExists: () =>
-  new AppError(409, 'CROP_ALREADY_EXISTS', 'Crop already exists'),
+  cropAlreadyExists: () =>
+    new AppError(409, 'CROP_ALREADY_EXISTS', 'Crop already exists'),
 
-villageCropAlreadyExists: () =>
-  new AppError(409, 'VILLAGE_CROP_ALREADY_EXISTS', 'Crop is already linked to this village'),
+  villageCropAlreadyExists: () =>
+    new AppError(
+      409,
+      'VILLAGE_CROP_ALREADY_EXISTS',
+      'Crop is already linked to this village'
+    ),
 
-villageCropNotFound: () =>
-  new AppError(404, 'VILLAGE_CROP_NOT_FOUND', 'Crop is not linked to this village'),
+  villageCropNotFound: () =>
+    new AppError(
+      404,
+      'VILLAGE_CROP_NOT_FOUND',
+      'Crop is not linked to this village'
+    ),
 
-activityNotFound: () =>
+  activityNotFound: () =>
     new AppError(404, 'ACTIVITY_NOT_FOUND', 'Economic activity not found'),
 
   activityAlreadyExists: () =>
-    new AppError(409, 'ACTIVITY_ALREADY_EXISTS', 'Economic activity already exists'),
+    new AppError(
+      409,
+      'ACTIVITY_ALREADY_EXISTS',
+      'Economic activity already exists'
+    ),
 
   villageActivityAlreadyExists: () =>
-    new AppError(409, 'VILLAGE_ACTIVITY_ALREADY_EXISTS', 'Activity is already linked to this village'),
+    new AppError(
+      409,
+      'VILLAGE_ACTIVITY_ALREADY_EXISTS',
+      'Activity is already linked to this village'
+    ),
 
   villageActivityNotFound: () =>
-    new AppError(404, 'VILLAGE_ACTIVITY_NOT_FOUND', 'Activity is not linked to this village'),
+    new AppError(
+      404,
+      'VILLAGE_ACTIVITY_NOT_FOUND',
+      'Activity is not linked to this village'
+    ),
 };
 
 module.exports = { AppError, Errors };

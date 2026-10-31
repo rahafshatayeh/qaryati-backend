@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages?governorate=Nablus&sortBy=englishName&order=desc"
+  url: '{{baseUrl}}/villages?governorate=Nablus&sortBy=englishName&order=desc'
   method: GET
   queryParams:
     governorate: Nablus
@@ -10,7 +10,7 @@ response:
   statusCode: 200
   statusText: OK
   headers:
-    access-control-allow-origin: "*"
+    access-control-allow-origin: '*'
     content-type: application/json; charset=utf-8
   body:
     type: json

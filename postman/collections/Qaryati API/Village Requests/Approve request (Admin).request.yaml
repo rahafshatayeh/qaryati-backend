@@ -8,7 +8,7 @@ description: |-
       
 
   Errors: 400 for an invalid id or note, 401 without token, 403 for non-admin, 404 if the request does not exist (or was already reviewed) or the village no longer exists.
-url: "{{baseUrl}}/village-requests/5/approve"
+url: '{{baseUrl}}/village-requests/5/approve'
 method: PATCH
 body:
   type: json

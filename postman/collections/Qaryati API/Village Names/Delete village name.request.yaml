@@ -10,7 +10,7 @@ description: |-
       
 
   Errors: 400 for invalid ids, 401 without token, 403 for non-admin, 404 if the village or the name does not exist.
-url: "{{baseUrl}}/villages/1/names/1"
+url: '{{baseUrl}}/villages/1/names/1'
 method: DELETE
 examples: ./.resources/Delete village name.resources/examples
 order: 4000

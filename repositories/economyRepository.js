@@ -27,11 +27,7 @@ const getActivityByName = (name) => {
 };
 
 const createActivity = (data) => {
-  return db
-    .insert(economicActivities)
-    .values(data)
-    .returning()
-    .get();
+  return db.insert(economicActivities).values(data).returning().get();
 };
 
 const getActivitiesByVillageId = (villageId) => {

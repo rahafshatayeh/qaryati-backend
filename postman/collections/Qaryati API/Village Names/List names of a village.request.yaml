@@ -10,7 +10,7 @@ description: |-
   Response: villageId and data (array of names with id, name, type, source, createdAt, updatedAt).
 
   Errors: 400 for an invalid id, 404 if the village does not exist.
-url: "{{baseUrl}}/villages/1/names"
+url: '{{baseUrl}}/villages/1/names'
 method: GET
 examples: ./.resources/List names of a village.resources/examples
 order: 1000

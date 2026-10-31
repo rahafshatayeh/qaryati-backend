@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/cultural-item-requests"
+  url: '{{baseUrl}}/cultural-item-requests'
   method: POST
   body:
     type: json

@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/historical-event-requests"
+  url: '{{baseUrl}}/historical-event-requests'
   method: GET
 response:
   statusCode: 403

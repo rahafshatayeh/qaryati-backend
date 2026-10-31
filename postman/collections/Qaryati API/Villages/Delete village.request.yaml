@@ -2,7 +2,7 @@ $kind: http-request
 description: |-
   Admin only. Deletes the village together with all its names (cascade).  
   The deleted data is saved in the audit history.
-url: "{{baseUrl}}/villages/1"
+url: '{{baseUrl}}/villages/1'
 method: DELETE
 examples: ./.resources/Delete village.resources/examples
 order: 5000

@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages/1/events/9999"
+  url: '{{baseUrl}}/villages/1/events/9999'
   method: GET
 response:
   statusCode: 404

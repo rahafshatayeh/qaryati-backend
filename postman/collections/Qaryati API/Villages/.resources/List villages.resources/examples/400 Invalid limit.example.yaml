@@ -1,14 +1,14 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/villages?limit=500"
+  url: '{{baseUrl}}/villages?limit=500'
   method: GET
   queryParams:
-    limit: "500"
+    limit: '500'
 response:
   statusCode: 400
   statusText: Bad Request
   headers:
-    access-control-allow-origin: "*"
+    access-control-allow-origin: '*'
     content-type: application/json; charset=utf-8
   body:
     type: json

@@ -12,7 +12,7 @@ description: |-
   Body: same as create (name and type are required).
 
   Errors: 400 for invalid body or ids, 401 without token, 403 for non-admin, 404 if the village or the name does not exist.
-url: "{{baseUrl}}/villages/1/names/1"
+url: '{{baseUrl}}/villages/1/names/1'
 method: PUT
 body:
   type: json

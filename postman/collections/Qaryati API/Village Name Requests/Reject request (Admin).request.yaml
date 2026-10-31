@@ -8,7 +8,7 @@ description: |-
       
 
   Errors: 400 for an invalid id or note, 401 without token, 403 for non-admin, 404 if the request does not exist.
-url: "{{baseUrl}}/village-name-requests/7/reject"
+url: '{{baseUrl}}/village-name-requests/7/reject'
 method: PATCH
 examples: ./.resources/Reject request (Admin).resources/examples
 order: 7000

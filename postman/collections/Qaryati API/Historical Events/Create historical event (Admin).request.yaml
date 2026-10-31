@@ -4,7 +4,7 @@ description: |+
 
   Returns 409 if an event with the same title and year already exists in the village.
 
-url: "{{baseUrl}}/villages/1/events"
+url: '{{baseUrl}}/villages/1/events'
 method: POST
 body:
   type: json

@@ -5,9 +5,11 @@
 - Scope: Villages, Village Names
 
 ## Context
+
 Deleting a village must also remove its names. We needed to decide between soft delete (a deleted flag) and hard delete.
 
 ## Decision
+
 - **Hard delete.** Deleting a village removes the row.
 - `village_names.village_id` uses `onDelete: 'cascade'`, so names are removed with the village.
 - SQLite does not enforce foreign keys by default, so the connection runs `PRAGMA foreign_keys = ON` (`sqlite.pragma('foreign_keys = ON')` in `db/index.js`).
@@ -15,9 +17,11 @@ Deleting a village must also remove its names. We needed to decide between soft 
 - Cascade behavior is covered by integration tests.
 
 ## Alternatives considered
+
 - Soft delete (`deleted_at` / `is_deleted`): allows recovery, but every query, index and unique rule must remember to filter deleted rows, and removed data stays in the database. Rejected to keep queries and code simple.
 
 ## Consequences
+
 - (+) Simple queries, no hidden "deleted" rows, no filters to forget.
 - (+) History still answers "who deleted what and when".
 - (-) A deleted village cannot be restored from the main tables; it would have to be re-created from the history record.

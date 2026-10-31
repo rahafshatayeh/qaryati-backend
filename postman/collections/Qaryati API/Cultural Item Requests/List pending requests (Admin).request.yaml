@@ -1,6 +1,6 @@
 $kind: http-request
 description: Returns all pending requests. Admin only.
-url: "{{baseUrl}}/cultural-item-requests"
+url: '{{baseUrl}}/cultural-item-requests'
 method: GET
 examples: ./.resources/List pending requests (Admin).resources/examples
 order: 5000

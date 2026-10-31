@@ -1,6 +1,6 @@
 $kind: http-request
 description: Any logged-in user. Returns the pending name requests submitted by the current user, newest first. Reviewed requests are removed from this list (they are kept in the audit history).
-url: "{{baseUrl}}/village-name-requests/mine"
+url: '{{baseUrl}}/village-name-requests/mine'
 method: GET
 examples: ./.resources/My requests.resources/examples
 order: 4000

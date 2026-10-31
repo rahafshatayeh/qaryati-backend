@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/cultural-item-requests/mine"
+  url: '{{baseUrl}}/cultural-item-requests/mine'
   method: GET
 response:
   statusCode: 401

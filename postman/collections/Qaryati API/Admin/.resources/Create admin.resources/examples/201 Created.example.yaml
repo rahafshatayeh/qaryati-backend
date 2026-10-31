@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/admin/admins"
+  url: '{{baseUrl}}/admin/admins'
   method: POST
   body:
     type: json
@@ -17,7 +17,7 @@ response:
   statusCode: 201
   statusText: Created
   headers:
-    access-control-allow-origin: "*"
+    access-control-allow-origin: '*'
     content-type: application/json; charset=utf-8
   body:
     type: json
