@@ -21,6 +21,7 @@ const culturalItemRoutes = require('./routes/culturalItemRoutes');
 const culturalItemRequestRoutes = require('./routes/culturalItemRequestRoutes');
 const villageHistoryRoutes = require('./routes/villageHistoryRoutes');
 const villageHistoryRequestRoutes = require('./routes/villageHistoryRequestRoutes');
+const communityFacilitiesRoutes = require('./routes/communityFacilitiesRoutes');
 const app = express();
 
 app.use(cors({ origin: config.corsOrigin }));
@@ -48,6 +49,7 @@ app.use('/api/v1', villageHistoryRoutes);
 app.use('/api/v1', villageLocationRoutes);
 app.use('/api/v1', agricultureRoutes);
 app.use('/api/v1', economyRoutes);
+app.use('/api/v1', communityFacilitiesRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
