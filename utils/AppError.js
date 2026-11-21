@@ -163,6 +163,21 @@ const Errors = {
       'VILLAGE_ACTIVITY_NOT_FOUND',
       'Activity is not linked to this village'
     ),
+
+  facilityNotFound: () =>
+    new AppError(
+      404,
+      'FACILITY_NOT_FOUND',
+      'Community facility not found'
+    ),
+
+  facilityAlreadyExists: () =>
+    new AppError(
+      409,
+      'FACILITY_ALREADY_EXISTS',
+      'Community facility already exists in this village'
+    ),
+
 };
 
 module.exports = { AppError, Errors };
