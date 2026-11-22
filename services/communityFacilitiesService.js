@@ -4,14 +4,17 @@ const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
 
 // Get all facilities in a village
-const getFacilitiesByVillageId = (villageId) => {
+const getFacilitiesByVillageId = (villageId, options = {}) => {
   const village = villageRepository.getVillageById(villageId);
 
   if (!village) {
     throw Errors.villageNotFound();
   }
 
-  return communityFacilitiesRepository.getFacilitiesByVillageId(villageId);
+  return communityFacilitiesRepository.getFacilitiesByVillageId(
+    villageId,
+    options
+  );
 };
 
 // Get facility details
@@ -26,18 +29,6 @@ const getFacilityById = (facilityId) => {
 };
 
 // Filter facilities by village and type
-const getFacilitiesByVillageAndType = (villageId, type) => {
-  const village = villageRepository.getVillageById(villageId);
-
-  if (!village) {
-    throw Errors.villageNotFound();
-  }
-
-  return communityFacilitiesRepository.getFacilitiesByVillageAndType(
-    villageId,
-    type
-  );
-};
 
 // Create a new facility
 const createFacility = (data) => {
@@ -104,7 +95,6 @@ const deleteFacility = (facilityId) => {
 module.exports = {
   getFacilitiesByVillageId,
   getFacilityById,
-  getFacilitiesByVillageAndType,
   createFacility,
   updateFacility,
   deleteFacility,
