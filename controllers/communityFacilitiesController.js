@@ -20,18 +20,28 @@ const parseId = (value, fieldName) => {
 const getFacilitiesByVillageId = (req, res, next) => {
   try {
     const villageId = parseId(req.params.villageId, 'villageId');
-   const { type } = req.validated.query;
 
-    const result = type
-      ? communityFacilitiesService.getFacilitiesByVillageAndType(
-          villageId,
-          type
-        )
-      : communityFacilitiesService.getFacilitiesByVillageId(villageId);
+    const { type, page, limit, sortBy, order } = req.validated.query;
+
+    const { data, total } =
+      communityFacilitiesService.getFacilitiesByVillageId(villageId, {
+        type,
+        page,
+        limit,
+        sortBy,
+        order,
+      });
 
     return res.status(200).json({
       success: true,
-      data: result,
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      sortBy,
+      order,
+      type,
+      data,
     });
   } catch (error) {
     return next(error);
