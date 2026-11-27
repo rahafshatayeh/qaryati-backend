@@ -1,66 +1,74 @@
+const {
+  eq,
+  and,
+  asc,
+  desc,
+  gte,
+  lte,
+  lt,
+  gt,
+  ne,
+  count,
+} = require('drizzle-orm');
 const { db } = require('../db');
-const { and, asc, desc, eq, gt, gte, lt, lte, ne, sql } = require('drizzle-orm');
 const {
   populationRecords,
   populationRecordRequestHistory,
 } = require('../db/populationRecords.schema');
 
-// ---------------------------------------------------------------------------
-// Reads
-// ---------------------------------------------------------------------------
+const RECORD_FIELDS = [
+  'population',
+  'referenceDate',
+  'datePrecision',
+  'source',
+  'sourceReference',
+  'notes',
+];
 
-const buildVillageFilter = (villageId, { from, to } = {}) => {
+const buildConditions = (villageId, { from, to } = {}) => {
   const conditions = [eq(populationRecords.villageId, villageId)];
   if (from) conditions.push(gte(populationRecords.referenceDate, from));
   if (to) conditions.push(lte(populationRecords.referenceDate, to));
   return and(...conditions);
 };
 
-// Chronological order (oldest first). Change asc -> desc for newest first.
 const getRecordsByVillage = (
   villageId,
-  { from, to, limit = 50, offset = 0 } = {}
+  { from, to, order = 'asc', limit, offset }
 ) => {
+  const sortOrder = order === 'desc' ? desc : asc;
+
   return db
     .select()
     .from(populationRecords)
-    .where(buildVillageFilter(villageId, { from, to }))
-    .orderBy(asc(populationRecords.referenceDate))
+    .where(buildConditions(villageId, { from, to }))
+    .orderBy(sortOrder(populationRecords.referenceDate))
     .limit(limit)
     .offset(offset)
     .all();
 };
 
-const countRecordsByVillage = (villageId, { from, to } = {}) => {
-  const row = db
-    .select({ total: sql`count(*)` })
+const countRecordsByVillage = (villageId, filters) =>
+  db
+    .select({ total: count() })
     .from(populationRecords)
-    .where(buildVillageFilter(villageId, { from, to }))
-    .get();
-  return Number(row.total);
-};
+    .where(buildConditions(villageId, filters))
+    .get().total;
 
-const getLatestRecord = (villageId) => {
-  return db
+const getLatestRecord = (villageId) =>
+  db
     .select()
     .from(populationRecords)
     .where(eq(populationRecords.villageId, villageId))
     .orderBy(desc(populationRecords.referenceDate))
     .limit(1)
     .get();
-};
 
-const getRecordById = (id) => {
-  return db
-    .select()
-    .from(populationRecords)
-    .where(eq(populationRecords.id, id))
-    .get();
-};
+const getRecordById = (id) =>
+  db.select().from(populationRecords).where(eq(populationRecords.id, id)).get();
 
-// Used for the duplicate check (same village + same reference date)
-const getRecordByVillageAndDate = (villageId, referenceDate) => {
-  return db
+const getRecordByVillageAndDate = (villageId, referenceDate) =>
+  db
     .select()
     .from(populationRecords)
     .where(
@@ -70,152 +78,137 @@ const getRecordByVillageAndDate = (villageId, referenceDate) => {
       )
     )
     .get();
-};
 
-// Closest record before and after a date, for the consistency (jump) check.
-// Pass excludeId when updating, so a record is not compared with itself.
-const getNeighborRecords = (villageId, referenceDate, excludeId) => {
-  const base = [eq(populationRecords.villageId, villageId)];
-  if (excludeId !== undefined && excludeId !== null) {
-    base.push(ne(populationRecords.id, excludeId));
-  }
+// closest record before / after a date (used by the consistency rules).
+// excludeId lets us ignore the record we are updating.
+const getPreviousRecord = (villageId, referenceDate, excludeId) => {
+  const conditions = [
+    eq(populationRecords.villageId, villageId),
+    lt(populationRecords.referenceDate, referenceDate),
+  ];
+  if (excludeId) conditions.push(ne(populationRecords.id, excludeId));
 
-  const previous = db
+  return db
     .select()
     .from(populationRecords)
-    .where(and(...base, lt(populationRecords.referenceDate, referenceDate)))
+    .where(and(...conditions))
     .orderBy(desc(populationRecords.referenceDate))
     .limit(1)
     .get();
+};
 
-  const next = db
+const getNextRecord = (villageId, referenceDate, excludeId) => {
+  const conditions = [
+    eq(populationRecords.villageId, villageId),
+    gt(populationRecords.referenceDate, referenceDate),
+  ];
+  if (excludeId) conditions.push(ne(populationRecords.id, excludeId));
+
+  return db
     .select()
     .from(populationRecords)
-    .where(and(...base, gt(populationRecords.referenceDate, referenceDate)))
+    .where(and(...conditions))
     .orderBy(asc(populationRecords.referenceDate))
     .limit(1)
     .get();
-
-  return { previous: previous ?? null, next: next ?? null };
 };
 
-// ---------------------------------------------------------------------------
-// Low-level writes. They take an executor (db or tx) so that a caller that is
-// already inside a transaction (for example reviewing a request) can reuse them.
-// ---------------------------------------------------------------------------
+// ---- low-level writes that take a transaction (also used by approvals) ----
+const insertRecord = (tx, data) =>
+  tx.insert(populationRecords).values(data).returning().get();
 
-const insertRecord = (exec, data) => {
-  return exec.insert(populationRecords).values(data).returning().get();
-};
-
-const updateRecordById = (exec, id, data) => {
-  return exec
+const updateRecordRow = (tx, id, data) =>
+  tx
     .update(populationRecords)
     .set({ ...data, updatedAt: new Date() })
     .where(eq(populationRecords.id, id))
     .returning()
     .get();
-};
 
-const deleteRecordById = (exec, id) => {
-  exec.delete(populationRecords).where(eq(populationRecords.id, id)).run();
-};
+const deleteRecordRow = (tx, id) =>
+  tx.delete(populationRecords).where(eq(populationRecords.id, id)).run();
 
-const selectRecordById = (exec, id) => {
-  return exec
-    .select()
-    .from(populationRecords)
-    .where(eq(populationRecords.id, id))
-    .get();
-};
+const logDirectChange = (
+  tx,
+  {
+    action,
+    villageId,
+    populationRecordId,
+    requestedData,
+    previousData,
+    adminId,
+  }
+) => {
+  const now = new Date();
 
-// ---------------------------------------------------------------------------
-// History
-// ---------------------------------------------------------------------------
-
-const logHistoryEntry = (tx, entry) => {
   tx.insert(populationRecordRequestHistory)
     .values({
-      action: entry.action,
-      villageId: entry.villageId,
-      populationRecordId: entry.populationRecordId ?? null,
-      decision: entry.decision,
-      requestedData: entry.requestedData ?? null,
-      previousData: entry.previousData ?? null,
-      requestedBy: entry.requestedBy,
-      requestedAt: entry.requestedAt ?? new Date(),
-      reviewedBy: entry.reviewedBy,
-      reviewNote: entry.reviewNote ?? null,
+      action,
+      villageId,
+      populationRecordId: populationRecordId ?? null,
+      decision: 'approved',
+      requestedData: requestedData ?? null,
+      previousData: previousData ?? null,
+      requestedBy: adminId,
+      requestedAt: now,
+      reviewedBy: adminId,
+      reviewNote: 'Direct admin change',
+      reviewedAt: now,
     })
     .run();
 };
 
-const logPopulationChange = (
-  tx,
-  { action, villageId, populationRecordId, requestedData, previousData, adminId }
-) => {
-  logHistoryEntry(tx, {
-    action,
-    villageId,
-    populationRecordId,
-    decision: 'approved',
-    requestedData,
-    previousData,
-    requestedBy: adminId,
-    reviewedBy: adminId,
-    reviewNote: 'Direct admin change',
-  });
-};
+// ---- direct admin changes (written to history in the same transaction) ----
+const createRecord = (villageId, data, adminId) =>
+  db.transaction((tx) => {
+    const record = insertRecord(tx, { ...data, villageId, createdBy: adminId });
 
-// ---------------------------------------------------------------------------
-// Direct admin changes (write the record and its history in one transaction)
-// ---------------------------------------------------------------------------
-
-// recordData must include villageId
-const createPopulationRecord = (recordData, adminId) => {
-  return db.transaction((tx) => {
-    const created = insertRecord(tx, { ...recordData, createdBy: adminId });
-
-    logPopulationChange(tx, {
+    logDirectChange(tx, {
       action: 'create',
-      villageId: created.villageId,
-      populationRecordId: created.id,
-      requestedData: recordData,
+      villageId,
+      populationRecordId: record.id,
+      requestedData: data,
       adminId,
     });
 
-    return created;
+    return record;
   });
-};
 
-const updatePopulationRecordById = (id, recordData, adminId) => {
-  return db.transaction((tx) => {
-    const previous = selectRecordById(tx, id);
+const updateRecord = (id, data, adminId) =>
+  db.transaction((tx) => {
+    const previous = tx
+      .select()
+      .from(populationRecords)
+      .where(eq(populationRecords.id, id))
+      .get();
     if (!previous) return undefined;
 
-    const updated = updateRecordById(tx, id, recordData);
+    const record = updateRecordRow(tx, id, data);
 
-    logPopulationChange(tx, {
+    logDirectChange(tx, {
       action: 'update',
       villageId: previous.villageId,
       populationRecordId: id,
-      requestedData: recordData,
+      requestedData: data,
       previousData: previous,
       adminId,
     });
 
-    return updated;
+    return record;
   });
-};
 
-const deletePopulationRecordById = (id, adminId) => {
-  return db.transaction((tx) => {
-    const previous = selectRecordById(tx, id);
+const deleteRecord = (id, adminId) =>
+  db.transaction((tx) => {
+    const previous = tx
+      .select()
+      .from(populationRecords)
+      .where(eq(populationRecords.id, id))
+      .get();
     if (!previous) return undefined;
 
-    deleteRecordById(tx, id);
+    deleteRecordRow(tx, id);
 
-    logPopulationChange(tx, {
+    logDirectChange(tx, {
       action: 'delete',
       villageId: previous.villageId,
       populationRecordId: id,
@@ -225,22 +218,20 @@ const deletePopulationRecordById = (id, adminId) => {
 
     return previous;
   });
-};
 
 module.exports = {
+  RECORD_FIELDS,
   getRecordsByVillage,
   countRecordsByVillage,
   getLatestRecord,
   getRecordById,
   getRecordByVillageAndDate,
-  getNeighborRecords,
+  getPreviousRecord,
+  getNextRecord,
   insertRecord,
-  updateRecordById,
-  deleteRecordById,
-  selectRecordById,
-  logHistoryEntry,
-  logPopulationChange,
-  createPopulationRecord,
-  updatePopulationRecordById,
-  deletePopulationRecordById,
+  updateRecordRow,
+  deleteRecordRow,
+  createRecord,
+  updateRecord,
+  deleteRecord,
 };

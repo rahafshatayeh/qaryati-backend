@@ -21,7 +21,12 @@ const culturalItemRoutes = require('./routes/culturalItemRoutes');
 const culturalItemRequestRoutes = require('./routes/culturalItemRequestRoutes');
 const villageHistoryRoutes = require('./routes/villageHistoryRoutes');
 const villageHistoryRequestRoutes = require('./routes/villageHistoryRequestRoutes');
+<<<<<<< Updated upstream
 const communityFacilitiesRoutes = require('./routes/communityFacilitiesRoutes');
+=======
+const populationRoutes = require('./routes/populationRoutes');
+const populationRecordRequestRoutes = require('./routes/populationRecordRequestRoutes');
+>>>>>>> Stashed changes
 const app = express();
 
 app.use(cors({ origin: config.corsOrigin }));
@@ -42,6 +47,7 @@ app.use(
 app.use('/api/v1/historical-event-requests', historicalEventRequestRoutes);
 app.use('/api/v1/cultural-item-requests', culturalItemRequestRoutes);
 app.use('/api/v1/village-history-requests', villageHistoryRequestRoutes);
+app.use('/api/v1/population-record-requests', populationRecordRequestRoutes);
 
 app.use('/api/v1', historicalEventRoutes);
 app.use('/api/v1', culturalItemRoutes);
@@ -49,7 +55,11 @@ app.use('/api/v1', villageHistoryRoutes);
 app.use('/api/v1', villageLocationRoutes);
 app.use('/api/v1', agricultureRoutes);
 app.use('/api/v1', economyRoutes);
+<<<<<<< Updated upstream
 app.use('/api/v1', communityFacilitiesRoutes);
+=======
+app.use('/api/v1', populationRoutes);
+>>>>>>> Stashed changes
 
 app.use(notFoundHandler);
 app.use(errorHandler);

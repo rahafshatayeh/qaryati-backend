@@ -6,6 +6,7 @@ class AppError extends Error {
     this.details = details;
   }
 }
+
 const formatIssues = (issues) =>
   issues.map((issue) => ({
     field: issue.path.join('.'),
@@ -164,6 +165,7 @@ const Errors = {
       'Activity is not linked to this village'
     ),
 
+<<<<<<< Updated upstream
   facilityNotFound: () =>
     new AppError(
       404,
@@ -178,6 +180,36 @@ const Errors = {
       'Community facility already exists in this village'
     ),
 
+=======
+  populationRecordNotFound: () =>
+    new AppError(
+      404,
+      'POPULATION_RECORD_NOT_FOUND',
+      'Population record not found'
+    ),
+
+  populationRecordAlreadyExists: () =>
+    new AppError(
+      409,
+      'POPULATION_RECORD_ALREADY_EXISTS',
+      'A population record already exists for this village on this date'
+    ),
+
+  populationInconsistent: (details) =>
+    new AppError(
+      400,
+      'POPULATION_INCONSISTENT',
+      'Population value is inconsistent with neighbouring records',
+      details
+    ),
+
+  populationRequestAlreadyPending: () =>
+    new AppError(
+      409,
+      'POPULATION_REQUEST_ALREADY_PENDING',
+      'A similar request is already waiting for admin review'
+    ),
+>>>>>>> Stashed changes
 };
 
 module.exports = { AppError, Errors };
