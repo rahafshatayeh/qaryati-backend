@@ -197,97 +197,378 @@ npm test
 - API: `docs/qaryati.postman_collection.json` (import into Postman; variables `baseUrl` and `token`)
 - Design decisions: `docs/adr/`
 
-
-
 ---
 
 # Geography & Location (Feature 2)
 
-Village geography is stored separately from the village identity record.
+Village geography is stored separately from the village identity record, so
+the identity data (names, governorate) and the location data can be reviewed
+and corrected independently.
 
-A village location can include latitude, longitude, coordinate source,
-location summary, terrain, access description, elevation, and land area.
+A village has at most one location record and any number of neighboring
+locations.
 
-Direct location create, update, and delete operations are restricted
-to Admin users.
+| Location field       | Type   | Required | Notes                             |
+| -------------------- | ------ | -------- | --------------------------------- |
+| `latitude`           | number | yes      | -90 to 90                         |
+| `longitude`          | number | yes      | -180 to 180                       |
+| `coordinatesSource`  | text   | yes      | Where the coordinates come from   |
+| `locationSummary`    | text   | yes      | Short structured description      |
+| `terrain`            | text   | no       |                                   |
+| `accessDescription`  | text   | no       | How to reach the village          |
+| `elevationMeters`    | number | no       |                                   |
+| `landAreaDunums`     | number | no       | Must be greater than 0            |
+| `measurementsSource` | text   | no       | Source of elevation and land area |
+
+| Neighboring field | Type   | Required | Notes                                                                                    |
+| ----------------- | ------ | -------- | ---------------------------------------------------------------------------------------- |
+| `neighborName`    | text   | yes      |                                                                                          |
+| `neighborType`    | text   | no       | For example `village`, `town`, `city`                                                    |
+| `direction`       | enum   | no       | `north`, `south`, `east`, `west`, `north-east`, `north-west`, `south-east`, `south-west` |
+| `distanceKm`      | number | no       | Must be greater than 0                                                                   |
+| `sourceInfo`      | text   | no       |                                                                                          |
+
+## Who can do what
+
+- **Reading** location data is public (no token).
+- **Direct** create, update and delete are **Admin only**. A normal user gets
+  `403`, a missing token gets `401`.
+- A normal user changes data through a **request** (`create`, `update` or
+  `delete`). The request waits for an Admin, who approves (the change is
+  applied) or rejects it. See `docs/adr/0001-change-request-workflow.md`.
 
 ## Geography endpoints
 
-All paths are relative to:
+All paths are relative to `http://localhost:3000/api/v1`.
 
-`http://localhost:3000/api/v1`
+### Direct endpoints (15)
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| GET | `/villages/location/nearby` | Find nearby villages | Public |
-| GET | `/villages/:villageId/location` | Get village location | Public |
-| GET | `/villages/:villageId/location/coordinates` | Get coordinates | Public |
-| GET | `/villages/:villageId/location/summary` | Get location summary | Public |
-| GET | `/villages/:villageId/location/terrain` | Get terrain | Public |
-| GET | `/villages/:villageId/location/access` | Get access description | Public |
-| GET | `/villages/:villageId/location/measurements` | Get measurements | Public |
-| POST | `/villages/:villageId/location` | Create location | Admin |
-| PUT | `/villages/:villageId/location` | Update location | Admin |
-| DELETE | `/villages/:villageId/location` | Delete location | Admin |
-| GET | `/villages/:villageId/neighboring-locations` | List neighboring places | Public |
-| GET | `/villages/:villageId/neighboring-locations/:id` | Get neighboring place | Public |
-| POST | `/villages/:villageId/neighboring-locations` | Create neighboring place | Admin |
-| PUT | `/villages/:villageId/neighboring-locations/:id` | Update neighboring place | Admin |
-| DELETE | `/villages/:villageId/neighboring-locations/:id` | Delete neighboring place | Admin |
+| Method | Endpoint                                         | Description               | Access |
+| ------ | ------------------------------------------------ | ------------------------- | ------ |
+| GET    | `/villages/location/nearby`                      | Find nearby villages      | Public |
+| GET    | `/villages/:villageId/location`                  | Get full village location | Public |
+| GET    | `/villages/:villageId/location/coordinates`      | Get coordinates           | Public |
+| GET    | `/villages/:villageId/location/summary`          | Get location summary      | Public |
+| GET    | `/villages/:villageId/location/terrain`          | Get terrain               | Public |
+| GET    | `/villages/:villageId/location/access`           | Get access description    | Public |
+| GET    | `/villages/:villageId/location/measurements`     | Get elevation and area    | Public |
+| POST   | `/villages/:villageId/location`                  | Create location           | Admin  |
+| PUT    | `/villages/:villageId/location`                  | Update location (partial) | Admin  |
+| DELETE | `/villages/:villageId/location`                  | Delete location           | Admin  |
+| GET    | `/villages/:villageId/neighboring-locations`     | List neighboring places   | Public |
+| GET    | `/villages/:villageId/neighboring-locations/:id` | Get one neighboring place | Public |
+| POST   | `/villages/:villageId/neighboring-locations`     | Create neighboring place  | Admin  |
+| PUT    | `/villages/:villageId/neighboring-locations/:id` | Update neighbor (partial) | Admin  |
+| DELETE | `/villages/:villageId/neighboring-locations/:id` | Delete neighboring place  | Admin  |
+
+### Request endpoints (10)
+
+`/village-location-requests` and `/neighboring-location-requests` have the
+same five endpoints each:
+
+| Method | Endpoint       | Description                               | Access    |
+| ------ | -------------- | ----------------------------------------- | --------- |
+| POST   | `/`            | Submit a create / update / delete request | Logged in |
+| GET    | `/mine`        | My own requests                           | Logged in |
+| GET    | `/`            | List pending requests                     | Admin     |
+| PATCH  | `/:id/approve` | Approve and apply the change              | Admin     |
+| PATCH  | `/:id/reject`  | Reject the request                        | Admin     |
+
+### External endpoint (1)
+
+| Method | Endpoint                | Description                           | Access    |
+| ------ | ----------------------- | ------------------------------------- | --------- |
+| GET    | `/geocode?query=Nablus` | Place name to coordinates (Nominatim) | Logged in |
+
+The ready-to-run Postman requests for all 26 endpoints are in
+`docs/qaryati.postman_collection.json` (folders `Geography & Location` and
+`External Geocoding`).
+
+## Request and response examples
+
+Send the token as `Authorization: Bearer <token>`.
+
+**Create a location (Admin)** `POST /villages/1/location`
+
+The village id comes from the URL only. Do not send `villageId` in the body:
+unknown fields are rejected with `400`.
+
+```json
+{
+  "latitude": 32.1536,
+  "longitude": 35.2956,
+  "coordinatesSource": "Survey of Palestine map sheet",
+  "locationSummary": "Village south-east of Nablus",
+  "terrain": "Hilly",
+  "elevationMeters": 520,
+  "landAreaDunums": 1200,
+  "measurementsSource": "Municipal records"
+}
+```
+
+Response `201`:
+
+```json
+{
+  "success": true,
+  "message": "Village location created successfully",
+  "data": { "id": 1, "villageId": 1, "latitude": 32.1536, "...": "..." }
+}
+```
+
+**Partial update (Admin)** `PUT /villages/1/location`
+
+Send only the fields to change. The other fields keep their value. An empty
+body is rejected with `400`.
+
+```json
+{ "terrain": "Mountainous", "elevationMeters": 540 }
+```
+
+**Nearby villages** `GET /villages/location/nearby?lat=32.15&lng=35.29&radiusKm=10&limit=20&offset=0`
+
+`radiusKm` defaults to 10 (max 100), `limit` to 20 (max 100), `offset` to 0.
+Results are sorted by distance:
+
+```json
+{
+  "success": true,
+  "message": "Nearby villages retrieved successfully",
+  "data": [
+    {
+      "villageId": 1,
+      "latitude": 32.1536,
+      "longitude": 35.2956,
+      "distanceKm": 0.66,
+      "...": "..."
+    }
+  ],
+  "pagination": { "limit": 20, "offset": 0, "count": 1 }
+}
+```
+
+**Submit a request (any logged-in user)** `POST /village-location-requests`
+
+In a request the village id **is** part of the body, together with `action`:
+
+```json
+{
+  "action": "update",
+  "villageId": 1,
+  "data": { "terrain": "Mountainous" }
+}
+```
+
+- `create`: needs the full `data` object.
+- `update`: `data` is partial (at least one field).
+- `delete`: no `data`.
+
+For neighboring locations, `update` and `delete` also need
+`neighboringLocationId`.
+
+**Approve or reject (Admin)** `PATCH /village-location-requests/1/approve`
+
+```json
+{ "reviewNote": "Coordinates verified against the survey map" }
+```
+
+`reviewNote` is optional. A request that does not exist, or was already
+processed, returns `400 REQUEST_NOT_FOUND`.
+
+## Geography errors
+
+Every error uses the unified format described in [Error model](#error-model)
+(`success`, `status`, `code`, `message`, `path`, `errors[]`).
+
+| Status | Code                              | When                                                  |
+| ------ | --------------------------------- | ----------------------------------------------------- |
+| 400    | `VALIDATION_FAILED`               | Invalid body, query or id; empty partial update       |
+| 400    | `REQUEST_NOT_FOUND`               | Approve/reject a missing or already processed request |
+| 401    | `AUTH_TOKEN_REQUIRED`             | No token on a protected endpoint                      |
+| 403    | `FORBIDDEN`                       | A normal user calls an Admin endpoint                 |
+| 404    | `VILLAGE_NOT_FOUND`               | The village does not exist                            |
+| 404    | `VILLAGE_LOCATION_NOT_FOUND`      | The village has no location yet                       |
+| 404    | `NEIGHBORING_LOCATION_NOT_FOUND`  | The neighboring location does not exist               |
+| 409    | `VILLAGE_LOCATION_ALREADY_EXISTS` | Creating a second location for the same village       |
+| 429    | `RATE_LIMIT_EXCEEDED`             | More than 10 geocode requests per minute              |
 
 ## External Geocoding Integration
 
-The project integrates with Nominatim (OpenStreetMap) to convert
-a place name or address into geographic coordinates.
+The project integrates with Nominatim (OpenStreetMap) to convert a place name
+into coordinates, so a contributor can fill `latitude` and `longitude` instead
+of typing them.
 
-Endpoint:
+`GET /api/v1/geocode?query=Beita` (token required, `query` is 2 to 200
+characters)
 
-`GET /api/v1/geocode?query=Nablus`
+```json
+{
+  "success": true,
+  "message": "Location found",
+  "data": {
+    "latitude": 32.1536,
+    "longitude": 35.2956,
+    "displayName": "Beita, Nablus Governorate, West Bank",
+    "provider": "nominatim",
+    "cached": false
+  }
+}
+```
 
-Authentication is required.
+`cached` is `true` when the answer came from the in-memory cache and the
+provider was not called.
 
-The endpoint is limited to 10 requests per minute per client IP.
+### How the integration is protected
 
-The integration uses a provider abstraction:
+| Protection     | Behavior                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Rate limit     | 10 requests per minute per client IP on the endpoint (`429`)                                                                                           |
+| Request pacing | At most one call per second to the provider (Nominatim policy). If the queue would wait more than 5 s the request fails fast with `503 GEOCODING_BUSY` |
+| Timeout        | 5 s per provider call (`GEOCODER_TIMEOUT_MS`). A timeout returns `504 GEOCODING_TIMEOUT`                                                               |
+| Retry          | Up to 2 retries (`GEOCODER_MAX_RETRIES`) with exponential backoff (500 ms, then 1 s), only for errors that can succeed on retry                        |
+| Cache          | In-memory, 24 hours, at most 500 entries. Also caches "not found" results                                                                              |
+| De-duplication | Identical concurrent queries share one provider call                                                                                                   |
+| Abstraction    | The service only needs a provider with a `geocode()` method, so Nominatim can be replaced                                                              |
 
-- `services/geocoding/nominatimProvider.js`
-- `services/geocoding/geocodingService.js`
-- `services/geocoding/geocodingError.js`
-- `services/geocoding/index.js`
+Code layout:
 
-The geocoding service provides:
+- `services/geocoding/nominatimProvider.js`: the only file that knows Nominatim
+- `services/geocoding/geocodingService.js`: cache, pacing, timeout, retry
+- `services/geocoding/geocodingError.js`: error type (extends `AppError`)
+- `services/geocoding/index.js`: the configured singleton
+- `controllers/geocodingController.js`, `middlewares/geocodeRateLimiter.js`
 
-- Request timeout handling.
-- Retry handling for retryable upstream errors.
-- Request pacing to respect provider limits.
-- Caching of results.
-- Deduplication of concurrent requests.
-- Provider isolation to allow future provider replacement.
+### Geocoding errors
 
-The external provider is not used as a source of permanent village
-data without verification. Administrators should verify coordinates
-and store them with an appropriate source.
+| Status | Code                     | When                                      |
+| ------ | ------------------------ | ----------------------------------------- |
+| 400    | `VALIDATION_FAILED`      | `query` missing, too short or too long    |
+| 401    | `AUTH_TOKEN_REQUIRED`    | No token                                  |
+| 404    | `LOCATION_NOT_GEOCODED`  | The provider found nothing for the query  |
+| 429    | `RATE_LIMIT_EXCEEDED`    | Endpoint limit reached                    |
+| 502    | `GEOCODING_BAD_RESPONSE` | The provider returned an invalid response |
+| 503    | `GEOCODING_BUSY`         | Too many queued provider calls            |
+| 504    | `GEOCODING_TIMEOUT`      | The provider did not answer in time       |
 
-## Geocoding environment variables
+The external provider is not a source of permanent village data. Coordinates
+found this way must be verified, and stored through the normal workflow with an
+appropriate `coordinatesSource`.
 
-| Variable | Default | Description |
-|---|---|---|
-| `GEOCODER_USER_AGENT` | `qaryati-app/1.0 (student project)` | Identifies the application |
-| `GEOCODER_COUNTRY_CODES` | `ps` | Country code filter |
-| `GEOCODER_TIMEOUT_MS` | `5000` | Request timeout |
-| `GEOCODER_MAX_RETRIES` | `2` | Number of retries |
+### Geocoding environment variables
+
+All are optional (defaults shown) and are not listed in `.env.example`.
+
+| Variable                 | Default                             | Description                |
+| ------------------------ | ----------------------------------- | -------------------------- |
+| `GEOCODER_USER_AGENT`    | `qaryati-app/1.0 (student project)` | Identifies the application |
+| `GEOCODER_COUNTRY_CODES` | `ps`                                | Country code filter        |
+| `GEOCODER_TIMEOUT_MS`    | `5000`                              | Request timeout            |
+| `GEOCODER_MAX_RETRIES`   | `2`                                 | Number of retries          |
 
 ## Feature 2 testing
 
-Feature 2 includes:
+- Unit tests: `tests/unit/villageLocationService.test.js`,
+  `neighboringLocationService.test.js`, `geocodingService.test.js`,
+  `nominatimProvider.test.js`
+- Integration tests: `tests/geography.test.js` (direct endpoints),
+  `villageLocationRequest.test.js` and `neighboringLocationRequest.test.js`
+  (request workflow), `geocodingRateLimiter.test.js`
 
-- Village location unit tests.
-- Neighboring location unit tests.
-- Geography API integration tests.
-- Geocoding service unit tests.
-- Nominatim provider unit tests.
-- Geocoding rate limiter integration tests.
+```bash
+npx jest tests/geography.test.js tests/villageLocationRequest.test.js tests/neighboringLocationRequest.test.js tests/geocodingRateLimiter.test.js --runInBand
+npm test
+```
 
-Run all tests using:
+---
 
-`npm test`
+# Population Records (Feature 3)
+
+Each village keeps a **history** of population records. A record is one
+measurement: a value, the date it refers to, and where it comes from.
+
+| Field             | Type    | Required | Rule                                                   |
+| ----------------- | ------- | -------- | ------------------------------------------------------ |
+| `population`      | integer | yes      | 0 to 1,000,000                                         |
+| `referenceDate`   | text    | yes      | `YYYY-MM-DD`, a real date, from 1800-01-01 up to today |
+| `datePrecision`   | enum    | no       | `year` or `day` (default `day`)                        |
+| `source`          | text    | yes      | 2 to 200 characters                                    |
+| `sourceReference` | text    | no       | Up to 500 characters. Send `""` on update to clear it  |
+| `notes`           | text    | no       | Up to 1000 characters. Send `""` on update to clear it |
+
+## Population endpoints
+
+All paths are relative to `http://localhost:3000/api/v1`.
+
+| Method | Endpoint                                  | Description                    | Access    |
+| ------ | ----------------------------------------- | ------------------------------ | --------- |
+| GET    | `/villages/:villageId/population`         | Population history (paginated) | Public    |
+| GET    | `/villages/:villageId/population/latest`  | Most recent record             | Public    |
+| GET    | `/villages/:villageId/population/:id`     | One record                     | Public    |
+| POST   | `/villages/:villageId/population`         | Add a record                   | Admin     |
+| PUT    | `/villages/:villageId/population/:id`     | Update a record (partial)      | Admin     |
+| DELETE | `/villages/:villageId/population/:id`     | Delete a record                | Admin     |
+| POST   | `/population-record-requests`             | Submit create/update/delete    | Logged in |
+| GET    | `/population-record-requests/mine`        | My requests                    | Logged in |
+| GET    | `/population-record-requests`             | Pending requests               | Admin     |
+| PATCH  | `/population-record-requests/:id/approve` | Approve and apply              | Admin     |
+| PATCH  | `/population-record-requests/:id/reject`  | Reject                         | Admin     |
+
+History query: `from`, `to` (`YYYY-MM-DD`, `from` must not be after `to`),
+`order` (`asc` default, or `desc`), `page` (default 1), `limit` (default 20,
+max 100). The response has `data` and `pagination`
+(`page`, `limit`, `total`, `totalPages`).
+
+A request body looks like the Geography one: `action`, `villageId`, and for
+`update` / `delete` also `populationRecordId`.
+
+```json
+{
+  "action": "create",
+  "villageId": 1,
+  "data": {
+    "population": 2450,
+    "referenceDate": "2017-01-01",
+    "datePrecision": "year",
+    "source": "Palestinian Central Bureau of Statistics",
+    "sourceReference": "Census 2017"
+  }
+}
+```
+
+## Validation and consistency rules
+
+Beyond the field rules above, the service protects the quality of the history:
+
+- **One record per village and date.** A second record for the same date is
+  rejected with `409 POPULATION_RECORD_ALREADY_EXISTS`.
+- **Plausible changes only.** Compared with the previous and next record of the
+  same village, a value more than 4 times larger or smaller than a neighbor is
+  rejected with `400 POPULATION_INCONSISTENT` (the neighbor's date and value are
+  in `errors[]`).
+- **Re-checked on approval.** The rules run again when an Admin approves a
+  request, because the history may have changed since it was submitted.
+- **No duplicate pending requests.** A similar request that is still waiting
+  returns `409 POPULATION_REQUEST_ALREADY_PENDING`.
+- **Atomic writes.** A change and its history row are written in one database
+  transaction, so they succeed or fail together.
+
+## Population errors
+
+| Status    | Code                                 | When                                                       |
+| --------- | ------------------------------------ | ---------------------------------------------------------- |
+| 400       | `VALIDATION_FAILED`                  | Invalid body, query or id                                  |
+| 400       | `POPULATION_INCONSISTENT`            | Value too far from neighboring records                     |
+| 400       | `REQUEST_NOT_FOUND`                  | Approve/reject a missing or processed request              |
+| 401 / 403 | `AUTH_TOKEN_REQUIRED` / `FORBIDDEN`  | Missing token / not an Admin                               |
+| 404       | `VILLAGE_NOT_FOUND`                  | The village does not exist                                 |
+| 404       | `POPULATION_RECORD_NOT_FOUND`        | The record does not exist (or no record yet for `/latest`) |
+| 409       | `POPULATION_RECORD_ALREADY_EXISTS`   | Same village and date already recorded                     |
+| 409       | `POPULATION_REQUEST_ALREADY_PENDING` | A similar request is already waiting                       |
+
+## Feature 3 testing
+
+- Integration: `tests/populationApi.test.js`
+
+```bash
+npx jest tests/populationApi.test.js --runInBand
+```

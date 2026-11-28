@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const app = require('../app');
 const {
@@ -131,7 +130,7 @@ describe('Village Location Requests', () => {
       .get(`/api/v1/villages/${villageId}/location`);
 
     expect(location.status).toBe(200);
-    expect(location.body.latitude).toBe(locationData.latitude);
-    expect(location.body.longitude).toBe(locationData.longitude);
+    expect(location.body.data.latitude).toBe(locationData.latitude);
+    expect(location.body.data.longitude).toBe(locationData.longitude);
   });
 });
