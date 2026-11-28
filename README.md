@@ -196,3 +196,98 @@ npm test
 
 - API: `docs/qaryati.postman_collection.json` (import into Postman; variables `baseUrl` and `token`)
 - Design decisions: `docs/adr/`
+
+
+
+---
+
+# Geography & Location (Feature 2)
+
+Village geography is stored separately from the village identity record.
+
+A village location can include latitude, longitude, coordinate source,
+location summary, terrain, access description, elevation, and land area.
+
+Direct location create, update, and delete operations are restricted
+to Admin users.
+
+## Geography endpoints
+
+All paths are relative to:
+
+`http://localhost:3000/api/v1`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/villages/location/nearby` | Find nearby villages | Public |
+| GET | `/villages/:villageId/location` | Get village location | Public |
+| GET | `/villages/:villageId/location/coordinates` | Get coordinates | Public |
+| GET | `/villages/:villageId/location/summary` | Get location summary | Public |
+| GET | `/villages/:villageId/location/terrain` | Get terrain | Public |
+| GET | `/villages/:villageId/location/access` | Get access description | Public |
+| GET | `/villages/:villageId/location/measurements` | Get measurements | Public |
+| POST | `/villages/:villageId/location` | Create location | Admin |
+| PUT | `/villages/:villageId/location` | Update location | Admin |
+| DELETE | `/villages/:villageId/location` | Delete location | Admin |
+| GET | `/villages/:villageId/neighboring-locations` | List neighboring places | Public |
+| GET | `/villages/:villageId/neighboring-locations/:id` | Get neighboring place | Public |
+| POST | `/villages/:villageId/neighboring-locations` | Create neighboring place | Admin |
+| PUT | `/villages/:villageId/neighboring-locations/:id` | Update neighboring place | Admin |
+| DELETE | `/villages/:villageId/neighboring-locations/:id` | Delete neighboring place | Admin |
+
+## External Geocoding Integration
+
+The project integrates with Nominatim (OpenStreetMap) to convert
+a place name or address into geographic coordinates.
+
+Endpoint:
+
+`GET /api/v1/geocode?query=Nablus`
+
+Authentication is required.
+
+The endpoint is limited to 10 requests per minute per client IP.
+
+The integration uses a provider abstraction:
+
+- `services/geocoding/nominatimProvider.js`
+- `services/geocoding/geocodingService.js`
+- `services/geocoding/geocodingError.js`
+- `services/geocoding/index.js`
+
+The geocoding service provides:
+
+- Request timeout handling.
+- Retry handling for retryable upstream errors.
+- Request pacing to respect provider limits.
+- Caching of results.
+- Deduplication of concurrent requests.
+- Provider isolation to allow future provider replacement.
+
+The external provider is not used as a source of permanent village
+data without verification. Administrators should verify coordinates
+and store them with an appropriate source.
+
+## Geocoding environment variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `GEOCODER_USER_AGENT` | `qaryati-app/1.0 (student project)` | Identifies the application |
+| `GEOCODER_COUNTRY_CODES` | `ps` | Country code filter |
+| `GEOCODER_TIMEOUT_MS` | `5000` | Request timeout |
+| `GEOCODER_MAX_RETRIES` | `2` | Number of retries |
+
+## Feature 2 testing
+
+Feature 2 includes:
+
+- Village location unit tests.
+- Neighboring location unit tests.
+- Geography API integration tests.
+- Geocoding service unit tests.
+- Nominatim provider unit tests.
+- Geocoding rate limiter integration tests.
+
+Run all tests using:
+
+`npm test`
