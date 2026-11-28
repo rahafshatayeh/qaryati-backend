@@ -2,6 +2,7 @@ const requestRepository = require('../repositories/populationRecordRequestReposi
 const populationRecordService = require('./populationRecordService');
 const { RECORD_FIELDS } = require('../repositories/populationRecordRepository');
 const { Errors } = require('../utils/AppError');
+const { invalidatePopulation } = require('../utils/cache');
 
 const pickRecordFields = (data = {}) =>
   Object.fromEntries(
@@ -47,7 +48,6 @@ const review = (requestId, decision, adminId, reviewNote) => {
   const request = requestRepository.getRequestById(requestId);
   if (!request) throw Errors.requestNotFound();
 
- 
   if (decision === 'approved') {
     populationRecordService.assertActionIsPossible(request.action, {
       villageId: request.villageId,
@@ -56,12 +56,15 @@ const review = (requestId, decision, adminId, reviewNote) => {
     });
   }
 
-  return requestRepository.reviewRequest({
+  const result = requestRepository.reviewRequest({
     request,
     decision,
     adminId,
     reviewNote,
   });
+  // an approval changes the village's records; a rejection changes nothing
+  if (decision === 'approved') invalidatePopulation(request.villageId);
+  return result;
 };
 
 module.exports = { submitRequest, getMyRequests, getPendingRequests, review };

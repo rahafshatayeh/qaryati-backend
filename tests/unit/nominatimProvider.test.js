@@ -3,7 +3,6 @@ const {
   createNominatimProvider,
 } = require('../../services/geocoding/nominatimProvider');
 
-const GeocodingError = require('../../services/geocoding/geocodingError');
 
 describe('Nominatim Provider', () => {
   let provider;

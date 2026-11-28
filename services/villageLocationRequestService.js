@@ -2,6 +2,7 @@ const requestRepository = require('../repositories/villageLocationRequestReposit
 const locationRepository = require('../repositories/villageLocationRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
+const { invalidateLocation } = require('../utils/cache');
 
 const pickLocationFields = (data = {}) =>
   Object.fromEntries(
@@ -44,12 +45,14 @@ const review = (requestId, decision, adminId, reviewNote) => {
     assertActionIsPossible(request.action, request.villageId);
   }
 
-  return requestRepository.reviewRequest({
+  const result = requestRepository.reviewRequest({
     request,
     decision,
     adminId,
     reviewNote,
   });
+  if (decision === 'approved') invalidateLocation(request.villageId);
+  return result;
 };
 
 module.exports = { submitRequest, getMyRequests, getPendingRequests, review };

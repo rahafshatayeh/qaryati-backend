@@ -2,6 +2,7 @@ const requestRepository = require('../repositories/neighboringLocationRequestRep
 const neighborRepository = require('../repositories/neighboringLocationRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
+const { invalidateNeighbors } = require('../utils/cache');
 
 const pickNeighborFields = (data = {}) =>
   Object.fromEntries(
@@ -55,12 +56,14 @@ const review = (requestId, decision, adminId, reviewNote) => {
     );
   }
 
-  return requestRepository.reviewRequest({
+  const result = requestRepository.reviewRequest({
     request,
     decision,
     adminId,
     reviewNote,
   });
+  if (decision === 'approved') invalidateNeighbors(request.villageId);
+  return result;
 };
 
 module.exports = { submitRequest, getMyRequests, getPendingRequests, review };

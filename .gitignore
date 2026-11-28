@@ -1,3 +1,10 @@
 node_modules/
 .env
 sqlite.db
+*.db
+*.db.bak
+*.bak
+coverage/
+desktop.ini
+Thumbs.db
+.DS_Store

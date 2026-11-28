@@ -376,7 +376,8 @@ describe('Population: create (admin)', () => {
 
     it('rejects a missing source', async () => {
       const { villageId } = seedVillage();
-      const { source, ...withoutSource } = newRecord();
+           const withoutSource = newRecord();
+      delete withoutSource.source;
       const res = await createAsAdmin(villageId, withoutSource);
 
       expectError(res, 400, 'VALIDATION_FAILED');

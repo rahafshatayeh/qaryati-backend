@@ -1,6 +1,11 @@
 const recordRepository = require('../repositories/populationRecordRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
+const {
+  appCache,
+  populationKey,
+  invalidatePopulation,
+} = require('../utils/cache');
 
 const MAX_CHANGE_FACTOR = 4;
 
@@ -19,7 +24,6 @@ const assertNoDuplicateDate = (villageId, referenceDate, excludeId) => {
     throw Errors.populationRecordAlreadyExists();
   }
 };
-
 
 const assertPlausible = (villageId, referenceDate, population, excludeId) => {
   const neighbours = [
@@ -43,7 +47,6 @@ const assertPlausible = (villageId, referenceDate, population, excludeId) => {
 
   if (details.length) throw Errors.populationInconsistent(details);
 };
-
 
 const assertActionIsPossible = (action, { villageId, recordId, data = {} }) => {
   assertVillageExists(villageId);
@@ -74,16 +77,24 @@ const assertActionIsPossible = (action, { villageId, recordId, data = {} }) => {
 const getPopulationHistory = (villageId, query) => {
   assertVillageExists(villageId);
 
-  return {
+  const { from, to, order, limit, offset } = query;
+  const key = populationKey(
+    villageId,
+    `history:${JSON.stringify([from, to, order, limit, offset])}`
+  );
+
+  return appCache.wrap(key, () => ({
     data: recordRepository.getRecordsByVillage(villageId, query),
     total: recordRepository.countRecordsByVillage(villageId, query),
-  };
+  }));
 };
 
 const getLatestRecord = (villageId) => {
   assertVillageExists(villageId);
 
-  const record = recordRepository.getLatestRecord(villageId);
+  const record = appCache.wrap(populationKey(villageId, 'latest'), () =>
+    recordRepository.getLatestRecord(villageId)
+  );
   if (!record) throw Errors.populationRecordNotFound();
   return record;
 };
@@ -100,17 +111,23 @@ const getRecord = (villageId, id) => {
 
 const createRecord = (villageId, data, adminId) => {
   assertActionIsPossible('create', { villageId, data });
-  return recordRepository.createRecord(villageId, data, adminId);
+  const created = recordRepository.createRecord(villageId, data, adminId);
+  invalidatePopulation(villageId);
+  return created;
 };
 
 const updateRecord = (villageId, id, data, adminId) => {
   assertActionIsPossible('update', { villageId, recordId: id, data });
-  return recordRepository.updateRecord(id, data, adminId);
+  const updated = recordRepository.updateRecord(id, data, adminId);
+  invalidatePopulation(villageId);
+  return updated;
 };
 
 const deleteRecord = (villageId, id, adminId) => {
   assertActionIsPossible('delete', { villageId, recordId: id });
-  return recordRepository.deleteRecord(id, adminId);
+  const deleted = recordRepository.deleteRecord(id, adminId);
+  invalidatePopulation(villageId);
+  return deleted;
 };
 
 module.exports = {
