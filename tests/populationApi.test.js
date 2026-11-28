@@ -1312,3 +1312,24 @@ describe('Population: review (admin)', () => {
     });
   });
 });
+
+describe('Population Repository: missing records', () => {
+  it('returns undefined when updating a record that does not exist', () => {
+    const result = recordRepository.updateRecord(
+      MISSING,
+      { population: 700 },
+      adminId
+    );
+
+    expect(result).toBeUndefined();
+  });
+
+  it('returns undefined when deleting a record that does not exist', () => {
+    const result = recordRepository.deleteRecord(
+      MISSING,
+      adminId
+    );
+
+    expect(result).toBeUndefined();
+  });
+});

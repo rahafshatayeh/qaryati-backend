@@ -508,3 +508,62 @@ describe('Geography: Neighboring Locations', () => {
     });
   });
 });
+
+describe('Geography: Nearby Villages Search', () => {
+  beforeAll(async () => {
+    // Create a location for the second village
+    const res = await request(app)
+      .post(`/api/v1/villages/${secondVillageId}/location`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        ...locationData,
+        latitude: 32.225,
+        longitude: 35.258,
+      });
+
+    expect(res.status).toBe(201);
+  });
+
+  it('rejects invalid nearby search query parameters', async () => {
+    const res = await request(app).get(
+      '/api/v1/villages/location/nearby?lat=abc&lng=35.25'
+    );
+
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe('VALIDATION_FAILED');
+  });
+
+  it('returns nearby villages with distance and pagination', async () => {
+    const res = await request(app).get(
+      '/api/v1/villages/location/nearby?lat=32.2211&lng=35.2544&radiusKm=10&limit=20&offset=0'
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
+    expect(Array.isArray(res.body.data)).toBe(true);
+
+    const nearbyVillage = res.body.data.find(
+      (item) => item.villageId === secondVillageId
+    );
+
+    expect(nearbyVillage).toBeDefined();
+    expect(typeof nearbyVillage.distanceKm).toBe('number');
+    expect(nearbyVillage.distanceKm).toBeGreaterThan(0);
+
+    expect(res.body.pagination).toEqual({
+      limit: 20,
+      offset: 0,
+      count: res.body.data.length,
+    });
+  });
+
+  it('returns an empty list when no villages are within the radius', async () => {
+    const res = await request(app).get(
+      '/api/v1/villages/location/nearby?lat=0&lng=0&radiusKm=1'
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual([]);
+    expect(res.body.pagination.count).toBe(0);
+  });
+});
