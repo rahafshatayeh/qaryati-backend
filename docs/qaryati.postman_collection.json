@@ -9586,6 +9586,2431 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Geography & Location",
+      "description": "Feature 2. Village coordinates, structured location description, neighboring locations and the user request workflow. Reads are public; direct writes are Admin only; users submit requests that an Admin approves or rejects.",
+      "item": [
+        {
+          "name": "Nearby Villages",
+          "item": [
+            {
+              "name": "Nearby villages",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/location/nearby?lat=32.15&lng=35.29&radiusKm=10&limit=20&offset=0",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "location", "nearby"],
+                  "query": [
+                    {
+                      "key": "lat",
+                      "value": "32.15"
+                    },
+                    {
+                      "key": "lng",
+                      "value": "35.29"
+                    },
+                    {
+                      "key": "radiusKm",
+                      "value": "10"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0"
+                    }
+                  ]
+                },
+                "description": "Villages whose stored coordinates fall inside radiusKm of the point, nearest first (raw SQL distance query).\n\nAccess: public, no token needed.\n\nQuery: lat (-90..90, required), lng (-180..180, required), radiusKm (default 10, max 100), limit (default 20, max 100), offset (default 0). Unknown query keys are rejected with 400.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/location/nearby?lat=32.15&lng=35.29&radiusKm=10&limit=20&offset=0",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "location", "nearby"],
+                      "query": [
+                        {
+                          "key": "lat",
+                          "value": "32.15"
+                        },
+                        {
+                          "key": "lng",
+                          "value": "35.29"
+                        },
+                        {
+                          "key": "radiusKm",
+                          "value": "10"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20"
+                        },
+                        {
+                          "key": "offset",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Nearby villages retrieved successfully\",\n  \"data\": [\n    {\n      \"villageId\": 1,\n      \"latitude\": 32.1536,\n      \"longitude\": 35.2956,\n      \"locationSummary\": \"Village south-east of Nablus\",\n      \"coordinatesSource\": \"Survey of Palestine map sheet\",\n      \"distanceKm\": 0.66\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"count\": 1\n  }\n}"
+                },
+                {
+                  "name": "400 Validation failed",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/location/nearby?lat=999&lng=35.29",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "location", "nearby"],
+                      "query": [
+                        {
+                          "key": "lat",
+                          "value": "999"
+                        },
+                        {
+                          "key": "lng",
+                          "value": "35.29"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.988Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid query parameters\",\n  \"path\": \"/api/v1/villages/location/nearby?lat=999&lng=35.29\",\n  \"errors\": [\n    {\n      \"field\": \"lat\",\n      \"message\": \"Too big: expected number to be <=90\"\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Village Location",
+          "item": [
+            {
+              "name": "Get full location",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location"]
+                },
+                "description": "Full location record of a village.\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village location retrieved successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\",\n    \"createdAt\": \"2026-11-28T13:52:28.000Z\",\n    \"updatedAt\": \"2026-11-28T13:52:28.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "404 Location not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.953Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_LOCATION_NOT_FOUND\",\n  \"message\": \"Village location not found\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "400 Invalid village id",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/abc/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "abc", "location"]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.983Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid village ID\",\n  \"path\": \"/api/v1/villages/abc/location\",\n  \"errors\": [\n    {\n      \"field\": \"\",\n      \"message\": \"Invalid input: expected number, received NaN\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get coordinates",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location/coordinates",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location", "coordinates"]
+                },
+                "description": "Latitude and longitude only.\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/coordinates",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "coordinates"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village coordinates retrieved successfully\",\n  \"data\": {\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956\n  }\n}"
+                },
+                {
+                  "name": "404 Location not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/coordinates",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "coordinates"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.953Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_LOCATION_NOT_FOUND\",\n  \"message\": \"Village location not found\",\n  \"path\": \"/api/v1/villages/1/location/coordinates\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get location summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location/summary",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location", "summary"]
+                },
+                "description": "Short structured description of where the village is.\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/summary",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "summary"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village location summary retrieved successfully\",\n  \"data\": {\n    \"locationSummary\": \"Village south-east of Nablus\"\n  }\n}"
+                },
+                {
+                  "name": "404 Location not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/summary",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "summary"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.953Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_LOCATION_NOT_FOUND\",\n  \"message\": \"Village location not found\",\n  \"path\": \"/api/v1/villages/1/location/summary\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get terrain",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location/terrain",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location", "terrain"]
+                },
+                "description": "Terrain description (optional field, may be null).\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/terrain",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "terrain"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village terrain retrieved successfully\",\n  \"data\": {\n    \"terrain\": \"Hilly\"\n  }\n}"
+                },
+                {
+                  "name": "404 Location not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/terrain",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "terrain"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.953Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_LOCATION_NOT_FOUND\",\n  \"message\": \"Village location not found\",\n  \"path\": \"/api/v1/villages/1/location/terrain\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get access description",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location/access",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location", "access"]
+                },
+                "description": "How to reach the village (optional field, may be null).\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/access",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "access"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village access description retrieved successfully\",\n  \"data\": {\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\"\n  }\n}"
+                },
+                {
+                  "name": "404 Location not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/access",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "access"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.953Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_LOCATION_NOT_FOUND\",\n  \"message\": \"Village location not found\",\n  \"path\": \"/api/v1/villages/1/location/access\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get measurements",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location/measurements",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location", "measurements"]
+                },
+                "description": "Elevation (meters) and land area (dunums), both optional.\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/measurements",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "measurements"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village measurements retrieved successfully\",\n  \"data\": {\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200\n  }\n}"
+                },
+                {
+                  "name": "404 Location not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location/measurements",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location", "measurements"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.953Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_LOCATION_NOT_FOUND\",\n  \"message\": \"Village location not found\",\n  \"path\": \"/api/v1/villages/1/location/measurements\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Create location (Admin)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location"]
+                },
+                "description": "Creates the location of a village. One location per village.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nThe village id comes from the URL only. Do NOT send villageId in the body: unknown keys are rejected. Required: latitude, longitude, coordinatesSource, locationSummary. Optional: terrain, accessDescription, elevationMeters, landAreaDunums (> 0), measurementsSource.\n\nErrors use the unified format: success=false, status, code, message, path, errors[].",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"latitude\": 32.1536,\n  \"longitude\": 35.2956,\n  \"coordinatesSource\": \"Survey of Palestine map sheet\",\n  \"locationSummary\": \"Village south-east of Nablus\",\n  \"terrain\": \"Hilly\",\n  \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n  \"elevationMeters\": 520,\n  \"landAreaDunums\": 1200,\n  \"measurementsSource\": \"Municipal records\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "201 Created",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"latitude\": 32.1536,\n  \"longitude\": 35.2956,\n  \"coordinatesSource\": \"Survey of Palestine map sheet\",\n  \"locationSummary\": \"Village south-east of Nablus\",\n  \"terrain\": \"Hilly\",\n  \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n  \"elevationMeters\": 520,\n  \"landAreaDunums\": 1200,\n  \"measurementsSource\": \"Municipal records\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village location created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\",\n    \"createdAt\": \"2026-11-28T13:52:28.000Z\",\n    \"updatedAt\": \"2026-11-28T13:52:28.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "400 Validation failed",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"latitude\": 100,\n  \"longitude\": 35,\n  \"coordinatesSource\": \"x\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.957Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": [\n    {\n      \"field\": \"latitude\",\n      \"message\": \"Too big: expected number to be <=90\"\n    },\n    {\n      \"field\": \"locationSummary\",\n      \"message\": \"Invalid input: expected string, received undefined\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 Missing token",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"latitude\": 32.1536,\n  \"longitude\": 35.2956,\n  \"coordinatesSource\": \"Survey of Palestine map sheet\",\n  \"locationSummary\": \"Village south-east of Nablus\",\n  \"terrain\": \"Hilly\",\n  \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n  \"elevationMeters\": 520,\n  \"landAreaDunums\": 1200,\n  \"measurementsSource\": \"Municipal records\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.947Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"latitude\": 32.1536,\n  \"longitude\": 35.2956,\n  \"coordinatesSource\": \"Survey of Palestine map sheet\",\n  \"locationSummary\": \"Village south-east of Nablus\",\n  \"terrain\": \"Hilly\",\n  \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n  \"elevationMeters\": 520,\n  \"landAreaDunums\": 1200,\n  \"measurementsSource\": \"Municipal records\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.950Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 Village not found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/9999/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "9999", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"latitude\": 32.1536,\n  \"longitude\": 35.2956,\n  \"coordinatesSource\": \"Survey of Palestine map sheet\",\n  \"locationSummary\": \"Village south-east of Nablus\",\n  \"terrain\": \"Hilly\",\n  \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n  \"elevationMeters\": 520,\n  \"landAreaDunums\": 1200,\n  \"measurementsSource\": \"Municipal records\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.969Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/villages/9999/location\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 Location already exists",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"latitude\": 32.1536,\n  \"longitude\": 35.2956,\n  \"coordinatesSource\": \"Survey of Palestine map sheet\",\n  \"locationSummary\": \"Village south-east of Nablus\",\n  \"terrain\": \"Hilly\",\n  \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n  \"elevationMeters\": 520,\n  \"landAreaDunums\": 1200,\n  \"measurementsSource\": \"Municipal records\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.966Z\",\n  \"status\": 409,\n  \"code\": \"VILLAGE_LOCATION_ALREADY_EXISTS\",\n  \"message\": \"Village location already exists for this village\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update location, partial (Admin)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location"]
+                },
+                "description": "Partial update: send only the fields you want to change; the others keep their value. At least one field is required.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nvillageId is taken from the URL and must not be in the body.\n\nErrors use the unified format: success=false, status, code, message, path, errors[].",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"terrain\": \"Mountainous\",\n  \"elevationMeters\": 540\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"terrain\": \"Mountainous\",\n  \"elevationMeters\": 540\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village location updated successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Mountainous\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 540,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\",\n    \"createdAt\": \"2026-11-28T13:52:28.000Z\",\n    \"updatedAt\": \"2026-11-28T13:52:28.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "400 Empty body",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.995Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": [\n    {\n      \"field\": \"\",\n      \"message\": \"At least one field is required\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"terrain\": \"x\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:28.997Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete location (Admin)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/location",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "location"]
+                },
+                "description": "Deletes the location of the village. Returns data: null.\n\nAccess: Admin only. A normal user gets 403, no token gets 401."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Village location deleted successfully\",\n  \"data\": null\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/location",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "location"]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.092Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/villages/1/location\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Neighboring Locations",
+          "item": [
+            {
+              "name": "List neighboring locations",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/neighboring-locations",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "neighboring-locations"]
+                },
+                "description": "All neighboring villages/towns/cities recorded for a village.\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring locations retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"villageId\": 1,\n      \"neighborName\": \"Nablus\",\n      \"neighborType\": \"city\",\n      \"direction\": \"north-west\",\n      \"distanceKm\": 12.5,\n      \"sourceInfo\": \"Survey of Palestine\",\n      \"createdAt\": \"2026-11-28T13:52:29.000Z\",\n      \"updatedAt\": \"2026-11-28T13:52:29.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get one neighboring location",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "neighboring-locations", "1"]
+                },
+                "description": "One neighboring location of the village.\n\nAccess: public, no token needed.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations", "1"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location retrieved successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"neighborName\": \"Nablus\",\n    \"neighborType\": \"city\",\n    \"direction\": \"north-west\",\n    \"distanceKm\": 12.5,\n    \"sourceInfo\": \"Survey of Palestine\",\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\",\n    \"updatedAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "404 Not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations/9999",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations", "9999"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.012Z\",\n  \"status\": 404,\n  \"code\": \"NEIGHBORING_LOCATION_NOT_FOUND\",\n  \"message\": \"Neighboring location not found\",\n  \"path\": \"/api/v1/villages/1/neighboring-locations/9999\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Create neighboring location (Admin)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/neighboring-locations",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "neighboring-locations"]
+                },
+                "description": "Adds a neighbor to a village.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nvillageId comes from the URL only. Required: neighborName. Optional: neighborType, direction (north, south, east, west, north-east, north-west, south-east, south-west), distanceKm (> 0), sourceInfo.\n\nErrors use the unified format: success=false, status, code, message, path, errors[].",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"neighborName\": \"Nablus\",\n  \"neighborType\": \"city\",\n  \"direction\": \"north-west\",\n  \"distanceKm\": 12.5,\n  \"sourceInfo\": \"Survey of Palestine\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "201 Created",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"neighborName\": \"Nablus\",\n  \"neighborType\": \"city\",\n  \"direction\": \"north-west\",\n  \"distanceKm\": 12.5,\n  \"sourceInfo\": \"Survey of Palestine\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"neighborName\": \"Nablus\",\n    \"neighborType\": \"city\",\n    \"direction\": \"north-west\",\n    \"distanceKm\": 12.5,\n    \"sourceInfo\": \"Survey of Palestine\",\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\",\n    \"updatedAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "400 Validation failed",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"neighborName\": \"X\",\n  \"direction\": \"up\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/villages/1/neighboring-locations\",\n  \"errors\": [\n    {\n      \"field\": \"direction\",\n      \"message\": \"Invalid option: expected one of \\\"north\\\"|\\\"south\\\"|\\\"east\\\"|\\\"west\\\"|\\\"north-east\\\"|\\\"north-west\\\"|\\\"south-east\\\"|\\\"south-west\\\"\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"neighborName\": \"Nablus\",\n  \"neighborType\": \"city\",\n  \"direction\": \"north-west\",\n  \"distanceKm\": 12.5,\n  \"sourceInfo\": \"Survey of Palestine\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.005Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/villages/1/neighboring-locations\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update neighboring location, partial (Admin)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "neighboring-locations", "1"]
+                },
+                "description": "Partial update: send only the fields to change (at least one).\n\nAccess: Admin only. A normal user gets 403, no token gets 401.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"distanceKm\": 13\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations", "1"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"distanceKm\": 13\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location updated successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"neighborName\": \"Nablus\",\n    \"neighborType\": \"city\",\n    \"direction\": \"north-west\",\n    \"distanceKm\": 13,\n    \"sourceInfo\": \"Survey of Palestine\",\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\",\n    \"updatedAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "400 Empty body",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations", "1"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.017Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/villages/1/neighboring-locations/1\",\n  \"errors\": [\n    {\n      \"field\": \"\",\n      \"message\": \"At least one field is required\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete neighboring location (Admin)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "neighboring-locations", "1"]
+                },
+                "description": "Deletes the neighboring location. Returns data: null.\n\nAccess: Admin only. A normal user gets 403, no token gets 401."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations", "1"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location deleted successfully\",\n  \"data\": null\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/villages/1/neighboring-locations/1",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["villages", "1", "neighboring-locations", "1"]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.019Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/villages/1/neighboring-locations/1\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Village Location Requests",
+          "item": [
+            {
+              "name": "Submit request",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/village-location-requests",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["village-location-requests"]
+                },
+                "description": "A user proposes creating, updating or deleting the location of a village. Nothing changes until an Admin approves.\n\nAccess: any logged-in user (token required).\n\nHere villageId IS part of the body (this is the request payload, not the direct endpoint). action = create | update | delete. create needs the full data object; update takes a partial data object (at least one field); delete takes no data.\n\nErrors use the unified format: success=false, status, code, message, path, errors[].",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "201 Created (create)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Location request submitted and waiting for admin review\",\n  \"data\": {\n    \"id\": 1,\n    \"action\": \"create\",\n    \"villageId\": 2,\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\",\n    \"requestedBy\": 2,\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "201 Created (update)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"update\",\n  \"villageId\": 2,\n  \"data\": {\n    \"terrain\": \"Mountainous\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Location request submitted and waiting for admin review\",\n  \"data\": {\n    \"id\": 2,\n    \"action\": \"update\",\n    \"villageId\": 2,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"coordinatesSource\": null,\n    \"locationSummary\": null,\n    \"terrain\": \"Mountainous\",\n    \"accessDescription\": null,\n    \"elevationMeters\": null,\n    \"landAreaDunums\": null,\n    \"measurementsSource\": null,\n    \"requestedBy\": 2,\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "201 Created (delete)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"delete\",\n  \"villageId\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Location request submitted and waiting for admin review\",\n  \"data\": {\n    \"id\": 3,\n    \"action\": \"delete\",\n    \"villageId\": 2,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"coordinatesSource\": null,\n    \"locationSummary\": null,\n    \"terrain\": null,\n    \"accessDescription\": null,\n    \"elevationMeters\": null,\n    \"landAreaDunums\": null,\n    \"measurementsSource\": null,\n    \"requestedBy\": 2,\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "400 Validation failed",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"latitude\": 200\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.026Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/village-location-requests\",\n  \"errors\": [\n    {\n      \"field\": \"data.latitude\",\n      \"message\": \"Too big: expected number to be <=90\"\n    },\n    {\n      \"field\": \"data.longitude\",\n      \"message\": \"Invalid input: expected number, received undefined\"\n    },\n    {\n      \"field\": \"data.coordinatesSource\",\n      \"message\": \"Invalid input: expected string, received undefined\"\n    },\n    {\n      \"field\": \"data.locationSummary\",\n      \"message\": \"Invalid input: expected string, received undefined\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 Missing token",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.023Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/village-location-requests\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 Location already exists",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"coordinatesSource\": \"Survey of Palestine map sheet\",\n    \"locationSummary\": \"Village south-east of Nablus\",\n    \"terrain\": \"Hilly\",\n    \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n    \"elevationMeters\": 520,\n    \"landAreaDunums\": 1200,\n    \"measurementsSource\": \"Municipal records\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.052Z\",\n  \"status\": 409,\n  \"code\": \"VILLAGE_LOCATION_ALREADY_EXISTS\",\n  \"message\": \"Village location already exists for this village\",\n  \"path\": \"/api/v1/village-location-requests\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "My requests",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/village-location-requests/mine",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["village-location-requests", "mine"]
+                },
+                "description": "Location requests submitted by the logged-in user.\n\nAccess: any logged-in user (token required)."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests/mine",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests", "mine"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Your location requests retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"action\": \"create\",\n      \"villageId\": 2,\n      \"latitude\": 32.1536,\n      \"longitude\": 35.2956,\n      \"coordinatesSource\": \"Survey of Palestine map sheet\",\n      \"locationSummary\": \"Village south-east of Nablus\",\n      \"terrain\": \"Hilly\",\n      \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n      \"elevationMeters\": 520,\n      \"landAreaDunums\": 1200,\n      \"measurementsSource\": \"Municipal records\",\n      \"requestedBy\": 2,\n      \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "List pending requests (Admin)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/village-location-requests",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["village-location-requests"]
+                },
+                "description": "All pending location requests.\n\nAccess: Admin only. A normal user gets 403, no token gets 401."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Pending location requests retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"action\": \"create\",\n      \"villageId\": 2,\n      \"latitude\": 32.1536,\n      \"longitude\": 35.2956,\n      \"coordinatesSource\": \"Survey of Palestine map sheet\",\n      \"locationSummary\": \"Village south-east of Nablus\",\n      \"terrain\": \"Hilly\",\n      \"accessDescription\": \"Reached via the Nablus-Ramallah road\",\n      \"elevationMeters\": 520,\n      \"landAreaDunums\": 1200,\n      \"measurementsSource\": \"Municipal records\",\n      \"requestedBy\": 2,\n      \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests"]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.037Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/village-location-requests\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Approve request (Admin)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/village-location-requests/1/approve",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["village-location-requests", "1", "approve"]
+                },
+                "description": "Approves and applies the change to the village location.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nAdmin decision. reviewNote is optional. The request id is in the URL. A request that does not exist or was already processed returns 400 REQUEST_NOT_FOUND.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reviewNote\": \"Coordinates verified against the survey map\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests/1/approve",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests", "1", "approve"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"reviewNote\": \"Coordinates verified against the survey map\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Location request approved and applied\",\n  \"data\": {\n    \"decision\": \"approved\",\n    \"villageId\": 2\n  }\n}"
+                },
+                {
+                  "name": "403 Forbidden (normal user)",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests/1/approve",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests", "1", "approve"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"reviewNote\": \"ok\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.041Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/village-location-requests/1/approve\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "400 Request not found / already processed",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests/1/approve",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests", "1", "approve"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"reviewNote\": \"again\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.047Z\",\n  \"status\": 400,\n  \"code\": \"REQUEST_NOT_FOUND\",\n  \"message\": \"Request not found\",\n  \"path\": \"/api/v1/village-location-requests/1/approve\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Reject request (Admin)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/village-location-requests/2/reject",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["village-location-requests", "2", "reject"]
+                },
+                "description": "Rejects the request; the village location is not changed.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nAdmin decision. reviewNote is optional. The request id is in the URL. A request that does not exist or was already processed returns 400 REQUEST_NOT_FOUND.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reviewNote\": \"Not supported by a reliable source\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/village-location-requests/2/reject",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["village-location-requests", "2", "reject"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"reviewNote\": \"Not supported by a reliable source\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Location request rejected\",\n  \"data\": {\n    \"decision\": \"rejected\",\n    \"villageId\": 2\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Neighboring Location Requests",
+          "item": [
+            {
+              "name": "Submit request",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/neighboring-location-requests",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["neighboring-location-requests"]
+                },
+                "description": "A user proposes adding, changing or removing a neighboring location. Nothing changes until an Admin approves.\n\nAccess: any logged-in user (token required).\n\nvillageId is part of the body here. update and delete also need neighboringLocationId. update takes a partial data object.\n\nErrors use the unified format: success=false, status, code, message, path, errors[].",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"neighborName\": \"Nablus\",\n    \"neighborType\": \"city\",\n    \"direction\": \"north-west\",\n    \"distanceKm\": 12.5,\n    \"sourceInfo\": \"Survey of Palestine\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "201 Created (create)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 2,\n  \"data\": {\n    \"neighborName\": \"Nablus\",\n    \"neighborType\": \"city\",\n    \"direction\": \"north-west\",\n    \"distanceKm\": 12.5,\n    \"sourceInfo\": \"Survey of Palestine\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location request submitted and waiting for admin review\",\n  \"data\": {\n    \"id\": 1,\n    \"action\": \"create\",\n    \"villageId\": 2,\n    \"neighboringLocationId\": null,\n    \"neighborName\": \"Nablus\",\n    \"neighborType\": \"city\",\n    \"direction\": \"north-west\",\n    \"distanceKm\": 12.5,\n    \"sourceInfo\": \"Survey of Palestine\",\n    \"requestedBy\": 2,\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "201 Created (update)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"update\",\n  \"villageId\": 2,\n  \"neighboringLocationId\": 2,\n  \"data\": {\n    \"distanceKm\": 14\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location request submitted and waiting for admin review\",\n  \"data\": {\n    \"id\": 2,\n    \"action\": \"update\",\n    \"villageId\": 2,\n    \"neighboringLocationId\": 2,\n    \"neighborName\": null,\n    \"neighborType\": null,\n    \"direction\": null,\n    \"distanceKm\": 14,\n    \"sourceInfo\": null,\n    \"requestedBy\": 2,\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "201 Created (delete)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"delete\",\n  \"villageId\": 2,\n  \"neighboringLocationId\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location request submitted and waiting for admin review\",\n  \"data\": {\n    \"id\": 3,\n    \"action\": \"delete\",\n    \"villageId\": 2,\n    \"neighboringLocationId\": 2,\n    \"neighborName\": null,\n    \"neighborType\": null,\n    \"direction\": null,\n    \"distanceKm\": null,\n    \"sourceInfo\": null,\n    \"requestedBy\": 2,\n    \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n  }\n}"
+                },
+                {
+                  "name": "400 Validation failed",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"update\",\n  \"villageId\": 2,\n  \"data\": {\n    \"distanceKm\": 1\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.067Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/neighboring-location-requests\",\n  \"errors\": [\n    {\n      \"field\": \"neighboringLocationId\",\n      \"message\": \"Invalid input: expected number, received NaN\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "404 Neighboring location not found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"action\": \"delete\",\n  \"villageId\": 2,\n  \"neighboringLocationId\": 9999\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.087Z\",\n  \"status\": 404,\n  \"code\": \"NEIGHBORING_LOCATION_NOT_FOUND\",\n  \"message\": \"Neighboring location not found\",\n  \"path\": \"/api/v1/neighboring-location-requests\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "My requests",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/neighboring-location-requests/mine",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["neighboring-location-requests", "mine"]
+                },
+                "description": "Neighboring location requests submitted by the logged-in user.\n\nAccess: any logged-in user (token required)."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests/mine",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests", "mine"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Your neighboring location requests retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"action\": \"create\",\n      \"villageId\": 2,\n      \"neighboringLocationId\": null,\n      \"neighborName\": \"Nablus\",\n      \"neighborType\": \"city\",\n      \"direction\": \"north-west\",\n      \"distanceKm\": 12.5,\n      \"sourceInfo\": \"Survey of Palestine\",\n      \"requestedBy\": 2,\n      \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "List pending requests (Admin)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/neighboring-location-requests",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["neighboring-location-requests"]
+                },
+                "description": "All pending neighboring location requests.\n\nAccess: Admin only. A normal user gets 403, no token gets 401."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Pending neighboring location requests retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"action\": \"create\",\n      \"villageId\": 2,\n      \"neighboringLocationId\": null,\n      \"neighborName\": \"Nablus\",\n      \"neighborType\": \"city\",\n      \"direction\": \"north-west\",\n      \"distanceKm\": 12.5,\n      \"sourceInfo\": \"Survey of Palestine\",\n      \"requestedBy\": 2,\n      \"createdAt\": \"2026-11-28T13:52:29.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Approve request (Admin)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/neighboring-location-requests/1/approve",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["neighboring-location-requests", "1", "approve"]
+                },
+                "description": "Approves and applies the change.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nAdmin decision. reviewNote is optional. The request id is in the URL. A request that does not exist or was already processed returns 400 REQUEST_NOT_FOUND.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reviewNote\": \"Neighbor verified\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests/1/approve",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests", "1", "approve"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"reviewNote\": \"Neighbor verified\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location request approved and applied\",\n  \"data\": {\n    \"decision\": \"approved\",\n    \"villageId\": 2,\n    \"neighboringLocationId\": 2\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Reject request (Admin)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/neighboring-location-requests/2/reject",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["neighboring-location-requests", "2", "reject"]
+                },
+                "description": "Rejects the request; nothing is changed.\n\nAccess: Admin only. A normal user gets 403, no token gets 401.\n\nAdmin decision. reviewNote is optional. The request id is in the URL. A request that does not exist or was already processed returns 400 REQUEST_NOT_FOUND.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reviewNote\": \"Distance not verified\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/neighboring-location-requests/2/reject",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["neighboring-location-requests", "2", "reject"]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"reviewNote\": \"Distance not verified\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Neighboring location request rejected\",\n  \"data\": {\n    \"decision\": \"rejected\",\n    \"villageId\": 2,\n    \"neighboringLocationId\": 2\n  }\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "External Geocoding",
+      "description": "Wraps the external Nominatim geocoding API behind the app with caching, rate limiting, timeout and retry.",
+      "item": [
+        {
+          "name": "Geocode a Place",
+          "item": [
+            {
+              "name": "Geocode a place",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/geocode?query=Beita",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["geocode"],
+                  "query": [
+                    {
+                      "key": "query",
+                      "value": "Beita"
+                    }
+                  ]
+                },
+                "description": "Looks a place name up through the external geocoding provider (Nominatim) and returns its coordinates. Use it to fill latitude and longitude before submitting a location.\n\nAccess: any logged-in user (token required).\n\nquery: 2 to 200 characters. Protections: 10 requests per minute per client (429), 24 hour in-memory cache, retry with timeout against the provider (504 on timeout, 502 on a bad provider response), and 404 when nothing is found.\n\nErrors use the unified format: success=false, status, code, message, path, errors[]."
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=Beita",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "Beita"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Location found\",\n  \"data\": {\n    \"latitude\": 32.1536,\n    \"longitude\": 35.2956,\n    \"displayName\": \"Beita, Nablus Governorate, West Bank\",\n    \"provider\": \"nominatim\",\n    \"cached\": false\n  }\n}"
+                },
+                {
+                  "name": "400 Query too short",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=a",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "a"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.099Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid query parameters\",\n  \"path\": \"/api/v1/geocode?query=a\",\n  \"errors\": [\n    {\n      \"field\": \"query\",\n      \"message\": \"Too small: expected string to have >=2 characters\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 Missing token",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=Beita",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "Beita"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.096Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/geocode?query=Beita\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 Place not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=Nowhereville",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "Nowhereville"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.103Z\",\n  \"status\": 404,\n  \"code\": \"LOCATION_NOT_GEOCODED\",\n  \"message\": \"Could not find coordinates for the given location\",\n  \"path\": \"/api/v1/geocode?query=Nowhereville\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "429 Rate limit exceeded",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=Beita",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "Beita"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.127Z\",\n  \"status\": 429,\n  \"code\": \"RATE_LIMIT_EXCEEDED\",\n  \"message\": \"Too many geocoding requests, please try again later\",\n  \"path\": \"/api/v1/geocode?query=Beita\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "502 Bad provider response",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=Beita",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "Beita"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Gateway",
+                  "code": 502,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.106Z\",\n  \"status\": 502,\n  \"code\": \"GEOCODING_BAD_RESPONSE\",\n  \"message\": \"Geocoding service returned an invalid response\",\n  \"path\": \"/api/v1/geocode?query=Beita\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "504 Provider timeout",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/geocode?query=Beita",
+                      "host": ["{{baseUrl}}"],
+                      "path": ["geocode"],
+                      "query": [
+                        {
+                          "key": "query",
+                          "value": "Beita"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Gateway Timeout",
+                  "code": 504,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "content-type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-11-28T13:52:29.105Z\",\n  \"status\": 504,\n  \"code\": \"GEOCODING_TIMEOUT\",\n  \"message\": \"Geocoding service timed out\",\n  \"path\": \"/api/v1/geocode?query=Beita\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [

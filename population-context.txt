@@ -1,0 +1,530 @@
+﻿
+===== middlewares/validateBody.js =====
+const { AppError } = require('../utils/AppError');
+
+const validateBody = (schema) => (req, res, next) => {
+  const result = schema.safeParse(req.body);
+
+  if (!result.success) {
+    return next(
+      new AppError(
+        400,
+        'VALIDATION_FAILED',
+        'Validation failed',
+        result.error.issues.map((issue) => ({
+          field: issue.path.join('.'),
+          message: issue.message,
+        }))
+      )
+    );
+  }
+
+  req.body = result.data;
+  next();
+};
+
+module.exports = validateBody;
+
+===== middlewares/validateParams.js =====
+const { AppError } = require('../utils/AppError');
+
+const validateParams = (schema) => (req, res, next) => {
+  const result = schema.safeParse(req.params);
+
+  if (!result.success) {
+    return next(
+      new AppError(
+        400,
+        'VALIDATION_FAILED',
+        'Invalid path parameters',
+        result.error.issues.map((issue) => ({
+          field: issue.path.join('.'),
+          message: issue.message,
+        }))
+      )
+    );
+  }
+
+  req.validated = { ...req.validated, params: result.data };
+  next();
+};
+
+module.exports = validateParams;
+
+===== middlewares/errorHandler.js =====
+const { AppError } = require('../utils/AppError');
+
+const notFoundHandler = (req, res, next) => {
+  next(
+    new AppError(404, 'ROUTE_NOT_FOUND', `Route ${req.originalUrl} not found`)
+  );
+};
+
+const errorHandler = (err, req, res, next) => {
+  const status = err.statusCode || err.status || 500;
+  const isKnown = err instanceof AppError;
+  if (status === 500) console.error(err);
+  if (err.name === 'GeocodingError') {
+    const status = err.httpStatus || 503;
+    return res.status(status).json({
+      message:
+        status === 503
+          ? 'Geocoding service temporarily unavailable'
+          : err.message,
+    });
+  }
+  res.status(status).json({
+    success: false,
+    timestamp: new Date().toISOString(),
+    status,
+    code: isKnown ? err.code : status === 500 ? 'INTERNAL_ERROR' : 'ERROR',
+    message: status === 500 ? 'Unexpected error' : err.message,
+    path: req.originalUrl,
+    errors: isKnown ? err.details : [],
+  });
+};
+
+module.exports = { notFoundHandler, errorHandler };
+
+===== index.js =====
+const config = require('./config');
+const app = require('./app');
+
+app.listen(config.port, () => {
+  console.log(`Server is running on port ${config.port}`);
+});
+
+===== repositories/villageLocationRequestRepository.js =====
+const { eq, desc } = require('drizzle-orm');
+const { db } = require('../db');
+const {
+  villageLocations,
+  villageLocationRequests,
+} = require('../db/villageLocations.schema');
+const { logHistoryEntry } = require('./villageLocationRepository');
+
+const LOCATION_FIELDS = [
+  'latitude',
+  'longitude',
+  'coordinatesSource',
+  'locationSummary',
+  'terrain',
+  'accessDescription',
+  'elevationMeters',
+  'landAreaDunums',
+  'measurementsSource',
+];
+
+const extractRequestedData = (request) =>
+  Object.fromEntries(LOCATION_FIELDS.map((field) => [field, request[field]]));
+
+const createRequest = (requestData) => {
+  return db
+    .insert(villageLocationRequests)
+    .values(requestData)
+    .returning()
+    .get();
+};
+
+const getRequestsByUser = (userId) => {
+  return db
+    .select()
+    .from(villageLocationRequests)
+    .where(eq(villageLocationRequests.requestedBy, userId))
+    .orderBy(desc(villageLocationRequests.createdAt))
+    .all();
+};
+
+const getPendingRequests = () => {
+  return db
+    .select()
+    .from(villageLocationRequests)
+    .orderBy(desc(villageLocationRequests.createdAt))
+    .all();
+};
+
+const getRequestById = (id) => {
+  return db
+    .select()
+    .from(villageLocationRequests)
+    .where(eq(villageLocationRequests.id, id))
+    .get();
+};
+
+const reviewRequest = ({ request, decision, adminId, reviewNote }) => {
+  return db.transaction((tx) => {
+    const previous = tx
+      .select()
+      .from(villageLocations)
+      .where(eq(villageLocations.villageId, request.villageId))
+      .get();
+
+    if (decision === 'approved') {
+      const data = Object.fromEntries(
+        Object.entries(extractRequestedData(request)).filter(
+          ([, value]) => value !== null
+        )
+      );
+
+      if (request.action === 'create') {
+        tx.insert(villageLocations)
+          .values({ ...data, villageId: request.villageId })
+          .run();
+      } else if (request.action === 'update') {
+        tx.update(villageLocations)
+          .set({ ...data, updatedAt: new Date() })
+          .where(eq(villageLocations.villageId, request.villageId))
+          .run();
+      } else if (request.action === 'delete') {
+        tx.delete(villageLocations)
+          .where(eq(villageLocations.villageId, request.villageId))
+          .run();
+      }
+    }
+
+    logHistoryEntry(tx, {
+      action: request.action,
+      villageId: request.villageId,
+      decision,
+      requestedData:
+        request.action === 'delete' ? null : extractRequestedData(request),
+      previousData: previous ?? null,
+      requestedBy: request.requestedBy,
+      requestedAt: request.createdAt,
+      reviewedBy: adminId,
+      reviewNote,
+    });
+
+    tx.delete(villageLocationRequests)
+      .where(eq(villageLocationRequests.id, request.id))
+      .run();
+
+    return { decision, villageId: request.villageId };
+  });
+};
+
+module.exports = {
+  LOCATION_FIELDS,
+  createRequest,
+  getRequestsByUser,
+  getPendingRequests,
+  getRequestById,
+  reviewRequest,
+};
+
+===== controllers/villageLocationRequestController.js =====
+const requestService = require('../services/villageLocationRequestService');
+
+const submitRequest = (req, res, next) => {
+  try {
+    const { villageId, action, data } = req.body;
+    const request = requestService.submitRequest(req.user.userId, villageId, {
+      action,
+      data,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: 'Location request submitted and waiting for admin review',
+      data: request,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const getMyRequests = (req, res, next) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      message: 'Your location requests retrieved successfully',
+      data: requestService.getMyRequests(req.user.userId),
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const getPendingRequests = (req, res, next) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      message: 'Pending location requests retrieved successfully',
+      data: requestService.getPendingRequests(),
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const approveRequest = (req, res, next) => {
+  try {
+    const { id } = req.validated.params;
+    const result = requestService.review(
+      id,
+      'approved',
+      req.user.userId,
+      req.body.reviewNote
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: 'Location request approved and applied',
+      data: result,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const rejectRequest = (req, res, next) => {
+  try {
+    const { id } = req.validated.params;
+    const result = requestService.review(
+      id,
+      'rejected',
+      req.user.userId,
+      req.body.reviewNote
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: 'Location request rejected',
+      data: result,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+module.exports = {
+  submitRequest,
+  getMyRequests,
+  getPendingRequests,
+  approveRequest,
+  rejectRequest,
+};
+
+===== routes/villageLocationRequestRoutes.js =====
+const express = require('express');
+
+const controller = require('../controllers/villageLocationRequestController');
+const authenticate = require('../middlewares/authMiddleware');
+const authorizeRole = require('../middlewares/authorizeRole');
+const validateBody = require('../middlewares/validateBody');
+const validateParams = require('../middlewares/validateParams');
+const {
+  villageLocationRequestSchema,
+} = require('../utils/villageLocationRequestValidation');
+const {
+  requestIdParamsSchema,
+  reviewNoteSchema,
+} = require('../utils/villageRequestValidation');
+
+const router = express.Router();
+
+router.post(
+  '/',
+  authenticate,
+  validateBody(villageLocationRequestSchema),
+  controller.submitRequest
+);
+router.get('/mine', authenticate, controller.getMyRequests);
+
+router.get(
+  '/',
+  authenticate,
+  authorizeRole('Admin'),
+  controller.getPendingRequests
+);
+router.patch(
+  '/:id/approve',
+  authenticate,
+  authorizeRole('Admin'),
+  validateParams(requestIdParamsSchema),
+  validateBody(reviewNoteSchema),
+  controller.approveRequest
+);
+router.patch(
+  '/:id/reject',
+  authenticate,
+  authorizeRole('Admin'),
+  validateParams(requestIdParamsSchema),
+  validateBody(reviewNoteSchema),
+  controller.rejectRequest
+);
+
+module.exports = router;
+
+===== utils/villageLocationRequestValidation.js =====
+const { z } = require('zod');
+const villageIdField = z.coerce
+  .number()
+  .int('Village id must be an integer')
+  .positive('Village id must be a positive number');
+
+const requiredText = z.string().trim().min(1);
+
+const locationFields = {
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+  coordinatesSource: requiredText,
+  locationSummary: requiredText,
+  terrain: requiredText.optional(),
+  accessDescription: requiredText.optional(),
+  elevationMeters: z.number().optional(),
+  landAreaDunums: z.number().positive().optional(),
+  measurementsSource: requiredText.optional(),
+};
+
+const createLocationDataSchema = z.object(locationFields).strict();
+
+const updateLocationDataSchema = z
+  .object(locationFields)
+  .partial()
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field is required',
+  });
+
+const villageLocationRequestSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('create'),
+    villageId: villageIdField,
+    data: createLocationDataSchema,
+  }),
+  z.object({
+    action: z.literal('update'),
+    villageId: villageIdField,
+    data: updateLocationDataSchema,
+  }),
+  z.object({
+    action: z.literal('delete'),
+    villageId: villageIdField,
+  }),
+]);
+
+module.exports = {
+  createLocationDataSchema,
+  updateLocationDataSchema,
+  villageLocationRequestSchema,
+};
+
+===== utils/villageRequestValidation.js =====
+const { z } = require('zod');
+const { villageSchema } = require('./villageValidation');
+
+const villageIdField = z.coerce
+  .number()
+  .int('Village id must be an integer')
+  .positive('Village id must be a positive number');
+
+const villageRequestSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('create'),
+    data: villageSchema,
+  }),
+  z.object({
+    action: z.literal('update'),
+    villageId: villageIdField,
+    data: villageSchema,
+  }),
+  z.object({
+    action: z.literal('delete'),
+    villageId: villageIdField,
+  }),
+]);
+
+const requestIdParamsSchema = z.object({
+  id: z.coerce
+    .number()
+    .int('Request id must be an integer')
+    .positive('Request id must be a positive number'),
+});
+
+const reviewNoteSchema = z.object({
+  reviewNote: z
+    .string()
+    .trim()
+    .max(500, 'Review note must be at most 500 characters')
+    .optional(),
+});
+
+module.exports = {
+  villageRequestSchema,
+  requestIdParamsSchema,
+  reviewNoteSchema,
+};
+
+===== controllers/villageController.js =====
+const villageService = require('../services/villageService');
+const { Errors } = require('../utils/AppError');
+
+const getAllVillages = (req, res) => {
+  const { page, limit, search, sortBy, order, governorate, municipality } =
+    req.validated.query;
+  const offset = (page - 1) * limit;
+
+  const { data, total } = villageService.getAllVillages({
+    limit,
+    offset,
+    search,
+    sortBy,
+    order,
+    governorate,
+    municipality,
+  });
+
+  res.status(200).json({
+    page,
+    limit,
+    total,
+    totalPages: Math.ceil(total / limit),
+    search,
+    sortBy,
+    order,
+    governorate,
+    municipality,
+    data,
+  });
+};
+
+const getVillageById = (req, res, next) => {
+  const { id } = req.validated.params;
+
+  const village = villageService.getVillageById(id);
+  if (!village) return next(Errors.villageNotFound());
+
+  res.status(200).json(village);
+};
+
+const createVillage = (req, res) => {
+  const village = villageService.createVillage(req.body, req.user.userId);
+  res.status(201).json(village);
+};
+
+const updateVillage = (req, res, next) => {
+  const { id } = req.validated.params;
+
+  const village = villageService.updateVillage(id, req.body, req.user.userId);
+  if (!village) return next(Errors.villageNotFound());
+
+  res.status(200).json(village);
+};
+
+const deleteVillage = (req, res, next) => {
+  const { id } = req.validated.params;
+
+  const village = villageService.deleteVillage(id, req.user.userId);
+  if (!village) return next(Errors.villageNotFound());
+
+  res.status(200).json({ message: 'Village deleted successfully' });
+};
+
+module.exports = {
+  getAllVillages,
+  getVillageById,
+  createVillage,
+  updateVillage,
+  deleteVillage,
+};

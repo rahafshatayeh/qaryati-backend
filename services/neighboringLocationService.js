@@ -1,6 +1,11 @@
 const neighboringLocationRepository = require('../repositories/neighboringLocationRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
+const {
+  appCache,
+  neighborsKey,
+  invalidateNeighbors,
+} = require('../utils/cache');
 
 const assertVillageExists = (villageId) => {
   const village = villageRepository.getVillageById(villageId);
@@ -18,8 +23,9 @@ const getOwnedNeighbor = (villageId, id) => {
 const getNeighboringLocationsByVillageId = (villageId) => {
   assertVillageExists(villageId);
 
-  const locations =
-    neighboringLocationRepository.getNeighboringLocationsByVillageId(villageId);
+  const locations = appCache.wrap(neighborsKey(villageId), () =>
+    neighboringLocationRepository.getNeighboringLocationsByVillageId(villageId)
+  );
   return {
     success: true,
     message: 'Neighboring locations retrieved successfully',
@@ -43,6 +49,7 @@ const createNeighboringLocation = (locationData, adminId) => {
     locationData,
     adminId
   );
+  invalidateNeighbors(locationData.villageId);
   return {
     success: true,
     message: 'Neighboring location created successfully',
@@ -64,6 +71,7 @@ const updateNeighboringLocationById = (
       locationData,
       adminId
     );
+  invalidateNeighbors(villageId);
   return {
     success: true,
     message: 'Neighboring location updated successfully',
@@ -75,6 +83,7 @@ const deleteNeighboringLocationById = (villageId, id, adminId) => {
   getOwnedNeighbor(villageId, id);
 
   neighboringLocationRepository.deleteNeighboringLocationById(id, adminId);
+  invalidateNeighbors(villageId);
   return {
     success: true,
     message: 'Neighboring location deleted successfully',

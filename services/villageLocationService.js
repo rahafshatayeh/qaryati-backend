@@ -1,6 +1,16 @@
 const villageLocationRepository = require('../repositories/villageLocationRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
+const {
+  appCache,
+  locationKey,
+  nearbyKey,
+  invalidateLocation,
+} = require('../utils/cache');
+
+// Read-through cache for one location read of one village (null is never cached).
+const cachedRead = (villageId, kind, loader) =>
+  appCache.wrap(locationKey(villageId, kind), loader);
 
 const getVillageLocationByVillageId = (villageId) => {
   const village = villageRepository.getVillageById(villageId);
@@ -8,8 +18,9 @@ const getVillageLocationByVillageId = (villageId) => {
     throw Errors.villageNotFound();
   }
 
-  const location =
-    villageLocationRepository.getVillageLocationByVillageId(villageId);
+  const location = cachedRead(villageId, 'full', () =>
+    villageLocationRepository.getVillageLocationByVillageId(villageId)
+  );
   if (!location) {
     throw Errors.villageLocationNotFound();
   }
@@ -22,8 +33,9 @@ const getVillageLocationByVillageId = (villageId) => {
 };
 
 const getVillageLatitudeByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageLatitudeByVillageId(villageId);
+  const data = cachedRead(villageId, 'latitude', () =>
+    villageLocationRepository.getVillageLatitudeByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -35,8 +47,9 @@ const getVillageLatitudeByVillageId = (villageId) => {
 };
 
 const getVillageLongitudeByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageLongitudeByVillageId(villageId);
+  const data = cachedRead(villageId, 'longitude', () =>
+    villageLocationRepository.getVillageLongitudeByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -48,8 +61,9 @@ const getVillageLongitudeByVillageId = (villageId) => {
 };
 
 const getVillageLocationSummaryByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageLocationSummaryByVillageId(villageId);
+  const data = cachedRead(villageId, 'summary', () =>
+    villageLocationRepository.getVillageLocationSummaryByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -61,8 +75,9 @@ const getVillageLocationSummaryByVillageId = (villageId) => {
 };
 
 const getVillageCoordinatesByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageCoordinatesByVillageId(villageId);
+  const data = cachedRead(villageId, 'coordinates', () =>
+    villageLocationRepository.getVillageCoordinatesByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -74,8 +89,9 @@ const getVillageCoordinatesByVillageId = (villageId) => {
 };
 
 const getVillageTerrainByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageTerrainByVillageId(villageId);
+  const data = cachedRead(villageId, 'terrain', () =>
+    villageLocationRepository.getVillageTerrainByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -87,8 +103,9 @@ const getVillageTerrainByVillageId = (villageId) => {
 };
 
 const getVillageAccessDescriptionByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageAccessDescriptionByVillageId(villageId);
+  const data = cachedRead(villageId, 'access', () =>
+    villageLocationRepository.getVillageAccessDescriptionByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -100,8 +117,9 @@ const getVillageAccessDescriptionByVillageId = (villageId) => {
 };
 
 const getVillageMeasurementsByVillageId = (villageId) => {
-  const data =
-    villageLocationRepository.getVillageMeasurementsByVillageId(villageId);
+  const data = cachedRead(villageId, 'measurements', () =>
+    villageLocationRepository.getVillageMeasurementsByVillageId(villageId)
+  );
   if (!data) {
     throw Errors.villageLocationNotFound();
   }
@@ -130,6 +148,7 @@ const createVillageLocation = (locationData, adminId) => {
     locationData,
     adminId
   );
+  invalidateLocation(locationData.villageId);
   return {
     success: true,
     message: 'Village location created successfully',
@@ -149,6 +168,7 @@ const updateVillageLocationByVillageId = (villageId, locationData, adminId) => {
     locationData,
     adminId
   );
+  invalidateLocation(villageId);
   return {
     success: true,
     message: 'Village location updated successfully',
@@ -167,29 +187,32 @@ const deleteVillageLocationByVillageId = (villageId, adminId) => {
     villageId,
     adminId
   );
+  invalidateLocation(villageId);
   return {
     success: true,
     message: 'Village location deleted successfully',
     data: null,
   };
 };
-const getNearbyVillages = (query) => {
-  const rows = villageLocationRepository.findNearbyVillageLocations(query);
+const getNearbyVillages = (query) =>
+  appCache.wrap(nearbyKey(query), () => {
+    const rows = villageLocationRepository.findNearbyVillageLocations(query);
 
-  return {
-    success: true,
-    message: 'Nearby villages retrieved successfully',
-    data: rows.map((row) => ({
-      ...row,
-      distanceKm: Number(row.distanceKm.toFixed(2)),
-    })),
-    pagination: {
-      limit: query.limit,
-      offset: query.offset,
-      count: rows.length,
-    },
-  };
-};
+    return {
+      success: true,
+      message: 'Nearby villages retrieved successfully',
+      data: rows.map((row) => ({
+        ...row,
+        distanceKm: Number(row.distanceKm.toFixed(2)),
+      })),
+      pagination: {
+        limit: query.limit,
+        offset: query.offset,
+        count: rows.length,
+      },
+    };
+  });
+
 module.exports = {
   getVillageLocationByVillageId,
   getVillageLatitudeByVillageId,
