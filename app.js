@@ -10,6 +10,7 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const villageLocationRoutes = require('./routes/geographyRoutes');
 const agricultureRoutes = require('./routes/agricultureRoutes');
 const economyRoutes = require('./routes/economyRoutes');
+const communityFacilitiesRoutes = require('./routes/communityFacilitiesRoutes');
 const villageRequestRoutes = require('./routes/villageRequestRoutes');
 const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
 const villageLocationRequestRoutes = require('./routes/villageLocationRequestRoutes');
@@ -54,6 +55,7 @@ app.use('/api/v1', villageHistoryRoutes);
 app.use('/api/v1', villageLocationRoutes);
 app.use('/api/v1', agricultureRoutes);
 app.use('/api/v1', economyRoutes);
+app.use('/api/v1', communityFacilitiesRoutes);
 
 app.use('/api/v1', populationRoutes);
 
