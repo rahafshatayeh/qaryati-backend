@@ -1,8 +1,0 @@
-[33m3895dc3[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/history-heritage[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Merge pull request #26 from rahafshatayeh/Nour
-[33m34cee3f[m[33m ([m[1;31morigin/Nour[m[33m)[m rename docs file to qaryati.postman_collection.json
-[33ma437b8d[m add docs for vilage, vilage name and auth.  and edit README file(add Nour part)
-[33mc655ad2[m Merge pull request #25 from rahafshatayeh/Nour
-[33m0e5ae85[m edit ADRs and edit README file(add Nour part)
-[33m1049e59[m add ADRs for change requests, hard delete and security
-[33m04ce192[m Merge pull request #24 from rahafshatayeh/Nour
-[33mccf8ae2[m add tests (unit & integration) for vilage, vilage name and auth.
