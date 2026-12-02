@@ -10,6 +10,7 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const villageLocationRoutes = require('./routes/geographyRoutes');
 const agricultureRoutes = require('./routes/agricultureRoutes');
 const economyRoutes = require('./routes/economyRoutes');
+const communityFacilitiesRoutes = require('./routes/communityFacilitiesRoutes');
 const villageRequestRoutes = require('./routes/villageRequestRoutes');
 const villageNameRequestRoutes = require('./routes/villageNameRequestRoutes');
 const villageLocationRequestRoutes = require('./routes/villageLocationRequestRoutes');
@@ -21,8 +22,7 @@ const culturalItemRoutes = require('./routes/culturalItemRoutes');
 const culturalItemRequestRoutes = require('./routes/culturalItemRequestRoutes');
 const villageHistoryRoutes = require('./routes/villageHistoryRoutes');
 const villageHistoryRequestRoutes = require('./routes/villageHistoryRequestRoutes');
-
-
+const heritageSummaryRoutes = require('./routes/heritageSummaryRoutes');
 const populationRoutes = require('./routes/populationRoutes');
 const populationRecordRequestRoutes = require('./routes/populationRecordRequestRoutes');
 
@@ -54,9 +54,10 @@ app.use('/api/v1', villageHistoryRoutes);
 app.use('/api/v1', villageLocationRoutes);
 app.use('/api/v1', agricultureRoutes);
 app.use('/api/v1', economyRoutes);
+app.use('/api/v1', communityFacilitiesRoutes);
 
 app.use('/api/v1', populationRoutes);
-
+app.use('/api/v1', heritageSummaryRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

@@ -14,7 +14,7 @@ const authenticate = (req, res, next) => {
   try {
     req.user = jwt.verify(token, jwtSecret);
     next();
-  } catch (error) {
+  } catch {
     return next(Errors.invalidToken());
   }
 };

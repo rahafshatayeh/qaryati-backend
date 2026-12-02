@@ -137,6 +137,10 @@ Query, params and body are each validated by their own middleware (`validateQuer
 
 The exact paths, parameters and example responses are in the Postman collection: `docs/qaryati.postman_collection.json`.
 
+### Native SQL report
+
+`GET /village-stats` (public) is built with a native SQL query (`repositories/villageStatsRepository.js`). It joins `villages` with `village_names` and returns the total villages, the total alternative names, how many villages have no alternative name, and the number of villages and names per governorate (`GROUP BY governorate`). The rest of the project uses Drizzle ORM.
+
 ## Error model
 
 All errors use one JSON shape, produced by `middlewares/errorHandler.js`:
@@ -190,7 +194,7 @@ Indexes defined in `db/schema.js`:
 npm test
 ```
 
-118 tests run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
+811 tests run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
 
 ## Documentation
 
@@ -571,4 +575,79 @@ Beyond the field rules above, the service protects the quality of the history:
 
 ```bash
 npx jest tests/populationApi.test.js --runInBand
+```
+
+---
+
+# History and Heritage (Feature 4)
+
+Each village can have a history overview, dated historical events, heritage sites (landmarks) and cultural items. Every record can carry a `source`. Reading is public. Direct writes are Admin only. Users submit change requests and an Admin approves or rejects them (see ADR 0001 and ADR 0004).
+
+## History and Heritage endpoints
+
+All paths are relative to `http://localhost:3000/api/v1`.
+
+| Entity            | Public read                                                             | Admin write                      | Requests                     |
+| ----------------- | ----------------------------------------------------------------------- | -------------------------------- | ---------------------------- |
+| Village history   | `GET /villages/:villageId/history`                                      | `PUT`, `DELETE` on the same path | `/village-history-requests`  |
+| Historical events | `GET /villages/:villageId/events` and `/events/:eventId`                | `POST`, `PUT`, `DELETE`          | `/historical-event-requests` |
+| Heritage sites    | `GET /villages/:villageId/heritage-sites` and `/heritage-sites/:siteId` | `POST`, `PUT`, `DELETE`          | `/heritage-site-requests`    |
+| Cultural items    | `GET /villages/:villageId/cultural-items` and `/cultural-items/:itemId` | `POST`, `PUT`, `DELETE`          | `/cultural-item-requests`    |
+| Summary report    | `GET /villages/:villageId/heritage-summary`                             | none                             | none                         |
+
+Request endpoints (the same five for every entity):
+
+| Method | Endpoint       | Description                               | Access    |
+| ------ | -------------- | ----------------------------------------- | --------- |
+| POST   | `/`            | Submit a create / update / delete request | Logged in |
+| GET    | `/mine`        | My own requests                           | Logged in |
+| GET    | `/`            | List pending requests                     | Admin     |
+| PATCH  | `/:id/approve` | Approve and apply the change              | Admin     |
+| PATCH  | `/:id/reject`  | Reject the request                        | Admin     |
+
+The village history has one overview per village. `PUT` creates it the first time (`201`) and replaces it later (`200`).
+
+Allowed values:
+
+| Field                    | Values                                                                                          |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Heritage site `type`     | `archaeological_site`, `traditional_building`, `spring`, `religious_site`, `viewpoint`, `other` |
+| Cultural item `category` | `craft`, `food`, `agricultural_practice`, `other`                                               |
+| Event `eventYear`        | integer from 1 to 2100                                                                          |
+
+List endpoints support `page`, `limit` (max 100), `search`, `sortBy` and `order`. Extra filters: events `fromYear` and `toYear`, heritage sites `type`, cultural items `category`.
+
+## Conflicts
+
+Duplicates are never overwritten silently. They return `409` and are checked again when an Admin approves a request.
+
+| Entity           | Duplicate rule                           | Code                              |
+| ---------------- | ---------------------------------------- | --------------------------------- |
+| Heritage site    | same name (ignoring case) in the village | `HERITAGE_SITE_ALREADY_EXISTS`    |
+| Historical event | same title and year in the village       | `HISTORICAL_EVENT_ALREADY_EXISTS` |
+| Cultural item    | same name and category in the village    | `CULTURAL_ITEM_ALREADY_EXISTS`    |
+| Village history  | one overview per village                 | `VILLAGE_HISTORY_ALREADY_EXISTS`  |
+
+Other errors: `400 VALIDATION_FAILED`, `401 AUTH_TOKEN_REQUIRED`, `403 FORBIDDEN`, `404 VILLAGE_NOT_FOUND`, `404 HERITAGE_SITE_NOT_FOUND`, `404 HISTORICAL_EVENT_NOT_FOUND`, `404 CULTURAL_ITEM_NOT_FOUND`, `404 VILLAGE_HISTORY_NOT_FOUND`, `404 REQUEST_NOT_FOUND`.
+
+## Native SQL report
+
+`GET /villages/:villageId/heritage-summary` is built with a native SQL query (`repositories/heritageSummaryRepository.js`). It counts heritage sites, events and cultural items, returns the first and last event year, checks if a history overview exists, and groups counts by heritage type and by cultural category. Values are always passed as bound parameters. The rest of the project uses Drizzle ORM.
+
+## History and Heritage indexes
+
+| Index                                                         | Used for                                      |
+| ------------------------------------------------------------- | --------------------------------------------- |
+| `idx_historical_events_village_year (village_id, event_year)` | Events of a village, year range, sort by year |
+| `idx_heritage_sites_village_type (village_id, type)`          | Sites of a village filtered by type           |
+| `idx_cultural_items_village_category (village_id, category)`  | Items of a village filtered by category       |
+| unique `village_histories.village_id`                         | One overview per village                      |
+
+## Feature 4 testing
+
+- Integration: `tests/heritageSite.test.js`, `historicalEvent.test.js`, `culturalItem.test.js`, `villageHistory.test.js`, `heritageSummary.test.js`
+- Unit: `tests/unit/heritageSiteService.test.js`, `heritageSiteRequestService.test.js`, `historicalEventService.test.js`, `culturalItemService.test.js`, `villageHistoryService.test.js`, `villageHistoryRequestService.test.js`
+
+```bash
+npx jest tests/heritageSite.test.js tests/historicalEvent.test.js tests/culturalItem.test.js tests/villageHistory.test.js tests/heritageSummary.test.js --runInBand
 ```
