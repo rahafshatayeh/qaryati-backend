@@ -1,0 +1,5 @@
+$kind: http-request
+description: Location requests submitted by the logged-in user.  Access: any logged-in user (token required).
+url: '{{baseUrl}}/village-location-requests/mine'
+method: GET
+order: 2000

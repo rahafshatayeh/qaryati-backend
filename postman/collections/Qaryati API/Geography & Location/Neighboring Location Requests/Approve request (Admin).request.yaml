@@ -1,0 +1,11 @@
+$kind: http-request
+description: Approves and applies the change.  Access: Admin only. A normal user gets 403, no token gets 401.  Admin decision. reviewNote is optional. The request id is in the URL. A request that does not exist or was already processed returns 400 REQUEST_NOT_FOUND.
+url: '{{baseUrl}}/neighboring-location-requests/1/approve'
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "reviewNote": "Neighbor verified"
+    }
+order: 4000

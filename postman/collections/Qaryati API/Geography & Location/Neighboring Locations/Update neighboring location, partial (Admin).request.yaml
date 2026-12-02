@@ -1,0 +1,11 @@
+$kind: http-request
+description: Partial update: send only the fields to change (at least one).  Access: Admin only. A normal user gets 403, no token gets 401.
+url: '{{baseUrl}}/villages/1/neighboring-locations/1'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "distanceKm": 13
+    }
+order: 4000

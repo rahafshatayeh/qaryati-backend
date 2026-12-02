@@ -1,0 +1,12 @@
+$kind: http-request
+description: Admin only. Partially updates a population record. Include at least one supported field.
+url: '{{baseUrl}}/villages/1/population/1'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "population": 550,
+      "source": "Updated PCBS reference"
+    }
+order: 5000

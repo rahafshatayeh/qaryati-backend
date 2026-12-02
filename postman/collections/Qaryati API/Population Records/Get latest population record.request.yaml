@@ -1,0 +1,5 @@
+$kind: http-request
+description: Public. Returns the most recent population record for the village.
+url: '{{baseUrl}}/villages/1/population/latest'
+method: GET
+order: 2000

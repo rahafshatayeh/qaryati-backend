@@ -1,0 +1,12 @@
+$kind: http-request
+description: Partial update: send only the fields you want to change; the others keep their value. At least one field is required.  Access: Admin only. A normal user gets 403, no token gets 401.  villageId is taken from the URL and must not be in the body.  Errors use the unified format: success=false, status, code, message, path, errors[].
+url: '{{baseUrl}}/villages/1/location'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "terrain": "Mountainous",
+      "elevationMeters": 540
+    }
+order: 8000

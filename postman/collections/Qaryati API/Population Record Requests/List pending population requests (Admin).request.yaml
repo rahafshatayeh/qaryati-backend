@@ -1,0 +1,5 @@
+$kind: http-request
+description: Admin only. Returns population record requests awaiting review.
+url: '{{baseUrl}}/population-record-requests'
+method: GET
+order: 5000

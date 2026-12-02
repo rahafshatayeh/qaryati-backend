@@ -1,0 +1,11 @@
+$kind: http-request
+description: Admin only. Rejects a pending population request.
+url: '{{baseUrl}}/population-record-requests/1/reject'
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "reviewNote": "The submitted source could not be verified."
+    }
+order: 7000

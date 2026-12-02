@@ -1,0 +1,5 @@
+$kind: http-request
+description: Public. Returns one population record belonging to the specified village.
+url: '{{baseUrl}}/villages/1/population/1'
+method: GET
+order: 3000

@@ -1,0 +1,5 @@
+$kind: http-request
+description: Terrain description (optional field, may be null).  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/location/terrain'
+method: GET
+order: 4000

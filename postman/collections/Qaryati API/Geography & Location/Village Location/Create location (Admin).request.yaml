@@ -1,0 +1,19 @@
+$kind: http-request
+description: Creates the location of a village. One location per village.  Access: Admin only. A normal user gets 403, no token gets 401.  The village id comes from the URL only. Do NOT send villageId in the body: unknown keys are rejected. Required: latitude, longitude, coordinatesSource, locationSummary. Optional: terrain, accessDescription, elevationMeters, landAreaDunums (> 0), measurementsSource.  Errors use the unified format: success=false, status, code, message, path, errors[].
+url: '{{baseUrl}}/villages/1/location'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "latitude": 32.1536,
+      "longitude": 35.2956,
+      "coordinatesSource": "Survey of Palestine map sheet",
+      "locationSummary": "Village south-east of Nablus",
+      "terrain": "Hilly",
+      "accessDescription": "Reached via the Nablus-Ramallah road",
+      "elevationMeters": 520,
+      "landAreaDunums": 1200,
+      "measurementsSource": "Municipal records"
+    }
+order: 7000

@@ -1,0 +1,5 @@
+$kind: http-request
+description: Deletes the location of the village. Returns data: null.  Access: Admin only. A normal user gets 403, no token gets 401.
+url: '{{baseUrl}}/villages/1/location'
+method: DELETE
+order: 9000

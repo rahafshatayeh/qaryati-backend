@@ -1,0 +1,5 @@
+$kind: http-request
+description: Admin only. Deletes a population record and records the direct admin change in history.
+url: '{{baseUrl}}/villages/1/population/1'
+method: DELETE
+order: 6000

@@ -1,0 +1,13 @@
+$kind: http-request
+description: Authenticated user. Submits a request to delete an existing population record.
+url: '{{baseUrl}}/population-record-requests'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "delete",
+      "villageId": 1,
+      "populationRecordId": 1
+    }
+order: 3000

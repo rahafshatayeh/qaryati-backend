@@ -1,0 +1,11 @@
+$kind: http-request
+description: Rejects the request; the village location is not changed.  Access: Admin only. A normal user gets 403, no token gets 401.  Admin decision. reviewNote is optional. The request id is in the URL. A request that does not exist or was already processed returns 400 REQUEST_NOT_FOUND.
+url: '{{baseUrl}}/village-location-requests/2/reject'
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "reviewNote": "Not supported by a reliable source"
+    }
+order: 5000

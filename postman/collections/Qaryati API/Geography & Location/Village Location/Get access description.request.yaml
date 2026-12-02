@@ -1,0 +1,5 @@
+$kind: http-request
+description: How to reach the village (optional field, may be null).  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/location/access'
+method: GET
+order: 5000
