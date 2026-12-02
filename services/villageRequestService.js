@@ -1,6 +1,8 @@
 const villageRequestRepository = require('../repositories/villageRequestRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { AppError, Errors } = require('../utils/AppError');
+// PERF: clear cached village list/search results when a request is approved
+const { invalidateVillages } = require('../utils/cache');
 
 const submitRequest = (userId, { action, villageId, data }) => {
   if (action !== 'create') {
@@ -34,12 +36,16 @@ const review = (requestId, decision, adminId, reviewNote) => {
     if (!village) throw Errors.villageNotFound();
   }
 
-  return villageRequestRepository.reviewRequest({
+  const result = villageRequestRepository.reviewRequest({
     request,
     decision,
     adminId,
     reviewNote,
   });
+
+  if (decision === 'approved') invalidateVillages(); // PERF
+
+  return result;
 };
 
 module.exports = { submitRequest, getMyRequests, getPendingRequests, review };
