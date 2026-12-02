@@ -190,7 +190,7 @@ Indexes defined in `db/schema.js`:
 npm test
 ```
 
-118 tests run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
+811 tests run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
 
 ## Documentation
 

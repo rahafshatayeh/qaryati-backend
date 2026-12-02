@@ -22,8 +22,7 @@ const culturalItemRoutes = require('./routes/culturalItemRoutes');
 const culturalItemRequestRoutes = require('./routes/culturalItemRequestRoutes');
 const villageHistoryRoutes = require('./routes/villageHistoryRoutes');
 const villageHistoryRequestRoutes = require('./routes/villageHistoryRequestRoutes');
-
-
+const heritageSummaryRoutes = require('./routes/heritageSummaryRoutes');
 const populationRoutes = require('./routes/populationRoutes');
 const populationRecordRequestRoutes = require('./routes/populationRecordRequestRoutes');
 
@@ -58,7 +57,7 @@ app.use('/api/v1', economyRoutes);
 app.use('/api/v1', communityFacilitiesRoutes);
 
 app.use('/api/v1', populationRoutes);
-
+app.use('/api/v1', heritageSummaryRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
