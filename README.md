@@ -137,6 +137,10 @@ Query, params and body are each validated by their own middleware (`validateQuer
 
 The exact paths, parameters and example responses are in the Postman collection: `docs/qaryati.postman_collection.json`.
 
+### Native SQL report
+
+`GET /village-stats` (public) is built with a native SQL query (`repositories/villageStatsRepository.js`). It joins `villages` with `village_names` and returns the total villages, the total alternative names, how many villages have no alternative name, and the number of villages and names per governorate (`GROUP BY governorate`). The rest of the project uses Drizzle ORM.
+
 ## Error model
 
 All errors use one JSON shape, produced by `middlewares/errorHandler.js`:
