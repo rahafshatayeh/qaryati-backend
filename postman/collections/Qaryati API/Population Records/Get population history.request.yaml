@@ -1,0 +1,5 @@
+$kind: http-request
+description: Public. Returns the village population history, oldest first by default. Supports from, to, order, page and limit.
+url: '{{baseUrl}}/villages/1/population?from=1990-01-01&to=2020-12-31&order=asc&page=1&limit=20'
+method: GET
+order: 1000

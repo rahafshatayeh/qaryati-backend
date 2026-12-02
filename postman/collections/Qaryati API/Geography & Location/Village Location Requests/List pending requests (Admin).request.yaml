@@ -1,0 +1,5 @@
+$kind: http-request
+description: All pending location requests.  Access: Admin only. A normal user gets 403, no token gets 401.
+url: '{{baseUrl}}/village-location-requests'
+method: GET
+order: 3000

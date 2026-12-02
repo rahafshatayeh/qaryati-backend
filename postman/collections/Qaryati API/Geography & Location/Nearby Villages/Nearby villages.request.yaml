@@ -1,0 +1,5 @@
+$kind: http-request
+description: Villages whose stored coordinates fall inside radiusKm of the point, nearest first (raw SQL distance query).  Access: public, no token needed.  Query: lat (-90..90, required), lng (-180..180, required), radiusKm (default 10, max 100), limit (default 20, max 100), offset (default 0). Unknown query keys are rejected with 400.
+url: '{{baseUrl}}/villages/location/nearby?lat=32.15&lng=35.29&radiusKm=10&limit=20&offset=0'
+method: GET
+order: 1000

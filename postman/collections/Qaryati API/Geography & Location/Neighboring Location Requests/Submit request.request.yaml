@@ -1,0 +1,19 @@
+$kind: http-request
+description: A user proposes adding, changing or removing a neighboring location. Nothing changes until an Admin approves.  Access: any logged-in user (token required).  villageId is part of the body here. update and delete also need neighboringLocationId. update takes a partial data object.  Errors use the unified format: success=false, status, code, message, path, errors[].
+url: '{{baseUrl}}/neighboring-location-requests'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "create",
+      "villageId": 2,
+      "data": {
+        "neighborName": "Nablus",
+        "neighborType": "city",
+        "direction": "north-west",
+        "distanceKm": 12.5,
+        "sourceInfo": "Survey of Palestine"
+      }
+    }
+order: 1000

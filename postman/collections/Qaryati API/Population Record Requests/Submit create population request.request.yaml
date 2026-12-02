@@ -1,0 +1,19 @@
+$kind: http-request
+description: Authenticated user. Submits a request to add a population record for Admin review.
+url: '{{baseUrl}}/population-record-requests'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "create",
+      "villageId": 1,
+      "data": {
+        "population": 500,
+        "referenceDate": "1997-12-01",
+        "datePrecision": "year",
+        "source": "Palestinian Central Bureau of Statistics",
+        "sourceReference": "Census 1997"
+      }
+    }
+order: 1000

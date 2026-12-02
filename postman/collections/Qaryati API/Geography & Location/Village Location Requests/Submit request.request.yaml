@@ -1,0 +1,23 @@
+$kind: http-request
+description: A user proposes creating, updating or deleting the location of a village. Nothing changes until an Admin approves.  Access: any logged-in user (token required).  Here villageId IS part of the body (this is the request payload, not the direct endpoint). action = create | update | delete. create needs the full data object; update takes a partial data object (at least one field); delete takes no data.  Errors use the unified format: success=false, status, code, message, path, errors[].
+url: '{{baseUrl}}/village-location-requests'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "create",
+      "villageId": 2,
+      "data": {
+        "latitude": 32.1536,
+        "longitude": 35.2956,
+        "coordinatesSource": "Survey of Palestine map sheet",
+        "locationSummary": "Village south-east of Nablus",
+        "terrain": "Hilly",
+        "accessDescription": "Reached via the Nablus-Ramallah road",
+        "elevationMeters": 520,
+        "landAreaDunums": 1200,
+        "measurementsSource": "Municipal records"
+      }
+    }
+order: 1000

@@ -1,0 +1,5 @@
+$kind: http-request
+description: Looks a place name up through the external geocoding provider (Nominatim) and returns its coordinates. Use it to fill latitude and longitude before submitting a location.  Access: any logged-in user (token required).  query: 2 to 200 characters. Protections: 10 requests per minute per client (429), 24 hour in-memory cache, retry with timeout against the provider (504 on timeout, 502 on a bad provider response), and 404 when nothing is found.  Errors use the unified format: success=false, status, code, message, path, errors[].
+url: '{{baseUrl}}/geocode?query=Beita'
+method: GET
+order: 1000

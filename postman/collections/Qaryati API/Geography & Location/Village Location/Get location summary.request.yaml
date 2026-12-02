@@ -1,0 +1,5 @@
+$kind: http-request
+description: Short structured description of where the village is.  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/location/summary'
+method: GET
+order: 3000

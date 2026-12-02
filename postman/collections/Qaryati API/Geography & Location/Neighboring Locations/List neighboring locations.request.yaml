@@ -1,0 +1,5 @@
+$kind: http-request
+description: All neighboring villages/towns/cities recorded for a village.  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/neighboring-locations'
+method: GET
+order: 1000

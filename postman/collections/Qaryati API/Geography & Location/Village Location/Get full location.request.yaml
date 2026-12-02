@@ -1,0 +1,5 @@
+$kind: http-request
+description: Full location record of a village.  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/location'
+method: GET
+order: 1000

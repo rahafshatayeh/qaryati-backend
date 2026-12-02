@@ -1,0 +1,11 @@
+$kind: http-request
+description: Admin only. Approves a pending population request and applies its change.
+url: '{{baseUrl}}/population-record-requests/1/approve'
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "reviewNote": "Verified against the provided source."
+    }
+order: 6000

@@ -1,0 +1,17 @@
+$kind: http-request
+description: Authenticated user. Submits a request to update an existing population record.
+url: '{{baseUrl}}/population-record-requests'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "action": "update",
+      "villageId": 1,
+      "populationRecordId": 1,
+      "data": {
+        "population": 550,
+        "source": "Updated PCBS reference"
+      }
+    }
+order: 2000

@@ -1,0 +1,5 @@
+$kind: http-request
+description: One neighboring location of the village.  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/neighboring-locations/1'
+method: GET
+order: 2000

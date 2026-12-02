@@ -1,0 +1,15 @@
+$kind: http-request
+description: Adds a neighbor to a village.  Access: Admin only. A normal user gets 403, no token gets 401.  villageId comes from the URL only. Required: neighborName. Optional: neighborType, direction (north, south, east, west, north-east, north-west, south-east, south-west), distanceKm (> 0), sourceInfo.  Errors use the unified format: success=false, status, code, message, path, errors[].
+url: '{{baseUrl}}/villages/1/neighboring-locations'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "neighborName": "Nablus",
+      "neighborType": "city",
+      "direction": "north-west",
+      "distanceKm": 12.5,
+      "sourceInfo": "Survey of Palestine"
+    }
+order: 3000

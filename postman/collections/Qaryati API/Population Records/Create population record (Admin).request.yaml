@@ -1,0 +1,16 @@
+$kind: http-request
+description: Admin only. Creates a historical population record. A source and reference date are required.
+url: '{{baseUrl}}/villages/1/population'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "population": 500,
+      "referenceDate": "1997-12-01",
+      "datePrecision": "day",
+      "source": "PCBS census",
+      "sourceReference": "Census 1997",
+      "notes": "Example record"
+    }
+order: 4000

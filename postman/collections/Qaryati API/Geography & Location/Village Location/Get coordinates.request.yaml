@@ -1,0 +1,5 @@
+$kind: http-request
+description: Latitude and longitude only.  Access: public, no token needed.
+url: '{{baseUrl}}/villages/1/location/coordinates'
+method: GET
+order: 2000
