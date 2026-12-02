@@ -119,10 +119,13 @@ const invalidateLocation = (villageId) => {
 
 const invalidateNeighbors = (villageId) =>
   appCache.deleteByPrefix(`neighbors:${villageId}:`);
-
+// ---- villages list / search -------------------------------------------------
+const villagesListKey = (params) => `villages:list:${JSON.stringify(params)}`;
+const invalidateVillages = () => appCache.deleteByPrefix('villages:');
 module.exports = {
   createCache,
   appCache,
+  villagesListKey, invalidateVillages,
   populationKey,
   invalidatePopulation,
   locationKey,

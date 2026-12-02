@@ -1,4 +1,10 @@
 const villageRepository = require('../repositories/villageRepository');
+// PERF: cache for the villages list/search (see utils/cache.js)
+const {
+  appCache,
+  villagesListKey,
+  invalidateVillages,
+} = require('../utils/cache');
 
 const getAllVillages = ({
   limit,
@@ -11,16 +17,27 @@ const getAllVillages = ({
 }) => {
   const filters = { search, governorate, municipality };
 
-  const data = villageRepository.getAllVillages({
+  // PERF: rows + total are cached together under one key built from every param
+  const key = villagesListKey({
     limit,
     offset,
     sortBy,
     order,
     ...filters,
   });
-  const total = villageRepository.countVillages(filters);
 
-  return { data, total };
+  return appCache.wrap(key, () => {
+    const data = villageRepository.getAllVillages({
+      limit,
+      offset,
+      sortBy,
+      order,
+      ...filters,
+    });
+    const total = villageRepository.countVillages(filters);
+
+    return { data, total };
+  });
 };
 
 const getVillageById = (id) => {
@@ -28,15 +45,21 @@ const getVillageById = (id) => {
 };
 
 const createVillage = (villageData, adminId) => {
-  return villageRepository.createVillage(villageData, adminId);
+  const village = villageRepository.createVillage(villageData, adminId);
+  invalidateVillages(); // PERF: list/search results are stale now
+  return village;
 };
 
 const updateVillage = (id, villageData, adminId) => {
-  return villageRepository.updateVillage(id, villageData, adminId);
+  const village = villageRepository.updateVillage(id, villageData, adminId);
+  invalidateVillages(); // PERF
+  return village;
 };
 
 const deleteVillage = (id, adminId) => {
-  return villageRepository.deleteVillage(id, adminId);
+  const village = villageRepository.deleteVillage(id, adminId);
+  invalidateVillages(); // PERF
+  return village;
 };
 
 module.exports = {

@@ -2,6 +2,8 @@ const villageNameRequestRepository = require('../repositories/villageNameRequest
 const villageNameRepository = require('../repositories/villageNameRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { AppError, Errors } = require('../utils/AppError');
+// PERF: clear cached village list/search results when a name request is approved
+const { invalidateVillages } = require('../utils/cache');
 
 // Makes sure the village exists, and that the name (if needed) belongs to it
 const assertTargetExists = ({ action, villageId, villageNameId }) => {
@@ -40,12 +42,16 @@ const review = (requestId, decision, adminId, reviewNote) => {
 
   if (decision === 'approved') assertTargetExists(request);
 
-  return villageNameRequestRepository.reviewRequest({
+  const result = villageNameRequestRepository.reviewRequest({
     request,
     decision,
     adminId,
     reviewNote,
   });
+
+  if (decision === 'approved') invalidateVillages(); // PERF
+
+  return result;
 };
 
 module.exports = { submitRequest, getMyRequests, getPendingRequests, review };
