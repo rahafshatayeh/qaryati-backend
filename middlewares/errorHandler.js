@@ -1,5 +1,6 @@
 
 const { AppError } = require('../utils/AppError');
+const logger = require('../utils/logger');
 
 const notFoundHandler = (req, res, next) => {
   next(
@@ -15,8 +16,19 @@ const errorHandler = (err, req, res, next) => {
   const status = err.statusCode || err.status || 500;
   const isKnown = err instanceof AppError;
 
-  if (status === 500) {
-    console.error(err);
+  if (status >= 500) {
+    logger.error({
+      message: 'Request failed with server error',
+      requestId: req.requestId,
+      method: req.method,
+      path: req.path,
+      statusCode: status,
+      error: {
+        name: err.name,
+        message: err.message,
+        stack: err.stack,
+      },
+    });
   }
 
   res.status(status).json({
@@ -32,6 +44,7 @@ const errorHandler = (err, req, res, next) => {
       ? 'Unexpected error'
       : err.message,
     path: req.originalUrl,
+    requestId: req.requestId,
     errors: isKnown ? err.details : [],
   });
 };
