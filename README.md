@@ -34,6 +34,35 @@ routes -> middlewares -> controllers -> services -> repositories -> database
 | `drizzle/`      | Generated SQL migrations                                                     |
 | `docs/`         | Postman collection and ADRs                                                  |
 
+## Request logging and correlation
+
+`middlewares/requestLogger.js` runs before the other application middleware. It
+accepts an incoming `X-Request-ID` containing 1–100 characters from the set
+`A-Z`, `a-z`, `0-9`, `.`, `_`, `:` and `-`; otherwise it generates a UUID.
+The ID is returned in the `X-Request-ID` response header and included in error
+responses as `requestId`.
+
+`utils/logger.js` emits structured JSON logs with an ISO timestamp and level.
+
+| Level | When |
+| ----- | ---- |
+| INFO | Completed HTTP responses below 400 |
+| WARN | Completed HTTP responses with status 400 or higher |
+| ERROR | Server errors (status 500 or higher) handled by the error middleware |
+
+Completion logs contain `requestId`, `method`, `path`, `statusCode` and
+`durationMs`. Server error logs include a safe error code instead of the raw
+exception message or stack. INFO and WARN go to stdout; ERROR goes to stderr.
+A server error can produce both an ERROR entry and a WARN completion entry
+with the same request ID.
+
+Request bodies, authorization headers and query strings are not logged by
+these middleware. This is not comprehensive redaction: paths and caller-supplied
+request IDs must not contain secrets. Completion logging uses the response
+`finish` event and does not cover every aborted connection. Logging is suppressed
+in the test environment; `tests/requestLogger.test.js` verifies correlation,
+log levels and exclusion of sensitive fields using mocked logger methods.
+
 ## Getting started
 
 ```bash
@@ -153,6 +182,7 @@ All errors use one JSON shape, produced by `middlewares/errorHandler.js`:
   "code": "REQUEST_NOT_FOUND",
   "message": "Request not found",
   "path": "/api/v1/village-requests/99/approve",
+  "requestId": "example-request-123",
   "errors": []
 }
 ```
@@ -194,7 +224,7 @@ Indexes defined in `db/schema.js`:
 npm test
 ```
 
-811 tests run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
+823 tests (40 suites in the last successful full run) run against an in-memory SQLite database (`DB_FILE=:memory:`) with a reduced bcrypt cost. They include integration tests for auth, villages, village names and both request workflows, and unit tests for services with mocked repositories.
 
 ## Documentation
 
@@ -651,3 +681,175 @@ Other errors: `400 VALIDATION_FAILED`, `401 AUTH_TOKEN_REQUIRED`, `403 FORBIDDEN
 ```bash
 npx jest tests/heritageSite.test.js tests/historicalEvent.test.js tests/culturalItem.test.js tests/villageHistory.test.js tests/heritageSummary.test.js --runInBand
 ```
+
+---
+
+# Agriculture, Local Economy and Community Facilities (Feature 5)
+
+This feature records crops, local economic activities and community facilities
+as village knowledge, not as a municipal service or complaint management system.
+Reading is public; all writes require an Admin JWT. Feature 5 does not expose a
+User change-request workflow.
+
+## Data model and validation
+
+| Table | Purpose and constraints |
+| ----- | ----------------------- |
+| `crops` | Crop catalog; unique name, trimmed, 1–100 characters |
+| `village_crops` | Many-to-many village/crop links; composite primary key (`villageId`, `cropId`) |
+| `economic_activities` | Activity catalog; unique name, trimmed, 1–100 characters; required category |
+| `village_economic_activities` | Many-to-many village/activity links; composite primary key (`villageId`, `activityId`); optional description (max 1000) and source (max 500) |
+| `community_facilities` | Facilities belonging to a village; unique village/name pair; required name (1–100) and type (1–50); optional nullable description and source (max 1000 each) |
+
+Economic activity categories: `CRAFT`, `INDUSTRY`, `TRADE`, `SERVICE`, `OTHER`.
+Facility type is free text, for example `school`, `clinic` or `library`.
+IDs must be positive integers. Facility creation requires a numeric `villageId`;
+partial facility updates must contain at least one field. Facility bodies reject
+unknown fields. Foreign keys enforce relationships and cascade village deletion
+to its links and facilities. Catalog names and facility name uniqueness are
+case-sensitive. Sources are optional; missing provenance is not automatically
+verified or inferred.
+
+## Feature 5 endpoints
+
+All paths are relative to `http://localhost:3000/api/v1`.
+
+| Method | Endpoint | Description | Access |
+| ------ | -------- | ----------- | ------ |
+| GET | `/crops` | List crop catalog | Public |
+| GET | `/crops/:cropId` | Get a crop | Public |
+| GET | `/villages/:villageId/crops` | List village crops | Public |
+| POST | `/admin/crops` | Create a crop | Admin |
+| POST | `/admin/villages/:villageId/crops/:cropId` | Link a crop | Admin |
+| DELETE | `/admin/villages/:villageId/crops/:cropId` | Remove a crop link | Admin |
+| GET | `/economic-activities` | List activity catalog | Public |
+| GET | `/economic-activities/:activityId` | Get an activity | Public |
+| GET | `/villages/:villageId/economic-activities` | List village activities | Public |
+| POST | `/admin/economic-activities` | Create an activity | Admin |
+| POST | `/admin/villages/:villageId/economic-activities/:activityId` | Link an activity with optional provenance | Admin |
+| DELETE | `/admin/villages/:villageId/economic-activities/:activityId` | Remove an activity link | Admin |
+| GET | `/villages/:villageId/facilities` | List village facilities | Public |
+| GET | `/facilities/:facilityId` | Get a facility | Public |
+| POST | `/admin/facilities` | Create a facility | Admin |
+| PATCH | `/admin/facilities/:facilityId` | Partially update a facility | Admin |
+| DELETE | `/admin/facilities/:facilityId` | Delete a facility | Admin |
+
+There are 17 endpoints (8 public, 9 Admin). Removing a crop or activity link
+does not delete the catalog entry. Catalog update/delete endpoints are not
+provided. Existing villages with no linked records return empty lists.
+
+## Request and response examples
+
+Send `Authorization: Bearer <token>` on Admin endpoints. Examples below use
+illustrative IDs; replace them with existing records when testing.
+
+**Create crop:** `POST /admin/crops`
+
+```json
+{ "name": "Olives" }
+```
+
+**Create economic activity:** `POST /admin/economic-activities`
+
+```json
+{ "name": "Traditional Pottery", "category": "CRAFT" }
+```
+
+**Link activity:** `POST /admin/villages/1/economic-activities/1`
+
+```json
+{ "description": "Traditional handmade pottery", "source": "Village records" }
+```
+
+Crop link requests require no body. Activity link metadata is optional.
+
+**Create facility:** `POST /admin/facilities`
+
+```json
+{
+  "villageId": 1,
+  "name": "Village School",
+  "type": "school",
+  "description": "Public school",
+  "source": "Local survey"
+}
+```
+
+Example `201` response:
+
+```json
+{
+  "success": true,
+  "message": "Community facility created successfully",
+  "data": {
+    "id": 1,
+    "villageId": 1,
+    "name": "Village School",
+    "type": "school",
+    "description": "Public school",
+    "source": "Local survey",
+    "createdAt": "2026-12-03T10:00:00.000Z"
+  }
+}
+```
+
+Reads, updates and deletes return `200`; creates and links return `201`.
+Successful responses contain `success` and `data`; writes also include `message`.
+
+## Facility pagination, filtering and sorting
+
+`GET /villages/1/facilities?type=school&page=1&limit=10&sortBy=name&order=asc`
+
+| Parameter | Rule |
+| --------- | ---- |
+| `type` | Optional exact type filter |
+| `page` | Positive integer, default 1 |
+| `limit` | Positive integer, default 10, max 100 |
+| `sortBy` | `name` (default), `type`, `createdAt` |
+| `order` | `asc` (default) or `desc` |
+
+The response contains `success`, `page`, `limit`, `total`, `totalPages`,
+`sortBy`, `order`, `data`, and `type` when supplied. The repository reads the
+page and matching count within one transaction, with a stable ID tie-breaker
+for sorting. Crop and activity lists are not paginated.
+
+## Feature 5 errors and consistency
+
+Errors follow the unified [Error model](#error-model), including `requestId`.
+
+| Status | Code | When |
+| ------ | ---- | ---- |
+| 400 | `INVALID_ID` | Invalid ID parsed by crop or facility controllers |
+| 400 | `VALIDATION_FAILED` | Invalid body, economy path parameters or facility query |
+| 401 | `AUTH_TOKEN_REQUIRED`, `INVALID_TOKEN` | Missing or invalid JWT |
+| 403 | `FORBIDDEN` | Non-Admin attempts a write |
+| 404 | `VILLAGE_NOT_FOUND` | Referenced village does not exist |
+| 404 | `CROP_NOT_FOUND`, `ACTIVITY_NOT_FOUND`, `FACILITY_NOT_FOUND` | Requested resource does not exist |
+| 404 | `VILLAGE_CROP_NOT_FOUND`, `VILLAGE_ACTIVITY_NOT_FOUND` | Link to remove does not exist |
+| 409 | `CROP_ALREADY_EXISTS`, `ACTIVITY_ALREADY_EXISTS` | Duplicate catalog name |
+| 409 | `VILLAGE_CROP_ALREADY_EXISTS`, `VILLAGE_ACTIVITY_ALREADY_EXISTS` | Duplicate village link |
+| 409 | `FACILITY_ALREADY_EXISTS` | Duplicate facility name within a village |
+
+Service checks reject missing references and duplicates; database unique and
+foreign-key constraints also protect integrity. The facility village/name unique
+index and village/type indexes support lookups and filtering. Composite link
+primary keys support village-based lookups. No additional cache is used for
+Feature 5; there is no measured module-specific bottleneck requiring one.
+
+## Feature 5 testing and API documentation
+
+Integration tests cover public reads, Admin writes, authorization, validation,
+missing resources, duplicate records, linking/unlinking, facility pagination
+and database uniqueness. Service unit tests exercise business rules with
+mocked repositories. Run the full suite with:
+
+```bash
+npm test
+```
+
+Import `docs/qaryati.postman_collection.json` into Postman. The `Agriculture`,
+`Local Economy` and `Community Facilities` folders document all 17 endpoints,
+including request bodies and illustrative success/error responses. Set `baseUrl`
+and authenticate as an Admin for protected requests; the forbidden-response
+examples use a normal User token (`userToken`). Examples are documentation,
+not a recorded live Postman test run.
