@@ -74,6 +74,106 @@ npm run seed:admin        # creates the first Admin
 npm run dev
 ```
 
+### Running with Docker Compose
+
+Docker Desktop (Windows/macOS) or Docker Engine with the Compose plugin (Linux)
+is required. Start Docker before running the following commands from the project
+root. On Windows, Docker Desktop can use its WSL2 Linux backend.
+
+1. Create `.env` from `.env.example` (`copy .env.example .env` in Windows CMD,
+   or `cp .env.example .env` in a Unix shell). If `.env` already exists, keep it
+   and update the required values instead of overwriting it.
+2. Set a strong, unique `JWT_SECRET`. Generate one locally with Node.js, if
+   installed: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+   Set `ADMIN_USERNAME` (at most 15 characters), `ADMIN_EMAIL` and a strong
+   `ADMIN_PASSWORD` if seeding an Admin. Replace all example credentials.
+3. Ensure host port 3000 is free (stop any locally running API first).
+4. Validate, build and start the service:
+
+```bash
+docker compose config --quiet
+docker compose build
+docker compose up -d
+docker compose ps
+docker compose logs --tail 80 api
+```
+
+The `api` service uses `node:24-bookworm-slim`, installs locked dependencies
+with `npm ci --include=dev` and runs as the non-root `node` user. Build tools
+support the native SQLite dependency; development dependencies are retained for
+Drizzle migrations and tests. This is a project deployment image, not a
+size-optimized or hardened production image.
+
+Compose loads `.env` at runtime and sets `NODE_ENV=production`, `PORT=3000`
+and `DB_FILE=/app/data/sqlite.db`. The Drizzle configuration uses `DB_FILE`
+so migrations and the application target the same database. Startup applies
+existing migrations before launching the server. The `.dockerignore` excludes
+local secrets, database files, dependencies and Git metadata from the build
+context; `.env.example` contains placeholders only.
+
+The API is available at `http://localhost:3000/api/v1`. The published port is
+bound to `127.0.0.1` for local access only. Public deployment would require
+additional configuration, including HTTPS, restricted CORS and secret management.
+
+Check the API and optionally seed the first Admin:
+
+```bash
+curl -i http://localhost:3000/api/v1/crops
+docker compose exec api npm run seed:admin
+```
+
+The public endpoint should return `200 OK` with `success: true` and a `data`
+array (empty on a fresh database). The seed script creates an Admin if absent;
+it can promote an existing matching user, so use the intended account details.
+
+#### Database persistence and lifecycle
+
+The named volume `qaryati_data` is mounted at `/app/data`. Its SQLite database
+is separate from the host's local database and survives container recreation.
+Existing host data is not imported automatically.
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+Do not use `docker compose down -v` unless you intend to delete the database
+volume and its data. A persistent volume is not a substitute for backups.
+
+After changing `.env`, recreate the container with
+`docker compose up -d --force-recreate`. After changing application code or
+image dependencies, use `docker compose up -d --build`. Rotating `JWT_SECRET`
+invalidates tokens signed with the previous key. Never commit real secrets.
+
+#### Tests and deployment verification
+
+Run the full test suite inside the running container:
+
+```bash
+docker compose exec -e NODE_ENV=test api npm test
+```
+
+The Jest environment uses `DB_FILE=:memory:`, a separate test JWT secret and
+reduced bcrypt rounds, so tests do not use the persistent application database.
+
+Verification on 2026-12-03 (Windows host, Docker Desktop with WSL2):
+
+| Check | Observed result |
+| ----- | --------------- |
+| Compose validation and image build | Passed |
+| Container startup and automatic migrations | Passed |
+| Public crop endpoint | HTTP 200, empty catalog on fresh database |
+| Admin seed | Account created successfully |
+| Persistence after `down` and `up -d` | Re-running seed reported existing Admin, nothing to do |
+| Local regression tests | 40/40 suites, 823/823 tests passed |
+| Docker regression tests | 40/40 suites, 823/823 tests passed |
+| Public API after JWT secret rotation and recreation | HTTP 200 |
+
+The automated suite covers authentication and authorization with the test
+secret. A separate live login/protected-endpoint test using the rotated runtime
+secret was not performed. The persistence check used the seeded Admin account,
+not a live authenticated API write.
+
 ### Environment variables
 
 | Variable                                          | Required    | Description                                                                |
