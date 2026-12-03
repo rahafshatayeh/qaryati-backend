@@ -27,6 +27,8 @@ const populationRoutes = require('./routes/populationRoutes');
 const populationRecordRequestRoutes = require('./routes/populationRecordRequestRoutes');
 
 const app = express();
+const requestLogger = require('./middlewares/requestLogger');
+app.use(requestLogger);
 
 app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json());
