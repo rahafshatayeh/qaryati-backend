@@ -460,7 +460,7 @@ Indexes defined in `db/schema.js`:
 ## Security
 
 - `JWT_SECRET` is required at startup.
-- Rate limits: 300 requests / 15 min for the whole API, 20 requests / 15 min on register, login and change-password (HTTP 429 when exceeded).
+- Rate limits: 300 requests / 15 min for the whole API, 20 requests / 15 min on register, login and change-password (HTTP 429 `TOO_MANY_REQUESTS` when exceeded). The geocoding endpoint has its own limit of 10 requests / min (HTTP 429 `RATE_LIMIT_EXCEEDED`).
 - CORS is configured through `CORS_ORIGIN` (`*` in the example file; restrict it in production).
 - Request input is validated with zod before reaching controllers.
 
@@ -476,6 +476,14 @@ npm test
 
 - API: `docs/qaryati.postman_collection.json` (import into Postman; variables `baseUrl` and `token`)
 - Design decisions: `docs/adr/`
+    - 0001 Change-request workflow
+    - 0002 Hard delete with cascade, audit kept in history
+    - 0003 Security configuration and JWT
+    - 0004 History and Heritage module
+    - 0005 Geocoding provider abstraction
+    - 0006 Population consistency rules
+    - 0007 Native SQL nearby search
+    - 0008 Village read cache
 
 ---
 
