@@ -267,14 +267,13 @@ describe('Community facilities: database constraints', () => {
       name: 'Database Constraint School',
     });
 
-    const created =
-      communityFacilitiesRepository.createFacility(data);
+    const created = communityFacilitiesRepository.createFacility(data);
 
     expect(created.id).toBeDefined();
 
-    expect(() =>
-      communityFacilitiesRepository.createFacility(data)
-    ).toThrow(/UNIQUE constraint failed/i);
+    expect(() => communityFacilitiesRepository.createFacility(data)).toThrow(
+      /UNIQUE constraint failed/i
+    );
   });
 
   it('allows the same facility name in different villages', async () => {
@@ -293,20 +292,18 @@ describe('Community facilities: database constraints', () => {
     expect(secondVillageId).toBeDefined();
     expect(secondVillageId).not.toBe(villageId);
 
-    const firstFacility =
-      communityFacilitiesRepository.createFacility(
-        facility({
-          name: 'Shared Facility Name',
-        })
-      );
+    const firstFacility = communityFacilitiesRepository.createFacility(
+      facility({
+        name: 'Shared Facility Name',
+      })
+    );
 
-    const secondFacility =
-      communityFacilitiesRepository.createFacility(
-        facility({
-          villageId: secondVillageId,
-          name: 'Shared Facility Name',
-        })
-      );
+    const secondFacility = communityFacilitiesRepository.createFacility(
+      facility({
+        villageId: secondVillageId,
+        name: 'Shared Facility Name',
+      })
+    );
 
     expect(firstFacility.name).toBe(secondFacility.name);
     expect(firstFacility.villageId).toBe(villageId);

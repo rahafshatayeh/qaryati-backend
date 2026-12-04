@@ -7,7 +7,6 @@ const notFoundHandler = (req, res, next) => {
   );
 };
 
-// Express requires four parameters to recognize an error-handling middleware.
 // eslint-disable-next-line no-unused-vars
 const errorHandler = (err, req, res, next) => {
   const status = err.statusCode || err.status || 500;

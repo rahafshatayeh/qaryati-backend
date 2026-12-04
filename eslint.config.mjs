@@ -1,3 +1,4 @@
+
 import js from '@eslint/js';
 import globals from 'globals';
 import prettier from 'eslint-config-prettier';
@@ -6,6 +7,8 @@ export default [
   js.configs.recommended,
   prettier,
   { rules: { 'no-console': 'off' } },
+
+  // Backend and test files use CommonJS.
   {
     files: ['**/*.js'],
     languageOptions: {
@@ -16,12 +19,13 @@ export default [
       },
     },
   },
+
+  // k6 performance scripts use ES Modules, not CommonJS.
   {
     files: ['performance/**/*.js'],
     languageOptions: {
       sourceType: 'module',
       globals: {
-        ...globals.node,
         __ENV: 'readonly',
         __VU: 'readonly',
         __ITER: 'readonly',
