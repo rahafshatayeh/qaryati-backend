@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `uq_community_facilities_village_name` ON `community_facilities` (`village_id`,`name`);

@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const { defineConfig } = require('drizzle-kit');
 
 module.exports = defineConfig({
@@ -5,6 +7,6 @@ module.exports = defineConfig({
   out: './drizzle',
   dialect: 'sqlite',
   dbCredentials: {
-    url: 'sqlite.db',
+    url: process.env.DB_FILE || 'sqlite.db',
   },
 });

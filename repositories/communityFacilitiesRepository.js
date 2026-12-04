@@ -1,3 +1,4 @@
+
 const { eq, and, asc, desc, count } = require('drizzle-orm');
 const { db } = require('../db');
 const { communityFacilities } = require('../db/communityFacilities.schema');
@@ -27,26 +28,29 @@ const getFacilitiesByVillageId = (
   const sortColumn = sortColumns[sortBy] || communityFacilities.name;
   const sortDirection = order === 'desc' ? desc : asc;
 
-  const data = db
-    .select()
-    .from(communityFacilities)
-    .where(whereCondition)
-    .orderBy(sortDirection(sortColumn), asc(communityFacilities.id))
-    .limit(limit)
-    .offset(offset)
-    .all();
+  return db.transaction((tx) => {
+    const data = tx
+      .select()
+      .from(communityFacilities)
+      .where(whereCondition)
+      .orderBy(sortDirection(sortColumn), asc(communityFacilities.id))
+      .limit(limit)
+      .offset(offset)
+      .all();
 
-  const totalResult = db
-    .select({ total: count() })
-    .from(communityFacilities)
-    .where(whereCondition)
-    .get();
+    const totalResult = tx
+      .select({ total: count() })
+      .from(communityFacilities)
+      .where(whereCondition)
+      .get();
 
-  return {
-    data,
-    total: totalResult.total,
-  };
+    return {
+      data,
+      total: totalResult.total,
+    };
+  });
 };
+
 
 // Get a facility by its ID
 const getFacilityById = (facilityId) => {
@@ -75,7 +79,11 @@ const getFacilityByVillageAndName = (villageId, name) => {
 
 // Create a new facility
 const createFacility = (data) => {
-  return db.insert(communityFacilities).values(data).returning().get();
+  return db
+    .insert(communityFacilities)
+    .values(data)
+    .returning()
+    .get();
 };
 
 // Update an existing facility

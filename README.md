@@ -13,196 +13,26 @@ Qaryati is a layered Node.js / Express backend for managing knowledge about Pale
 
 ## Architecture
 
-The backend follows a layered architecture. Each layer has a single responsibility,
-which keeps HTTP handling, business rules and database access separate.
+Requests flow through four layers:
 
-```mermaid
-flowchart TD
-    Client[Client / Postman] --> Routes[Express Routes]
-    Routes --> Middleware[Middleware]
-    Middleware --> Controllers[Controllers]
-    Controllers --> Services[Services]
-    Services --> Repositories[Repositories]
-    Repositories --> ORM[Drizzle ORM]
-    ORM --> DB[(SQLite Database)]
-
-    Middleware -.-> Auth[JWT Authentication / Role Authorization]
-    Middleware -.-> Validation[Zod Validation]
-    Services -.-> External[ Nominatim Geocoding Provider ]
 ```
-
-Request processing normally follows:
-
-```text
 routes -> middlewares -> controllers -> services -> repositories -> database
 ```
 
-| Folder          | Responsibility                                                                            |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| `config/`       | Central environment configuration and required-setting checks                             |
-| `db/`           | SQLite connection and Drizzle table definitions                                           |
-| `routes/`       | HTTP methods, endpoint paths and middleware composition                                   |
-| `middlewares/`  | Authentication, role authorization, validation, rate limiting, logging and error handling |
-| `controllers/`  | Read validated request data, call services and format HTTP responses                      |
-| `services/`     | Business rules, consistency checks, workflows and transactions                            |
-| `repositories/` | Database queries and persistence operations                                               |
-| `utils/`        | Zod schemas, shared errors and helper functions                                           |
-| `scripts/`      | Administrative and maintenance scripts                                                    |
-| `tests/`        | Integration tests and unit tests under `tests/unit/`                                      |
-| `drizzle/`      | Generated SQL migration files                                                             |
-| `docs/`         | Postman collection and Architecture Decision Records (ADRs)                               |
-
-## Database ERD
-
-The following ERD shows the main domain entities and their implemented relationships.
-Request and history tables are included where they are central to the approval workflow.
-Some history tables intentionally keep plain integer references to preserve audit history
-after a related domain record is deleted.
-
-```mermaid
-erDiagram
-    USERS {
-        int id PK
-        string username
-        string email
-        string password_hash
-        string role
-    }
-    VILLAGES {
-        int id PK
-        string current_name
-        string english_name
-        string governorate
-        string municipality
-    }
-    VILLAGE_NAMES {
-        int id PK
-        int village_id FK
-        string name
-        string type
-    }
-    VILLAGE_LOCATIONS {
-        int id PK
-        int village_id FK
-        real latitude
-        real longitude
-        string coordinates_source
-    }
-    NEIGHBORING_LOCATIONS {
-        int id PK
-        int village_id FK
-        string neighbor_name
-        real distance_km
-    }
-    POPULATION_RECORDS {
-        int id PK
-        int village_id FK
-        int population
-        string reference_date
-        string source
-    }
-    POPULATION_RECORD_REQUESTS {
-        int id PK
-        int village_id FK
-        int population_record_id FK
-        int requested_by FK
-        string action
-    }
-    POPULATION_RECORD_REQUEST_HISTORY {
-        int id PK
-        int village_id
-        int population_record_id
-        int requested_by FK
-        int reviewed_by FK
-        string decision
-    }
-    VILLAGE_HISTORIES {
-        int id PK
-        int village_id FK
-        string overview
-    }
-    HISTORICAL_EVENTS {
-        int id PK
-        int village_id FK
-        string title
-        int event_year
-    }
-    HERITAGE_SITES {
-        int id PK
-        int village_id FK
-        string name
-        string type
-    }
-    CULTURAL_ITEMS {
-        int id PK
-        int village_id FK
-        string name
-        string category
-    }
-    COMMUNITY_FACILITIES {
-        int id PK
-        int village_id FK
-        string name
-        string type
-    }
-    CROPS {
-        int id PK
-        string name
-    }
-    VILLAGE_CROPS {
-        int village_id FK
-        int crop_id FK
-    }
-    ECONOMIC_ACTIVITIES {
-        int id PK
-        string name
-        string category
-    }
-    VILLAGE_ECONOMIC_ACTIVITIES {
-        int village_id FK
-        int activity_id FK
-    }
-
-    VILLAGES ||--o{ VILLAGE_NAMES : has
-    VILLAGES ||--o| VILLAGE_LOCATIONS : has_location
-    VILLAGES ||--o{ NEIGHBORING_LOCATIONS : has
-    VILLAGES ||--o{ POPULATION_RECORDS : records
-    VILLAGES ||--o{ POPULATION_RECORD_REQUESTS : receives
-    POPULATION_RECORDS o|--o{ POPULATION_RECORD_REQUESTS : concerns
-    USERS ||--o{ POPULATION_RECORD_REQUESTS : submits
-    USERS ||--o{ POPULATION_RECORD_REQUEST_HISTORY : requests
-    USERS ||--o{ POPULATION_RECORD_REQUEST_HISTORY : reviews
-    VILLAGES ||--o| VILLAGE_HISTORIES : has
-    VILLAGES ||--o{ HISTORICAL_EVENTS : contains
-    VILLAGES ||--o{ HERITAGE_SITES : contains
-    VILLAGES ||--o{ CULTURAL_ITEMS : contains
-    VILLAGES ||--o{ COMMUNITY_FACILITIES : contains
-    VILLAGES ||--o{ VILLAGE_CROPS : linked_to
-    CROPS ||--o{ VILLAGE_CROPS : assigned_to
-    VILLAGES ||--o{ VILLAGE_ECONOMIC_ACTIVITIES : linked_to
-    ECONOMIC_ACTIVITIES ||--o{ VILLAGE_ECONOMIC_ACTIVITIES : assigned_to
-```
-
-The database uses one-to-many relationships for village-owned records, a one-to-one
-relationship between a village and its location, and junction tables for the many-to-many
-relationships between villages and crops or economic activities. The schema definitions
-in `db/` are the source of truth for columns, constraints and foreign keys.
-
-## Technology choices and rationale
-
-| Technology                | Why it is used in Qaryati                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Node.js                   | Runs the backend JavaScript code and supports the project's asynchronous I/O needs.                              |
-| Express 5                 | Provides routing and middleware composition for the REST API.                                                    |
-| SQLite                    | Keeps the project database lightweight and easy to run locally and in tests, without a separate database server. |
-| better-sqlite3            | Provides the SQLite driver used by the application.                                                              |
-| Drizzle ORM / drizzle-kit | Defines typed table mappings in code, builds database queries and generates SQL migrations.                      |
-| Zod                       | Validates request bodies, query parameters and route parameters at the API boundary.                             |
-| JWT (`jsonwebtoken`)      | Carries the authenticated user's identity and role between API requests.                                         |
-| bcryptjs                  | Hashes passwords before they are stored.                                                                         |
-| express-rate-limit        | Limits repeated requests to reduce abuse of sensitive endpoints and external geocoding.                          |
-| Jest and Supertest        | Support unit tests and HTTP integration tests without requiring a separately running API server.                 |
-| Nominatim (OpenStreetMap) | Supplies external place geocoding; the provider is isolated behind a service/provider boundary.                  |
+| Folder          | Responsibility                                                               |
+| --------------- | ---------------------------------------------------------------------------- |
+| `config/`       | Central environment configuration (fails fast if `JWT_SECRET` is missing)    |
+| `db/`           | Database connection (`index.js`) and Drizzle schema (`schema.js`)            |
+| `routes/`       | Endpoint definitions under `/api/v1`                                         |
+| `middlewares/`  | Auth, role check, body/query/params validation, rate limiting, error handler |
+| `controllers/`  | Read the request, call a service, send the response                          |
+| `services/`     | Business rules (permissions, request workflow, transactions)                 |
+| `repositories/` | The only layer that talks to the database                                    |
+| `utils/`        | zod schemas, `AppError`                                                      |
+| `scripts/`      | Utility scripts (e.g. `seedAdmin.js`)                                        |
+| `tests/`        | Integration tests and `tests/unit/` unit tests                               |
+| `drizzle/`      | Generated SQL migrations                                                     |
+| `docs/`         | Postman collection and ADRs                                                  |
 
 ## Request logging and correlation
 
@@ -214,10 +44,10 @@ responses as `requestId`.
 
 `utils/logger.js` emits structured JSON logs with an ISO timestamp and level.
 
-| Level | When                                                                 |
-| ----- | -------------------------------------------------------------------- |
-| INFO  | Completed HTTP responses below 400                                   |
-| WARN  | Completed HTTP responses with status 400 or higher                   |
+| Level | When |
+| ----- | ---- |
+| INFO | Completed HTTP responses below 400 |
+| WARN | Completed HTTP responses with status 400 or higher |
 | ERROR | Server errors (status 500 or higher) handled by the error middleware |
 
 Completion logs contain `requestId`, `method`, `path`, `statusCode` and
@@ -328,16 +158,16 @@ reduced bcrypt rounds, so tests do not use the persistent application database.
 
 Verification on 2026-12-03 (Windows host, Docker Desktop with WSL2):
 
-| Check                                               | Observed result                                        |
-| --------------------------------------------------- | ------------------------------------------------------ |
-| Compose validation and image build                  | Passed                                                 |
-| Container startup and automatic migrations          | Passed                                                 |
-| Public crop endpoint                                | HTTP 200, empty catalog on fresh database              |
-| Admin seed                                          | Account created successfully                           |
-| Persistence after `down` and `up -d`                | Re-running seed reported existing Admin, nothing to do |
-| Local regression tests                              | 40/40 suites, 823/823 tests passed                     |
-| Docker regression tests                             | 40/40 suites, 823/823 tests passed                     |
-| Public API after JWT secret rotation and recreation | HTTP 200                                               |
+| Check | Observed result |
+| ----- | --------------- |
+| Compose validation and image build | Passed |
+| Container startup and automatic migrations | Passed |
+| Public crop endpoint | HTTP 200, empty catalog on fresh database |
+| Admin seed | Account created successfully |
+| Persistence after `down` and `up -d` | Re-running seed reported existing Admin, nothing to do |
+| Local regression tests | 40/40 suites, 823/823 tests passed |
+| Docker regression tests | 40/40 suites, 823/823 tests passed |
+| Public API after JWT secret rotation and recreation | HTTP 200 |
 
 The automated suite covers authentication and authorization with the test
 secret. A separate live login/protected-endpoint test using the rotated runtime
@@ -435,6 +265,10 @@ The village list endpoint supports:
 Query, params and body are each validated by their own middleware (`validateQuery`, `validateParams`, `validateBody`).
 
 The exact paths, parameters and example responses are in the Postman collection: `docs/qaryati.postman_collection.json`.
+
+### Native SQL report
+
+`GET /village-stats` (public) is built with a native SQL query (`repositories/villageStatsRepository.js`). It joins `villages` with `village_names` and returns the total villages, the total alternative names, how many villages have no alternative name, and the number of villages and names per governorate (`GROUP BY governorate`). The rest of the project uses Drizzle ORM.
 
 ## Error model
 
@@ -959,13 +793,13 @@ User change-request workflow.
 
 ## Data model and validation
 
-| Table                         | Purpose and constraints                                                                                                                                      |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `crops`                       | Crop catalog; unique name, trimmed, 1–100 characters                                                                                                         |
-| `village_crops`               | Many-to-many village/crop links; composite primary key (`villageId`, `cropId`)                                                                               |
-| `economic_activities`         | Activity catalog; unique name, trimmed, 1–100 characters; required category                                                                                  |
-| `village_economic_activities` | Many-to-many village/activity links; composite primary key (`villageId`, `activityId`); optional description (max 1000) and source (max 500)                 |
-| `community_facilities`        | Facilities belonging to a village; unique village/name pair; required name (1–100) and type (1–50); optional nullable description and source (max 1000 each) |
+| Table | Purpose and constraints |
+| ----- | ----------------------- |
+| `crops` | Crop catalog; unique name, trimmed, 1–100 characters |
+| `village_crops` | Many-to-many village/crop links; composite primary key (`villageId`, `cropId`) |
+| `economic_activities` | Activity catalog; unique name, trimmed, 1–100 characters; required category |
+| `village_economic_activities` | Many-to-many village/activity links; composite primary key (`villageId`, `activityId`); optional description (max 1000) and source (max 500) |
+| `community_facilities` | Facilities belonging to a village; unique village/name pair; required name (1–100) and type (1–50); optional nullable description and source (max 1000 each) |
 
 Economic activity categories: `CRAFT`, `INDUSTRY`, `TRADE`, `SERVICE`, `OTHER`.
 Facility type is free text, for example `school`, `clinic` or `library`.
@@ -980,25 +814,25 @@ verified or inferred.
 
 All paths are relative to `http://localhost:3000/api/v1`.
 
-| Method | Endpoint                                                     | Description                               | Access |
-| ------ | ------------------------------------------------------------ | ----------------------------------------- | ------ |
-| GET    | `/crops`                                                     | List crop catalog                         | Public |
-| GET    | `/crops/:cropId`                                             | Get a crop                                | Public |
-| GET    | `/villages/:villageId/crops`                                 | List village crops                        | Public |
-| POST   | `/admin/crops`                                               | Create a crop                             | Admin  |
-| POST   | `/admin/villages/:villageId/crops/:cropId`                   | Link a crop                               | Admin  |
-| DELETE | `/admin/villages/:villageId/crops/:cropId`                   | Remove a crop link                        | Admin  |
-| GET    | `/economic-activities`                                       | List activity catalog                     | Public |
-| GET    | `/economic-activities/:activityId`                           | Get an activity                           | Public |
-| GET    | `/villages/:villageId/economic-activities`                   | List village activities                   | Public |
-| POST   | `/admin/economic-activities`                                 | Create an activity                        | Admin  |
-| POST   | `/admin/villages/:villageId/economic-activities/:activityId` | Link an activity with optional provenance | Admin  |
-| DELETE | `/admin/villages/:villageId/economic-activities/:activityId` | Remove an activity link                   | Admin  |
-| GET    | `/villages/:villageId/facilities`                            | List village facilities                   | Public |
-| GET    | `/facilities/:facilityId`                                    | Get a facility                            | Public |
-| POST   | `/admin/facilities`                                          | Create a facility                         | Admin  |
-| PATCH  | `/admin/facilities/:facilityId`                              | Partially update a facility               | Admin  |
-| DELETE | `/admin/facilities/:facilityId`                              | Delete a facility                         | Admin  |
+| Method | Endpoint | Description | Access |
+| ------ | -------- | ----------- | ------ |
+| GET | `/crops` | List crop catalog | Public |
+| GET | `/crops/:cropId` | Get a crop | Public |
+| GET | `/villages/:villageId/crops` | List village crops | Public |
+| POST | `/admin/crops` | Create a crop | Admin |
+| POST | `/admin/villages/:villageId/crops/:cropId` | Link a crop | Admin |
+| DELETE | `/admin/villages/:villageId/crops/:cropId` | Remove a crop link | Admin |
+| GET | `/economic-activities` | List activity catalog | Public |
+| GET | `/economic-activities/:activityId` | Get an activity | Public |
+| GET | `/villages/:villageId/economic-activities` | List village activities | Public |
+| POST | `/admin/economic-activities` | Create an activity | Admin |
+| POST | `/admin/villages/:villageId/economic-activities/:activityId` | Link an activity with optional provenance | Admin |
+| DELETE | `/admin/villages/:villageId/economic-activities/:activityId` | Remove an activity link | Admin |
+| GET | `/villages/:villageId/facilities` | List village facilities | Public |
+| GET | `/facilities/:facilityId` | Get a facility | Public |
+| POST | `/admin/facilities` | Create a facility | Admin |
+| PATCH | `/admin/facilities/:facilityId` | Partially update a facility | Admin |
+| DELETE | `/admin/facilities/:facilityId` | Delete a facility | Admin |
 
 There are 17 endpoints (8 public, 9 Admin). Removing a crop or activity link
 does not delete the catalog entry. Catalog update/delete endpoints are not
@@ -1066,13 +900,13 @@ Successful responses contain `success` and `data`; writes also include `message`
 
 `GET /villages/1/facilities?type=school&page=1&limit=10&sortBy=name&order=asc`
 
-| Parameter | Rule                                  |
-| --------- | ------------------------------------- |
-| `type`    | Optional exact type filter            |
-| `page`    | Positive integer, default 1           |
-| `limit`   | Positive integer, default 10, max 100 |
-| `sortBy`  | `name` (default), `type`, `createdAt` |
-| `order`   | `asc` (default) or `desc`             |
+| Parameter | Rule |
+| --------- | ---- |
+| `type` | Optional exact type filter |
+| `page` | Positive integer, default 1 |
+| `limit` | Positive integer, default 10, max 100 |
+| `sortBy` | `name` (default), `type`, `createdAt` |
+| `order` | `asc` (default) or `desc` |
 
 The response contains `success`, `page`, `limit`, `total`, `totalPages`,
 `sortBy`, `order`, `data`, and `type` when supplied. The repository reads the
@@ -1083,18 +917,18 @@ for sorting. Crop and activity lists are not paginated.
 
 Errors follow the unified [Error model](#error-model), including `requestId`.
 
-| Status | Code                                                             | When                                                    |
-| ------ | ---------------------------------------------------------------- | ------------------------------------------------------- |
-| 400    | `INVALID_ID`                                                     | Invalid ID parsed by crop or facility controllers       |
-| 400    | `VALIDATION_FAILED`                                              | Invalid body, economy path parameters or facility query |
-| 401    | `AUTH_TOKEN_REQUIRED`, `INVALID_TOKEN`                           | Missing or invalid JWT                                  |
-| 403    | `FORBIDDEN`                                                      | Non-Admin attempts a write                              |
-| 404    | `VILLAGE_NOT_FOUND`                                              | Referenced village does not exist                       |
-| 404    | `CROP_NOT_FOUND`, `ACTIVITY_NOT_FOUND`, `FACILITY_NOT_FOUND`     | Requested resource does not exist                       |
-| 404    | `VILLAGE_CROP_NOT_FOUND`, `VILLAGE_ACTIVITY_NOT_FOUND`           | Link to remove does not exist                           |
-| 409    | `CROP_ALREADY_EXISTS`, `ACTIVITY_ALREADY_EXISTS`                 | Duplicate catalog name                                  |
-| 409    | `VILLAGE_CROP_ALREADY_EXISTS`, `VILLAGE_ACTIVITY_ALREADY_EXISTS` | Duplicate village link                                  |
-| 409    | `FACILITY_ALREADY_EXISTS`                                        | Duplicate facility name within a village                |
+| Status | Code | When |
+| ------ | ---- | ---- |
+| 400 | `INVALID_ID` | Invalid ID parsed by crop or facility controllers |
+| 400 | `VALIDATION_FAILED` | Invalid body, economy path parameters or facility query |
+| 401 | `AUTH_TOKEN_REQUIRED`, `INVALID_TOKEN` | Missing or invalid JWT |
+| 403 | `FORBIDDEN` | Non-Admin attempts a write |
+| 404 | `VILLAGE_NOT_FOUND` | Referenced village does not exist |
+| 404 | `CROP_NOT_FOUND`, `ACTIVITY_NOT_FOUND`, `FACILITY_NOT_FOUND` | Requested resource does not exist |
+| 404 | `VILLAGE_CROP_NOT_FOUND`, `VILLAGE_ACTIVITY_NOT_FOUND` | Link to remove does not exist |
+| 409 | `CROP_ALREADY_EXISTS`, `ACTIVITY_ALREADY_EXISTS` | Duplicate catalog name |
+| 409 | `VILLAGE_CROP_ALREADY_EXISTS`, `VILLAGE_ACTIVITY_ALREADY_EXISTS` | Duplicate village link |
+| 409 | `FACILITY_ALREADY_EXISTS` | Duplicate facility name within a village |
 
 Service checks reject missing references and duplicates; database unique and
 foreign-key constraints also protect integrity. The facility village/name unique

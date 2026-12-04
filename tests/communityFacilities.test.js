@@ -1,6 +1,7 @@
 const request = require('supertest');
 const app = require('../app');
 const { createAdminToken, createUserToken } = require('./helpers');
+const communityFacilitiesRepository = require('../repositories/communityFacilitiesRepository');
 
 let adminToken;
 let userToken;
@@ -257,5 +258,59 @@ describe('Community facilities: admin update and delete', () => {
     const get = await request(app).get(`/api/v1/facilities/${facilityId}`);
 
     expect(get.status).toBe(404);
+  });
+});
+
+describe('Community facilities: database constraints', () => {
+  it('rejects duplicate facility names in the same village at database level', () => {
+    const data = facility({
+      name: 'Database Constraint School',
+    });
+
+    const created =
+      communityFacilitiesRepository.createFacility(data);
+
+    expect(created.id).toBeDefined();
+
+    expect(() =>
+      communityFacilitiesRepository.createFacility(data)
+    ).toThrow(/UNIQUE constraint failed/i);
+  });
+
+  it('allows the same facility name in different villages', async () => {
+    const res = await request(app)
+      .post('/api/v1/villages')
+      .set(auth(adminToken))
+      .send({
+        currentName: 'Second Facilities Test Village',
+        governorate: 'Nablus',
+      });
+
+    expect(res.status).toBe(201);
+
+    const secondVillageId = res.body.id;
+
+    expect(secondVillageId).toBeDefined();
+    expect(secondVillageId).not.toBe(villageId);
+
+    const firstFacility =
+      communityFacilitiesRepository.createFacility(
+        facility({
+          name: 'Shared Facility Name',
+        })
+      );
+
+    const secondFacility =
+      communityFacilitiesRepository.createFacility(
+        facility({
+          villageId: secondVillageId,
+          name: 'Shared Facility Name',
+        })
+      );
+
+    expect(firstFacility.name).toBe(secondFacility.name);
+    expect(firstFacility.villageId).toBe(villageId);
+    expect(secondFacility.villageId).toBe(secondVillageId);
+    expect(firstFacility.id).not.toBe(secondFacility.id);
   });
 });
