@@ -1,9 +1,6 @@
 const request = require('supertest');
 const app = require('../app');
-const {
-  createAdminToken,
-  createUserToken,
-} = require('./helpers');
+const { createAdminToken, createUserToken } = require('./helpers');
 
 let adminToken;
 let userToken;
@@ -80,9 +77,9 @@ describe('Village Location Requests', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
-    expect(
-      res.body.data.some((item) => item.id === locationRequestId)
-    ).toBe(true);
+    expect(res.body.data.some((item) => item.id === locationRequestId)).toBe(
+      true
+    );
   });
 
   it('prevents a normal user from listing pending requests', async () => {
@@ -99,16 +96,14 @@ describe('Village Location Requests', () => {
       .set(auth(adminToken));
 
     expect(res.status).toBe(200);
-    expect(
-      res.body.data.some((item) => item.id === locationRequestId)
-    ).toBe(true);
+    expect(res.body.data.some((item) => item.id === locationRequestId)).toBe(
+      true
+    );
   });
 
   it('prevents a normal user from approving requests', async () => {
     const res = await request(app)
-      .patch(
-        `/api/v1/village-location-requests/${locationRequestId}/approve`
-      )
+      .patch(`/api/v1/village-location-requests/${locationRequestId}/approve`)
       .set(auth(userToken))
       .send({ reviewNote: 'Verified' });
 
@@ -117,17 +112,16 @@ describe('Village Location Requests', () => {
 
   it('allows Admin to approve a location request', async () => {
     const res = await request(app)
-      .patch(
-        `/api/v1/village-location-requests/${locationRequestId}/approve`
-      )
+      .patch(`/api/v1/village-location-requests/${locationRequestId}/approve`)
       .set(auth(adminToken))
       .send({ reviewNote: 'Location verified' });
 
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
 
-    const location = await request(app)
-      .get(`/api/v1/villages/${villageId}/location`);
+    const location = await request(app).get(
+      `/api/v1/villages/${villageId}/location`
+    );
 
     expect(location.status).toBe(200);
     expect(location.body.data.latitude).toBe(locationData.latitude);

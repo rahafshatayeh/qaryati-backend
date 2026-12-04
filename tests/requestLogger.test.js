@@ -41,9 +41,7 @@ describe('Request Logging and Request ID', () => {
     });
 
     testApp.get('/sensitive-error', (req, res, next) => {
-      const error = new Error(
-        'Database password: private-error-password'
-      );
+      const error = new Error('Database password: private-error-password');
 
       error.stack = 'Sensitive stack: private-stack-token';
 

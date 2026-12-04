@@ -1,4 +1,3 @@
-
 jest.mock('../../repositories/agricultureRepository');
 jest.mock('../../repositories/villageRepository');
 
@@ -49,9 +48,7 @@ describe('agricultureService.createCrop', () => {
       name: 'Olives',
     });
 
-    expect(() =>
-      agricultureService.createCrop({ name: 'Olives' })
-    ).toThrow(
+    expect(() => agricultureService.createCrop({ name: 'Olives' })).toThrow(
       expect.objectContaining({ code: 'CROP_ALREADY_EXISTS' })
     );
 
@@ -80,9 +77,7 @@ describe('agricultureService.getCropsByVillageId', () => {
       expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
     );
 
-    expect(
-      agricultureRepository.getCropsByVillageId
-    ).not.toHaveBeenCalled();
+    expect(agricultureRepository.getCropsByVillageId).not.toHaveBeenCalled();
   });
 
   it('returns crops for an existing village', () => {
@@ -91,9 +86,7 @@ describe('agricultureService.getCropsByVillageId', () => {
     agricultureRepository.getCropsByVillageId.mockReturnValue(crops);
 
     expect(agricultureService.getCropsByVillageId(1)).toEqual(crops);
-    expect(
-      agricultureRepository.getCropsByVillageId
-    ).toHaveBeenCalledWith(1);
+    expect(agricultureRepository.getCropsByVillageId).toHaveBeenCalledWith(1);
   });
 });
 
@@ -148,10 +141,7 @@ describe('agricultureService.addCropToVillage', () => {
 
     const result = agricultureService.addCropToVillage(1, 1);
 
-    expect(agricultureRepository.addCropToVillage).toHaveBeenCalledWith(
-      1,
-      1
-    );
+    expect(agricultureRepository.addCropToVillage).toHaveBeenCalledWith(1, 1);
     expect(result).toEqual({ villageId: 1, cropId: 1 });
   });
 });
@@ -164,9 +154,7 @@ describe('agricultureService.removeCropFromVillage', () => {
       expect.objectContaining({ code: 'VILLAGE_CROP_NOT_FOUND' })
     );
 
-    expect(
-      agricultureRepository.removeCropFromVillage
-    ).not.toHaveBeenCalled();
+    expect(agricultureRepository.removeCropFromVillage).not.toHaveBeenCalled();
   });
 
   it('removes an existing crop-village relation', () => {
@@ -177,9 +165,10 @@ describe('agricultureService.removeCropFromVillage', () => {
 
     const result = agricultureService.removeCropFromVillage(1, 2);
 
-    expect(
-      agricultureRepository.removeCropFromVillage
-    ).toHaveBeenCalledWith(1, 2);
+    expect(agricultureRepository.removeCropFromVillage).toHaveBeenCalledWith(
+      1,
+      2
+    );
     expect(result).toEqual(relation);
   });
 });

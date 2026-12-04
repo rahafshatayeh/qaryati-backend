@@ -1,4 +1,3 @@
-
 const communityFacilitiesRepository = require('../repositories/communityFacilitiesRepository');
 const villageRepository = require('../repositories/villageRepository');
 const { Errors } = require('../utils/AppError');
@@ -69,10 +68,7 @@ const updateFacility = (facilityId, data) => {
   }
 
   const existingFacility =
-    communityFacilitiesRepository.getFacilityByVillageAndName(
-      villageId,
-      name
-    );
+    communityFacilitiesRepository.getFacilityByVillageAndName(villageId, name);
 
   if (existingFacility && existingFacility.id !== facilityId) {
     throw Errors.facilityAlreadyExists();

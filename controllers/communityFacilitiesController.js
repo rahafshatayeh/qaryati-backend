@@ -1,4 +1,3 @@
-
 const communityFacilitiesService = require('../services/communityFacilitiesService');
 const { AppError } = require('../utils/AppError');
 
@@ -23,14 +22,16 @@ const getFacilitiesByVillageId = (req, res, next) => {
 
     const { type, page, limit, sortBy, order } = req.validated.query;
 
-    const { data, total } =
-      communityFacilitiesService.getFacilitiesByVillageId(villageId, {
+    const { data, total } = communityFacilitiesService.getFacilitiesByVillageId(
+      villageId,
+      {
         type,
         page,
         limit,
         sortBy,
         order,
-      });
+      }
+    );
 
     return res.status(200).json({
       success: true,

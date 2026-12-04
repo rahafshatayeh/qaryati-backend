@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const app = require('../app');
 const { createAdminToken, createUserToken } = require('./helpers');
@@ -16,13 +15,9 @@ const crop = (overrides = {}) => ({
 });
 
 const createCrop = (body) =>
-  request(app)
-    .post('/api/v1/admin/crops')
-    .set(auth(adminToken))
-    .send(body);
+  request(app).post('/api/v1/admin/crops').set(auth(adminToken)).send(body);
 
-const villageCropsUrl = () =>
-  `/api/v1/villages/${villageId}/crops`;
+const villageCropsUrl = () => `/api/v1/villages/${villageId}/crops`;
 
 const linkCropUrl = (id = cropId) =>
   `/api/v1/admin/villages/${villageId}/crops/${id}`;
@@ -137,9 +132,7 @@ describe('Agriculture: read crops', () => {
   });
 
   it('returns 404 for a missing village', async () => {
-    const res = await request(app).get(
-      '/api/v1/villages/99999/crops'
-    );
+    const res = await request(app).get('/api/v1/villages/99999/crops');
 
     expect(res.status).toBe(404);
     expect(res.body.code).toBe('VILLAGE_NOT_FOUND');
@@ -148,9 +141,7 @@ describe('Agriculture: read crops', () => {
 
 describe('Agriculture: link crops to villages', () => {
   it('links a crop to a village (201)', async () => {
-    const res = await request(app)
-      .post(linkCropUrl())
-      .set(auth(adminToken));
+    const res = await request(app).post(linkCropUrl()).set(auth(adminToken));
 
     expect(res.status).toBe(201);
     expect(res.body.success).toBe(true);
@@ -161,16 +152,12 @@ describe('Agriculture: link crops to villages', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.data).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ name: 'Olives' }),
-      ])
+      expect.arrayContaining([expect.objectContaining({ name: 'Olives' })])
     );
   });
 
   it('rejects linking the same crop twice (409)', async () => {
-    const res = await request(app)
-      .post(linkCropUrl())
-      .set(auth(adminToken));
+    const res = await request(app).post(linkCropUrl()).set(auth(adminToken));
 
     expect(res.status).toBe(409);
     expect(res.body.code).toBe('VILLAGE_CROP_ALREADY_EXISTS');
@@ -183,9 +170,7 @@ describe('Agriculture: link crops to villages', () => {
   });
 
   it('forbids a normal user from linking crops (403)', async () => {
-    const res = await request(app)
-      .post(linkCropUrl())
-      .set(auth(userToken));
+    const res = await request(app).post(linkCropUrl()).set(auth(userToken));
 
     expect(res.status).toBe(403);
   });
@@ -211,17 +196,13 @@ describe('Agriculture: link crops to villages', () => {
 
 describe('Agriculture: remove crops from villages', () => {
   it('forbids a normal user from removing crops (403)', async () => {
-    const res = await request(app)
-      .delete(linkCropUrl())
-      .set(auth(userToken));
+    const res = await request(app).delete(linkCropUrl()).set(auth(userToken));
 
     expect(res.status).toBe(403);
   });
 
   it('removes a crop from a village (200)', async () => {
-    const res = await request(app)
-      .delete(linkCropUrl())
-      .set(auth(adminToken));
+    const res = await request(app).delete(linkCropUrl()).set(auth(adminToken));
 
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
@@ -235,9 +216,7 @@ describe('Agriculture: remove crops from villages', () => {
   });
 
   it('returns 404 when removing a missing relation', async () => {
-    const res = await request(app)
-      .delete(linkCropUrl())
-      .set(auth(adminToken));
+    const res = await request(app).delete(linkCropUrl()).set(auth(adminToken));
 
     expect(res.status).toBe(404);
     expect(res.body.code).toBe('VILLAGE_CROP_NOT_FOUND');

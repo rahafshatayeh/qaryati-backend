@@ -1,8 +1,6 @@
-
 const {
   createNominatimProvider,
 } = require('../../services/geocoding/nominatimProvider');
-
 
 describe('Nominatim Provider', () => {
   let provider;
@@ -78,9 +76,7 @@ describe('Nominatim Provider', () => {
       signal: controller.signal,
     });
 
-    expect(global.fetch.mock.calls[0][1].signal).toBe(
-      controller.signal
-    );
+    expect(global.fetch.mock.calls[0][1].signal).toBe(controller.signal);
   });
 
   it('returns null when no results are found', async () => {

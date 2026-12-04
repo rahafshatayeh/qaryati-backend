@@ -41,7 +41,6 @@ const getPendingRequests = () =>
     .orderBy(desc(populationRecordRequests.createdAt))
     .all();
 
-
 const findPendingDuplicate = ({
   action,
   villageId,

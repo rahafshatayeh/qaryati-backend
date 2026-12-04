@@ -1,4 +1,3 @@
-
 jest.mock('../../repositories/communityFacilitiesRepository');
 jest.mock('../../repositories/villageRepository');
 
@@ -17,9 +16,7 @@ describe('communityFacilitiesService.getFacilitiesByVillageId', () => {
 
     expect(() =>
       communityFacilitiesService.getFacilitiesByVillageId(9)
-    ).toThrow(
-      expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-    );
+    ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
   });
 
   it('returns facilities with pagination and filtering', () => {
@@ -40,8 +37,10 @@ describe('communityFacilitiesService.getFacilitiesByVillageId', () => {
       expected
     );
 
-    const result =
-      communityFacilitiesService.getFacilitiesByVillageId(1, options);
+    const result = communityFacilitiesService.getFacilitiesByVillageId(
+      1,
+      options
+    );
 
     expect(result).toEqual(expected);
     expect(
@@ -54,9 +53,7 @@ describe('communityFacilitiesService.getFacilityById', () => {
   it('throws 404 when the facility does not exist', () => {
     communityFacilitiesRepository.getFacilityById.mockReturnValue(undefined);
 
-    expect(() =>
-      communityFacilitiesService.getFacilityById(99)
-    ).toThrow(
+    expect(() => communityFacilitiesService.getFacilityById(99)).toThrow(
       expect.objectContaining({ code: 'FACILITY_NOT_FOUND' })
     );
   });
@@ -80,9 +77,7 @@ describe('communityFacilitiesService.createFacility', () => {
         name: 'Clinic',
         type: 'clinic',
       })
-    ).toThrow(
-      expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-    );
+    ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
   });
 
   it('throws 409 when a facility with the same name exists', () => {
@@ -96,13 +91,9 @@ describe('communityFacilitiesService.createFacility', () => {
         name: 'Clinic',
         type: 'clinic',
       })
-    ).toThrow(
-      expect.objectContaining({ code: 'FACILITY_ALREADY_EXISTS' })
-    );
+    ).toThrow(expect.objectContaining({ code: 'FACILITY_ALREADY_EXISTS' }));
 
-    expect(
-      communityFacilitiesRepository.createFacility
-    ).not.toHaveBeenCalled();
+    expect(communityFacilitiesRepository.createFacility).not.toHaveBeenCalled();
   });
 
   it('creates a facility successfully', () => {
@@ -135,9 +126,7 @@ describe('communityFacilitiesService.updateFacility', () => {
 
     expect(() =>
       communityFacilitiesService.updateFacility(99, { name: 'New Name' })
-    ).toThrow(
-      expect.objectContaining({ code: 'FACILITY_NOT_FOUND' })
-    );
+    ).toThrow(expect.objectContaining({ code: 'FACILITY_NOT_FOUND' }));
   });
 
   it('throws 404 when the target village does not exist', () => {
@@ -150,9 +139,7 @@ describe('communityFacilitiesService.updateFacility', () => {
 
     expect(() =>
       communityFacilitiesService.updateFacility(3, { villageId: 9 })
-    ).toThrow(
-      expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-    );
+    ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
   });
 
   it('throws 409 when another facility has the same name', () => {
@@ -170,9 +157,7 @@ describe('communityFacilitiesService.updateFacility', () => {
 
     expect(() =>
       communityFacilitiesService.updateFacility(3, { name: 'School' })
-    ).toThrow(
-      expect.objectContaining({ code: 'FACILITY_ALREADY_EXISTS' })
-    );
+    ).toThrow(expect.objectContaining({ code: 'FACILITY_ALREADY_EXISTS' }));
   });
 
   it('allows updating a facility without changing its name', () => {
@@ -211,9 +196,7 @@ describe('communityFacilitiesService.deleteFacility', () => {
   it('throws 404 when the facility does not exist', () => {
     communityFacilitiesRepository.getFacilityById.mockReturnValue(undefined);
 
-    expect(() =>
-      communityFacilitiesService.deleteFacility(99)
-    ).toThrow(
+    expect(() => communityFacilitiesService.deleteFacility(99)).toThrow(
       expect.objectContaining({ code: 'FACILITY_NOT_FOUND' })
     );
   });

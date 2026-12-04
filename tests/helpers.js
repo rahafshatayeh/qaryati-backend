@@ -21,13 +21,11 @@ const createAdminToken = async () => {
 };
 
 const createUserToken = async () => {
-  await request(app)
-    .post('/api/v1/auth/register')
-    .send({
-      username: 'normal',
-      email: 'normal@test.com',
-      password: '12345678',
-    });
+  await request(app).post('/api/v1/auth/register').send({
+    username: 'normal',
+    email: 'normal@test.com',
+    password: '12345678',
+  });
 
   const res = await request(app)
     .post('/api/v1/auth/login')

@@ -1,4 +1,3 @@
-
 jest.mock('../../repositories/economyRepository');
 jest.mock('../../repositories/villageRepository');
 
@@ -49,9 +48,7 @@ describe('economyService.createActivity', () => {
       name: 'Pottery',
     });
 
-    expect(() =>
-      economyService.createActivity({ name: 'Pottery' })
-    ).toThrow(
+    expect(() => economyService.createActivity({ name: 'Pottery' })).toThrow(
       expect.objectContaining({ code: 'ACTIVITY_ALREADY_EXISTS' })
     );
 
@@ -80,9 +77,7 @@ describe('economyService.getActivitiesByVillageId', () => {
       expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
     );
 
-    expect(
-      economyRepository.getActivitiesByVillageId
-    ).not.toHaveBeenCalled();
+    expect(economyRepository.getActivitiesByVillageId).not.toHaveBeenCalled();
   });
 
   it('returns activities for an existing village', () => {
@@ -91,9 +86,7 @@ describe('economyService.getActivitiesByVillageId', () => {
     economyRepository.getActivitiesByVillageId.mockReturnValue(activities);
 
     expect(economyService.getActivitiesByVillageId(1)).toEqual(activities);
-    expect(
-      economyRepository.getActivitiesByVillageId
-    ).toHaveBeenCalledWith(1);
+    expect(economyRepository.getActivitiesByVillageId).toHaveBeenCalledWith(1);
   });
 });
 
@@ -101,9 +94,7 @@ describe('economyService.addActivityToVillage', () => {
   it('throws 404 when the village does not exist', () => {
     villageRepository.getVillageById.mockReturnValue(undefined);
 
-    expect(() =>
-      economyService.addActivityToVillage(99, 1, {})
-    ).toThrow(
+    expect(() => economyService.addActivityToVillage(99, 1, {})).toThrow(
       expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
     );
 
@@ -113,9 +104,7 @@ describe('economyService.addActivityToVillage', () => {
   it('throws 404 when the activity does not exist', () => {
     economyRepository.getActivityById.mockReturnValue(undefined);
 
-    expect(() =>
-      economyService.addActivityToVillage(1, 99, {})
-    ).toThrow(
+    expect(() => economyService.addActivityToVillage(1, 99, {})).toThrow(
       expect.objectContaining({ code: 'ACTIVITY_NOT_FOUND' })
     );
   });
@@ -131,9 +120,7 @@ describe('economyService.addActivityToVillage', () => {
       activityId: 1,
     });
 
-    expect(() =>
-      economyService.addActivityToVillage(1, 1, {})
-    ).toThrow(
+    expect(() => economyService.addActivityToVillage(1, 1, {})).toThrow(
       expect.objectContaining({
         code: 'VILLAGE_ACTIVITY_ALREADY_EXISTS',
       })
@@ -179,15 +166,11 @@ describe('economyService.removeActivityFromVillage', () => {
   it('throws 404 when the activity is not linked to the village', () => {
     economyRepository.getVillageActivity.mockReturnValue(undefined);
 
-    expect(() =>
-      economyService.removeActivityFromVillage(1, 99)
-    ).toThrow(
+    expect(() => economyService.removeActivityFromVillage(1, 99)).toThrow(
       expect.objectContaining({ code: 'VILLAGE_ACTIVITY_NOT_FOUND' })
     );
 
-    expect(
-      economyRepository.removeActivityFromVillage
-    ).not.toHaveBeenCalled();
+    expect(economyRepository.removeActivityFromVillage).not.toHaveBeenCalled();
   });
 
   it('removes an existing activity-village relation', () => {
@@ -198,9 +181,10 @@ describe('economyService.removeActivityFromVillage', () => {
 
     const result = economyService.removeActivityFromVillage(1, 2);
 
-    expect(
-      economyRepository.removeActivityFromVillage
-    ).toHaveBeenCalledWith(1, 2);
+    expect(economyRepository.removeActivityFromVillage).toHaveBeenCalledWith(
+      1,
+      2
+    );
 
     expect(result).toEqual(relation);
   });

@@ -18,7 +18,7 @@ module.exports = {
   corsOrigin: process.env.CORS_ORIGIN || '*',
   dbFile: process.env.DB_FILE || 'sqlite.db',
   isTest: process.env.NODE_ENV === 'test',
-  
+
   // In-memory cache for Geography and Population reads (see utils/cache.js).
   // Off in tests by default so each test sees fresh data; set CACHE_ENABLED=true to force it.
   cacheEnabled:
@@ -27,5 +27,4 @@ module.exports = {
       : process.env.NODE_ENV !== 'test',
   cacheTtlSeconds: Number(process.env.CACHE_TTL_SECONDS) || 60,
   cacheMaxEntries: Number(process.env.CACHE_MAX_ENTRIES) || 1000,
-
 };

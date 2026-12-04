@@ -1,4 +1,3 @@
-
 jest.mock('../../repositories/neighboringLocationRepository');
 jest.mock('../../repositories/villageRepository');
 
@@ -41,9 +40,7 @@ describe('neighboringLocationService', () => {
 
       expect(() =>
         neighboringLocationService.getNeighboringLocationsByVillageId(999)
-      ).toThrow(
-        expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-      );
+      ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
 
       expect(
         neighboringLocationRepository.getNeighboringLocationsByVillageId
@@ -70,8 +67,10 @@ describe('neighboringLocationService', () => {
         neighbor
       );
 
-      const result =
-        neighboringLocationService.getNeighboringLocationById(10, 1);
+      const result = neighboringLocationService.getNeighboringLocationById(
+        10,
+        1
+      );
 
       expect(result.success).toBe(true);
       expect(result.data).toEqual(neighbor);
@@ -92,9 +91,10 @@ describe('neighboringLocationService', () => {
     });
 
     it('does not return a neighbor belonging to another village', () => {
-      neighboringLocationRepository.getNeighboringLocationById.mockReturnValue(
-        { ...neighbor, villageId: 20 }
-      );
+      neighboringLocationRepository.getNeighboringLocationById.mockReturnValue({
+        ...neighbor,
+        villageId: 20,
+      });
 
       expect(() =>
         neighboringLocationService.getNeighboringLocationById(10, 1)
@@ -114,14 +114,13 @@ describe('neighboringLocationService', () => {
         neighbor
       );
 
-      const result =
-        neighboringLocationService.createNeighboringLocation(
-          {
-            villageId: 10,
-            neighborName: 'Beit Furik',
-          },
-          5
-        );
+      const result = neighboringLocationService.createNeighboringLocation(
+        {
+          villageId: 10,
+          neighborName: 'Beit Furik',
+        },
+        5
+      );
 
       expect(
         neighboringLocationRepository.createNeighboringLocation
@@ -145,9 +144,7 @@ describe('neighboringLocationService', () => {
           { villageId: 999, neighborName: 'Test' },
           5
         )
-      ).toThrow(
-        expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-      );
+      ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
 
       expect(
         neighboringLocationRepository.createNeighboringLocation
@@ -165,13 +162,12 @@ describe('neighboringLocationService', () => {
         { ...neighbor, distanceKm: 7 }
       );
 
-      const result =
-        neighboringLocationService.updateNeighboringLocationById(
-          10,
-          1,
-          { distanceKm: 7 },
-          5
-        );
+      const result = neighboringLocationService.updateNeighboringLocationById(
+        10,
+        1,
+        { distanceKm: 7 },
+        5
+      );
 
       expect(
         neighboringLocationRepository.updateNeighboringLocationById
@@ -182,9 +178,10 @@ describe('neighboringLocationService', () => {
     });
 
     it('throws when neighbor does not belong to village', () => {
-      neighboringLocationRepository.getNeighboringLocationById.mockReturnValue(
-        { ...neighbor, villageId: 20 }
-      );
+      neighboringLocationRepository.getNeighboringLocationById.mockReturnValue({
+        ...neighbor,
+        villageId: 20,
+      });
 
       expect(() =>
         neighboringLocationService.updateNeighboringLocationById(
@@ -211,12 +208,11 @@ describe('neighboringLocationService', () => {
         neighbor
       );
 
-      const result =
-        neighboringLocationService.deleteNeighboringLocationById(
-          10,
-          1,
-          5
-        );
+      const result = neighboringLocationService.deleteNeighboringLocationById(
+        10,
+        1,
+        5
+      );
 
       expect(
         neighboringLocationRepository.deleteNeighboringLocationById
@@ -232,11 +228,7 @@ describe('neighboringLocationService', () => {
       );
 
       expect(() =>
-        neighboringLocationService.deleteNeighboringLocationById(
-          10,
-          999,
-          5
-        )
+        neighboringLocationService.deleteNeighboringLocationById(10, 999, 5)
       ).toThrow(
         expect.objectContaining({
           code: 'NEIGHBORING_LOCATION_NOT_FOUND',
@@ -249,16 +241,13 @@ describe('neighboringLocationService', () => {
     });
 
     it('does not delete a neighbor belonging to another village', () => {
-      neighboringLocationRepository.getNeighboringLocationById.mockReturnValue(
-        { ...neighbor, villageId: 20 }
-      );
+      neighboringLocationRepository.getNeighboringLocationById.mockReturnValue({
+        ...neighbor,
+        villageId: 20,
+      });
 
       expect(() =>
-        neighboringLocationService.deleteNeighboringLocationById(
-          10,
-          1,
-          5
-        )
+        neighboringLocationService.deleteNeighboringLocationById(10, 1, 5)
       ).toThrow(
         expect.objectContaining({
           code: 'NEIGHBORING_LOCATION_NOT_FOUND',

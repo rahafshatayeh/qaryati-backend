@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const app = require('../app');
 const { createAdminToken, createUserToken } = require('./helpers');
@@ -202,9 +201,7 @@ describe('Geography: Village Location', () => {
       );
 
       expect(res.status).toBe(200);
-      expect(res.body.data.locationSummary).toBe(
-        locationData.locationSummary
-      );
+      expect(res.body.data.locationSummary).toBe(locationData.locationSummary);
     });
 
     it('gets village terrain', async () => {
@@ -247,9 +244,7 @@ describe('Geography: Village Location', () => {
     });
 
     it('rejects an invalid village ID', async () => {
-      const res = await request(app).get(
-        '/api/v1/villages/abc/location'
-      );
+      const res = await request(app).get('/api/v1/villages/abc/location');
 
       expect(res.status).toBe(400);
     });

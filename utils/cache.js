@@ -125,7 +125,8 @@ const invalidateVillages = () => appCache.deleteByPrefix('villages:');
 module.exports = {
   createCache,
   appCache,
-  villagesListKey, invalidateVillages,
+  villagesListKey,
+  invalidateVillages,
   populationKey,
   invalidatePopulation,
   locationKey,

@@ -12021,12 +12021,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "crops"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["crops"],
               "raw": "{{baseUrl}}/crops"
             },
             "auth": {
@@ -12055,12 +12051,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops"],
                   "raw": "{{baseUrl}}/crops"
                 },
                 "auth": {
@@ -12089,12 +12081,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops"],
                   "raw": "{{baseUrl}}/crops"
                 },
                 "auth": {
@@ -12111,13 +12099,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "crops",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["crops", "1"],
               "raw": "{{baseUrl}}/crops/1"
             },
             "auth": {
@@ -12146,13 +12129,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops", "1"],
                   "raw": "{{baseUrl}}/crops/1"
                 },
                 "auth": {
@@ -12181,13 +12159,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "crops",
-                    "99999"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops", "99999"],
                   "raw": "{{baseUrl}}/crops/99999"
                 },
                 "auth": {
@@ -12216,13 +12189,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "crops",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops", "-1"],
                   "raw": "{{baseUrl}}/crops/-1"
                 },
                 "auth": {
@@ -12239,14 +12207,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "villages",
-                "1",
-                "crops"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "crops"],
               "raw": "{{baseUrl}}/villages/1/crops"
             },
             "auth": {
@@ -12275,14 +12237,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "crops"],
                   "raw": "{{baseUrl}}/villages/1/crops"
                 },
                 "auth": {
@@ -12311,14 +12267,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "crops"],
                   "raw": "{{baseUrl}}/villages/1/crops"
                 },
                 "auth": {
@@ -12347,14 +12297,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "99999",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "99999", "crops"],
                   "raw": "{{baseUrl}}/villages/99999/crops"
                 },
                 "auth": {
@@ -12383,14 +12327,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "-1",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "-1", "crops"],
                   "raw": "{{baseUrl}}/villages/-1/crops"
                 },
                 "auth": {
@@ -12407,13 +12345,8 @@
             "header": [],
             "method": "POST",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "crops"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "crops"],
               "raw": "{{baseUrl}}/admin/crops"
             },
             "body": {
@@ -12448,13 +12381,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
                   "raw": "{{baseUrl}}/admin/crops"
                 },
                 "body": {
@@ -12489,13 +12417,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
                   "raw": "{{baseUrl}}/admin/crops"
                 },
                 "body": {
@@ -12533,13 +12456,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
                   "raw": "{{baseUrl}}/admin/crops"
                 },
                 "body": {
@@ -12584,13 +12502,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
                   "raw": "{{baseUrl}}/admin/crops"
                 },
                 "body": {
@@ -12635,13 +12548,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
                   "raw": "{{baseUrl}}/admin/crops"
                 },
                 "body": {
@@ -12676,13 +12584,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "crops"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
                   "raw": "{{baseUrl}}/admin/crops"
                 },
                 "body": {
@@ -12705,16 +12608,8 @@
             "header": [],
             "method": "POST",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "villages",
-                "1",
-                "crops",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "crops", "1"],
               "raw": "{{baseUrl}}/admin/villages/1/crops/1"
             },
             "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Both IDs must be positive safe integers. Village and catalog entry must exist. Duplicate links are rejected. No request body required. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
@@ -12740,16 +12635,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 }
               },
@@ -12775,16 +12662,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 },
                 "auth": {
@@ -12813,16 +12692,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 },
                 "auth": {
@@ -12858,16 +12729,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 },
                 "auth": {
@@ -12903,16 +12766,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "99999",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "99999", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/99999/crops/1"
                 }
               },
@@ -12938,16 +12793,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "99999"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "99999"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/99999"
                 }
               },
@@ -12973,16 +12820,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "-1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/-1"
                 }
               },
@@ -13008,16 +12847,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 }
               },
@@ -13031,16 +12862,8 @@
             "header": [],
             "method": "DELETE",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "villages",
-                "1",
-                "crops",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "crops", "1"],
               "raw": "{{baseUrl}}/admin/villages/1/crops/1"
             },
             "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Removes the relationship only, not the catalog entry. Both IDs must be positive safe integers. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
@@ -13066,16 +12889,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 }
               },
@@ -13101,16 +12916,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 },
                 "auth": {
@@ -13139,16 +12946,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 },
                 "auth": {
@@ -13184,16 +12983,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 },
                 "auth": {
@@ -13229,16 +13020,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "-1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/-1"
                 }
               },
@@ -13264,16 +13047,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "villages",
-                    "1",
-                    "crops",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
                   "raw": "{{baseUrl}}/admin/villages/1/crops/1"
                 }
               },
@@ -13292,12 +13067,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "economic-activities"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["economic-activities"],
               "raw": "{{baseUrl}}/economic-activities"
             },
             "auth": {
@@ -13326,12 +13097,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities"],
                   "raw": "{{baseUrl}}/economic-activities"
                 },
                 "auth": {
@@ -13360,12 +13127,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities"],
                   "raw": "{{baseUrl}}/economic-activities"
                 },
                 "auth": {
@@ -13382,13 +13145,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "economic-activities",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["economic-activities", "1"],
               "raw": "{{baseUrl}}/economic-activities/1"
             },
             "auth": {
@@ -13417,13 +13175,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "economic-activities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities", "1"],
                   "raw": "{{baseUrl}}/economic-activities/1"
                 },
                 "auth": {
@@ -13452,13 +13205,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "economic-activities",
-                    "99999"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities", "99999"],
                   "raw": "{{baseUrl}}/economic-activities/99999"
                 },
                 "auth": {
@@ -13487,13 +13235,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "economic-activities",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities", "-1"],
                   "raw": "{{baseUrl}}/economic-activities/-1"
                 },
                 "auth": {
@@ -13510,14 +13253,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "villages",
-                "1",
-                "economic-activities"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "economic-activities"],
               "raw": "{{baseUrl}}/villages/1/economic-activities"
             },
             "auth": {
@@ -13546,14 +13283,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "economic-activities"],
                   "raw": "{{baseUrl}}/villages/1/economic-activities"
                 },
                 "auth": {
@@ -13582,14 +13313,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "economic-activities"],
                   "raw": "{{baseUrl}}/villages/1/economic-activities"
                 },
                 "auth": {
@@ -13618,14 +13343,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "99999",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "99999", "economic-activities"],
                   "raw": "{{baseUrl}}/villages/99999/economic-activities"
                 },
                 "auth": {
@@ -13654,14 +13373,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "-1",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "-1", "economic-activities"],
                   "raw": "{{baseUrl}}/villages/-1/economic-activities"
                 },
                 "auth": {
@@ -13678,13 +13391,8 @@
             "header": [],
             "method": "POST",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "economic-activities"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "economic-activities"],
               "raw": "{{baseUrl}}/admin/economic-activities"
             },
             "body": {
@@ -13719,13 +13427,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -13760,13 +13463,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -13804,13 +13502,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -13855,13 +13548,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -13906,13 +13594,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -13947,13 +13630,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -13988,13 +13666,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "economic-activities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
                   "raw": "{{baseUrl}}/admin/economic-activities"
                 },
                 "body": {
@@ -14017,16 +13690,8 @@
             "header": [],
             "method": "POST",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "villages",
-                "1",
-                "economic-activities",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "economic-activities", "1"],
               "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
             },
             "body": {
@@ -14061,9 +13726,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14105,9 +13768,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14152,9 +13813,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14206,9 +13865,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14260,9 +13917,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14304,9 +13959,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14348,9 +14001,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14392,9 +14043,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14436,9 +14085,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14480,9 +14127,7 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14512,16 +14157,8 @@
             "header": [],
             "method": "DELETE",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "villages",
-                "1",
-                "economic-activities",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "economic-activities", "1"],
               "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
             },
             "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Removes the relationship only, not the catalog entry. Both IDs must be positive safe integers. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
@@ -14547,9 +14184,7 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14582,9 +14217,7 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14620,9 +14253,7 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14665,9 +14296,7 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14710,9 +14339,7 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14745,9 +14372,7 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
+                  "host": ["{{baseUrl}}"],
                   "path": [
                     "admin",
                     "villages",
@@ -14773,14 +14398,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "villages",
-                "1",
-                "facilities"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "facilities"],
               "raw": "{{baseUrl}}/villages/1/facilities"
             },
             "auth": {
@@ -14809,14 +14428,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
                   "raw": "{{baseUrl}}/villages/1/facilities"
                 },
                 "auth": {
@@ -14845,14 +14458,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
                   "raw": "{{baseUrl}}/villages/1/facilities?type=school&page=1&limit=5&sortBy=name&order=desc",
                   "query": [
                     {
@@ -14903,14 +14510,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
                   "raw": "{{baseUrl}}/villages/1/facilities?type=clinic",
                   "query": [
                     {
@@ -14945,14 +14546,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "99999",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "99999", "facilities"],
                   "raw": "{{baseUrl}}/villages/99999/facilities"
                 },
                 "auth": {
@@ -14981,14 +14576,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "-1",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "-1", "facilities"],
                   "raw": "{{baseUrl}}/villages/-1/facilities"
                 },
                 "auth": {
@@ -15017,14 +14606,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "villages",
-                    "1",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
                   "raw": "{{baseUrl}}/villages/1/facilities?limit=101",
                   "query": [
                     {
@@ -15047,13 +14630,8 @@
             "header": [],
             "method": "GET",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "facilities",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["facilities", "1"],
               "raw": "{{baseUrl}}/facilities/1"
             },
             "auth": {
@@ -15082,13 +14660,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["facilities", "1"],
                   "raw": "{{baseUrl}}/facilities/1"
                 },
                 "auth": {
@@ -15117,13 +14690,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "facilities",
-                    "99999"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["facilities", "99999"],
                   "raw": "{{baseUrl}}/facilities/99999"
                 },
                 "auth": {
@@ -15152,13 +14720,8 @@
                 "header": [],
                 "method": "GET",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "facilities",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["facilities", "-1"],
                   "raw": "{{baseUrl}}/facilities/-1"
                 },
                 "auth": {
@@ -15175,13 +14738,8 @@
             "header": [],
             "method": "POST",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "facilities"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "facilities"],
               "raw": "{{baseUrl}}/admin/facilities"
             },
             "body": {
@@ -15216,13 +14774,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15257,13 +14810,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15301,13 +14849,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15352,13 +14895,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15403,13 +14941,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15444,13 +14977,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15485,13 +15013,8 @@
                 "header": [],
                 "method": "POST",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
                   "raw": "{{baseUrl}}/admin/facilities"
                 },
                 "body": {
@@ -15514,14 +15037,8 @@
             "header": [],
             "method": "PATCH",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "facilities",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "facilities", "1"],
               "raw": "{{baseUrl}}/admin/facilities/1"
             },
             "body": {
@@ -15556,14 +15073,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15598,14 +15109,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15643,14 +15148,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15695,14 +15194,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15747,14 +15240,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15789,14 +15276,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "99999"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "99999"],
                   "raw": "{{baseUrl}}/admin/facilities/99999"
                 },
                 "body": {
@@ -15831,14 +15312,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "-1"],
                   "raw": "{{baseUrl}}/admin/facilities/-1"
                 },
                 "body": {
@@ -15873,14 +15348,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15915,14 +15384,8 @@
                 "header": [],
                 "method": "PATCH",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "body": {
@@ -15945,14 +15408,8 @@
             "header": [],
             "method": "DELETE",
             "url": {
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "facilities",
-                "1"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "facilities", "1"],
               "raw": "{{baseUrl}}/admin/facilities/1"
             },
             "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Permanently deletes the facility. No body required. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
@@ -15978,14 +15435,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 }
               },
@@ -16011,14 +15462,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "auth": {
@@ -16047,14 +15492,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "auth": {
@@ -16090,14 +15529,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
                   "raw": "{{baseUrl}}/admin/facilities/1"
                 },
                 "auth": {
@@ -16133,14 +15566,8 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "99999"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "99999"],
                   "raw": "{{baseUrl}}/admin/facilities/99999"
                 }
               },
@@ -16166,20 +15593,327 @@
                 "header": [],
                 "method": "DELETE",
                 "url": {
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "facilities",
-                    "-1"
-                  ],
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "-1"],
                   "raw": "{{baseUrl}}/admin/facilities/-1"
                 }
               },
               "status": "Bad Request"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Population Records",
+      "item": [
+        {
+          "name": "List population history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns the village population history with pagination and optional date filters.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population?from=2000-01-01&to=2026-12-04&order=asc&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2000-01-01",
+                  "disabled": false
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-04",
+                  "disabled": false
+                },
+                {
+                  "key": "order",
+                  "value": "asc",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get latest population record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns the latest population record for the village.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/latest",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "latest"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get population record by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns one population record belonging to the specified village.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "1"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create population record (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Admin only. Creates a population record directly. Use a referenceDate that does not already exist for this village.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"population\": 2450,\n  \"referenceDate\": \"2017-01-01\",\n  \"datePrecision\": \"year\",\n  \"source\": \"Palestinian Central Bureau of Statistics\",\n  \"sourceReference\": \"Census 2017\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update population record (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "description": "Admin only. Partial update; send at least one field.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"population\": 2500,\n  \"notes\": \"Updated after source verification.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete population record (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Admin only. Deletes the specified population record.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Population Record Requests",
+      "item": [
+        {
+          "name": "Submit create population request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Any authenticated user. Submits a request to create a population record.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 1,\n  \"data\": {\n    \"population\": 2450,\n    \"referenceDate\": \"2017-01-01\",\n    \"datePrecision\": \"year\",\n    \"source\": \"Palestinian Central Bureau of Statistics\",\n    \"sourceReference\": \"Census 2017\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit update population request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Any authenticated user. Submits a partial update request for an existing population record.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"update\",\n  \"villageId\": 1,\n  \"populationRecordId\": 1,\n  \"data\": {\n    \"population\": 2500,\n    \"notes\": \"Updated after source verification.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit delete population request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Any authenticated user. Submits a request to delete an existing population record.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"delete\",\n  \"villageId\": 1,\n  \"populationRecordId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my population requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Any authenticated user. Lists the current user's population change requests.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests/mine",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests", "mine"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List pending population requests (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Admin only. Lists population change requests waiting for review.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve population request (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "description": "Admin only. Approves and applies a pending population request.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests", "1", "approve"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewNote\": \"Verified against the cited source.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject population request (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "description": "Admin only. Rejects a pending population request.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests/1/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests", "1", "reject"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewNote\": \"The submitted source does not support this change.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Heritage Summary",
+      "item": [
+        {
+          "name": "Get village heritage summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns counts and breakdowns for a village's history and heritage data.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/heritage-summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "heritage-summary"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         }
       ]
     }

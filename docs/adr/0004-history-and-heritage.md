@@ -17,10 +17,10 @@ Part 3 adds four kinds of content to a village: a history overview, dated histor
 - A village has **one** history overview (unique `village_id`). Saving it creates it the first time (201) and replaces it later (200).
 - Every record has an optional `source` field. Verification means Admin approval: approved content is verified, there is no separate "verified" flag.
 - Conflict strategy: never silently overwrite or duplicate. Duplicates return **409** and are checked again at approval time, because the data may have changed since the request was submitted.
-    - heritage site: same name (ignoring case) in the village
-    - historical event: same title and year in the village
-    - cultural item: same name and category in the village
-    - village history: only one per village
+  - heritage site: same name (ignoring case) in the village
+  - historical event: same title and year in the village
+  - cultural item: same name and category in the village
+  - village history: only one per village
 - Native SQL is used for two read-only reports: `GET /village-stats` (villages joined with names, grouped by governorate) and `GET /villages/:villageId/heritage-summary` (counts over four tables with `GROUP BY`). Both go through Drizzle's `sql` tag, so values are bound parameters. Everything else uses the Drizzle query builder.
 - Content tables use hard delete with `ON DELETE CASCADE` from `villages` (see ADR 0002). History tables have no foreign key to `villages`.
 

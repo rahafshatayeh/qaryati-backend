@@ -8,14 +8,40 @@ const MARK = 'PERF_SEED'; // stored in municipality, used to find/remove seeded 
 const sqlite = db.$client;
 
 if (process.argv.includes('--clean')) {
-  const r = sqlite.prepare('DELETE FROM villages WHERE municipality = ?').run(MARK);
-  console.log(`Removed ${r.changes} seeded villages (cascade removes their children).`);
+  const r = sqlite
+    .prepare('DELETE FROM villages WHERE municipality = ?')
+    .run(MARK);
+  console.log(
+    `Removed ${r.changes} seeded villages (cascade removes their children).`
+  );
   process.exit(0);
 }
 
 const count = Number(process.argv[2]) || 10000;
-const govs = ['Nablus', 'Ramallah', 'Hebron', 'Jenin', 'Tulkarm', 'Bethlehem', 'Qalqilya', 'Salfit'];
-const words = ['بيت', 'دير', 'كفر', 'عين', 'خربة', 'جبل', 'وادي', 'تل', 'سلوان', 'عقربا', 'بورين', 'حوارة'];
+const govs = [
+  'Nablus',
+  'Ramallah',
+  'Hebron',
+  'Jenin',
+  'Tulkarm',
+  'Bethlehem',
+  'Qalqilya',
+  'Salfit',
+];
+const words = [
+  'بيت',
+  'دير',
+  'كفر',
+  'عين',
+  'خربة',
+  'جبل',
+  'وادي',
+  'تل',
+  'سلوان',
+  'عقربا',
+  'بورين',
+  'حوارة',
+];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 const insVillage = sqlite.prepare(
@@ -32,7 +58,10 @@ const insPop = sqlite.prepare(
 const run = sqlite.transaction(() => {
   for (let i = 1; i <= count; i++) {
     const { lastInsertRowid: id } = insVillage.run(
-      `${pick(words)} ${pick(words)} ${i}`, `Village ${i}`, pick(govs), MARK
+      `${pick(words)} ${pick(words)} ${i}`,
+      `Village ${i}`,
+      pick(govs),
+      MARK
     );
     insName.run(id, `${pick(words)} ${i}`, 'alternative', 'perf-seed');
     let pop = 300 + Math.floor(Math.random() * 3000);
@@ -46,4 +75,6 @@ const run = sqlite.transaction(() => {
 console.time('seed');
 run();
 console.timeEnd('seed');
-console.log(`Inserted ${count} villages (municipality="${MARK}"). Undo: node scripts/seedPerf.js --clean`);
+console.log(
+  `Inserted ${count} villages (municipality="${MARK}"). Undo: node scripts/seedPerf.js --clean`
+);

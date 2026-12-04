@@ -23,7 +23,6 @@ beforeAll(async () => {
   userId = jwt.decode(userToken).userId;
 });
 
-
 const BASE = '/api/v1';
 const REQUESTS = `${BASE}/population-record-requests`;
 const MISSING = 999999;
@@ -50,7 +49,10 @@ const THREE = [
 const seedVillage = (rows = []) => {
   villageCounter += 1;
   const village = villageRepository.createVillage(
-    { currentName: `Population Test Village ${villageCounter}`, governorate: 'Nablus' },
+    {
+      currentName: `Population Test Village ${villageCounter}`,
+      governorate: 'Nablus',
+    },
     adminId
   );
   const records = rows.map((row) =>
@@ -124,8 +126,11 @@ describe('Population: permissions', () => {
   });
 
   it('rejects a create with a malformed token (401)', async () => {
-    const res = await authed('post', populationUrl(villageId), 'not-a-real-token')
-      .send(newRecord({ referenceDate: '2001-01-01' }));
+    const res = await authed(
+      'post',
+      populationUrl(villageId),
+      'not-a-real-token'
+    ).send(newRecord({ referenceDate: '2001-01-01' }));
 
     expectError(res, 401, 'INVALID_TOKEN');
   });
@@ -146,8 +151,11 @@ describe('Population: permissions', () => {
       .send({ population: 510 });
     expectError(noToken, 401, 'AUTH_TOKEN_REQUIRED');
 
-    const asUser = await authed('put', populationUrl(villageId, `/${recordId}`), userToken)
-      .send({ population: 510 });
+    const asUser = await authed(
+      'put',
+      populationUrl(villageId, `/${recordId}`),
+      userToken
+    ).send({ population: 510 });
     expectError(asUser, 403, 'FORBIDDEN');
 
     const unchanged = await getRecord(villageId, recordId);
@@ -155,10 +163,16 @@ describe('Population: permissions', () => {
   });
 
   it('rejects a delete without a token (401) and from a normal user (403)', async () => {
-    const noToken = await request(app).delete(populationUrl(villageId, `/${recordId}`));
+    const noToken = await request(app).delete(
+      populationUrl(villageId, `/${recordId}`)
+    );
     expectError(noToken, 401, 'AUTH_TOKEN_REQUIRED');
 
-    const asUser = await authed('delete', populationUrl(villageId, `/${recordId}`), userToken);
+    const asUser = await authed(
+      'delete',
+      populationUrl(villageId, `/${recordId}`),
+      userToken
+    );
     expectError(asUser, 403, 'FORBIDDEN');
 
     const stillThere = await getRecord(villageId, recordId);
@@ -213,7 +227,10 @@ describe('Population: create (admin)', () => {
 
   it('trims the source (201)', async () => {
     const { villageId } = seedVillage();
-    const res = await createAsAdmin(villageId, newRecord({ source: '   PCBS   ' }));
+    const res = await createAsAdmin(
+      villageId,
+      newRecord({ source: '   PCBS   ' })
+    );
 
     expect(res.status).toBe(201);
     expect(res.body.data.source).toBe('PCBS');
@@ -233,7 +250,10 @@ describe('Population: create (admin)', () => {
     const res = await getRecord(villageId, created.body.data.id);
 
     expect(res.status).toBe(200);
-    expect(res.body.data).toMatchObject({ population: 500, referenceDate: '1997-12-01' });
+    expect(res.body.data).toMatchObject({
+      population: 500,
+      referenceDate: '1997-12-01',
+    });
   });
 
   it('rejects a second record on the same date (409)', async () => {
@@ -250,13 +270,19 @@ describe('Population: create (admin)', () => {
     const first = seedVillage();
     const second = seedVillage();
 
-    expect((await createAsAdmin(first.villageId, newRecord())).status).toBe(201);
-    expect((await createAsAdmin(second.villageId, newRecord())).status).toBe(201);
+    expect((await createAsAdmin(first.villageId, newRecord())).status).toBe(
+      201
+    );
+    expect((await createAsAdmin(second.villageId, newRecord())).status).toBe(
+      201
+    );
   });
 
   describe('consistency rules', () => {
     it('allows exactly 4x and rejects anything above (400)', async () => {
-      const { villageId } = seedVillage([{ population: 100, referenceDate: '2000-01-01' }]);
+      const { villageId } = seedVillage([
+        { population: 100, referenceDate: '2000-01-01' },
+      ]);
 
       const tooHigh = await createAsAdmin(
         villageId,
@@ -272,7 +298,9 @@ describe('Population: create (admin)', () => {
     });
 
     it('allows exactly 1/4 and rejects anything below (400)', async () => {
-      const { villageId } = seedVillage([{ population: 100, referenceDate: '2000-01-01' }]);
+      const { villageId } = seedVillage([
+        { population: 100, referenceDate: '2000-01-01' },
+      ]);
 
       const tooLow = await createAsAdmin(
         villageId,
@@ -288,7 +316,9 @@ describe('Population: create (admin)', () => {
     });
 
     it('explains which record it conflicts with', async () => {
-      const { villageId } = seedVillage([{ population: 100, referenceDate: '1990-01-01' }]);
+      const { villageId } = seedVillage([
+        { population: 100, referenceDate: '1990-01-01' },
+      ]);
       const res = await createAsAdmin(
         villageId,
         newRecord({ population: 1000, referenceDate: '2005-06-01' })
@@ -329,7 +359,9 @@ describe('Population: create (admin)', () => {
     });
 
     it('never compares against a population of 0 (201)', async () => {
-      const { villageId } = seedVillage([{ population: 100, referenceDate: '2000-01-01' }]);
+      const { villageId } = seedVillage([
+        { population: 100, referenceDate: '2000-01-01' },
+      ]);
 
       const toZero = await createAsAdmin(
         villageId,
@@ -345,8 +377,13 @@ describe('Population: create (admin)', () => {
     });
 
     it('stores nothing when a record is rejected', async () => {
-      const { villageId } = seedVillage([{ population: 100, referenceDate: '2000-01-01' }]);
-      await createAsAdmin(villageId, newRecord({ population: 9999, referenceDate: '2001-01-01' }));
+      const { villageId } = seedVillage([
+        { population: 100, referenceDate: '2000-01-01' },
+      ]);
+      await createAsAdmin(
+        villageId,
+        newRecord({ population: 9999, referenceDate: '2001-01-01' })
+      );
 
       const list = await listRecords(villageId);
       expect(list.body.pagination.total).toBe(1);
@@ -358,7 +395,11 @@ describe('Population: create (admin)', () => {
       ['a future date', { referenceDate: '2099-01-01' }, 'referenceDate'],
       ['a date before 1800', { referenceDate: '1700-01-01' }, 'referenceDate'],
       ['an impossible date', { referenceDate: '1997-02-30' }, 'referenceDate'],
-      ['a badly formatted date', { referenceDate: '01/12/1997' }, 'referenceDate'],
+      [
+        'a badly formatted date',
+        { referenceDate: '01/12/1997' },
+        'referenceDate',
+      ],
       ['a negative population', { population: -5 }, 'population'],
       ['a decimal population', { population: 12.5 }, 'population'],
       ['a population above 1,000,000', { population: 1000001 }, 'population'],
@@ -376,7 +417,7 @@ describe('Population: create (admin)', () => {
 
     it('rejects a missing source', async () => {
       const { villageId } = seedVillage();
-           const withoutSource = newRecord();
+      const withoutSource = newRecord();
       delete withoutSource.source;
       const res = await createAsAdmin(villageId, withoutSource);
 
@@ -462,7 +503,12 @@ describe('Population: read', () => {
       '2007-12-01',
       '2017-10-01',
     ]);
-    expect(res.body.pagination).toEqual({ page: 1, limit: 20, total: 3, totalPages: 1 });
+    expect(res.body.pagination).toEqual({
+      page: 1,
+      limit: 20,
+      total: 3,
+      totalPages: 1,
+    });
   });
 
   it('sorts newest first with order=desc (200)', async () => {
@@ -479,14 +525,20 @@ describe('Population: read', () => {
   it('filters with "from" (inclusive) (200)', async () => {
     const res = await listRecords(villageId, '?from=2007-12-01');
 
-    expect(res.body.data.map((row) => row.referenceDate)).toEqual(['2007-12-01', '2017-10-01']);
+    expect(res.body.data.map((row) => row.referenceDate)).toEqual([
+      '2007-12-01',
+      '2017-10-01',
+    ]);
     expect(res.body.pagination.total).toBe(2);
   });
 
   it('filters with "to" (inclusive) (200)', async () => {
     const res = await listRecords(villageId, '?to=2007-12-01');
 
-    expect(res.body.data.map((row) => row.referenceDate)).toEqual(['1997-12-01', '2007-12-01']);
+    expect(res.body.data.map((row) => row.referenceDate)).toEqual([
+      '1997-12-01',
+      '2007-12-01',
+    ]);
   });
 
   it('filters with "from" and "to" together (200)', async () => {
@@ -510,7 +562,12 @@ describe('Population: read', () => {
     expect(res.status).toBe(200);
     expect(res.body.data).toHaveLength(1);
     expect(res.body.data[0].referenceDate).toBe('2017-10-01');
-    expect(res.body.pagination).toEqual({ page: 2, limit: 2, total: 3, totalPages: 2 });
+    expect(res.body.pagination).toEqual({
+      page: 2,
+      limit: 2,
+      total: 3,
+      totalPages: 2,
+    });
   });
 
   it('accepts the maximum limit of 100 (200)', async () => {
@@ -552,7 +609,9 @@ describe('Population: read', () => {
   });
 
   it('returns 404 for "latest" when the village has no records', async () => {
-    const res = await request(app).get(populationUrl(otherVillageId, '/latest'));
+    const res = await request(app).get(
+      populationUrl(otherVillageId, '/latest')
+    );
     expectError(res, 404, 'POPULATION_RECORD_NOT_FOUND');
   });
 
@@ -564,7 +623,11 @@ describe('Population: read', () => {
   });
 
   it('returns 404 for a record that does not exist', async () => {
-    expectError(await getRecord(villageId, MISSING), 404, 'POPULATION_RECORD_NOT_FOUND');
+    expectError(
+      await getRecord(villageId, MISSING),
+      404,
+      'POPULATION_RECORD_NOT_FOUND'
+    );
   });
 
   it('does not leak a record through another village (404)', async () => {
@@ -583,12 +646,14 @@ describe('Population: read', () => {
     ['the history', (id) => populationUrl(id)],
     ['latest', (id) => populationUrl(id, '/latest')],
     ['a record', (id) => populationUrl(id, '/1')],
-  ])('returns 404 for %s of a village that does not exist', async (label, build) => {
-    const res = await request(app).get(build(MISSING));
-    expectError(res, 404, 'VILLAGE_NOT_FOUND');
-  });
+  ])(
+    'returns 404 for %s of a village that does not exist',
+    async (label, build) => {
+      const res = await request(app).get(build(MISSING));
+      expectError(res, 404, 'VILLAGE_NOT_FOUND');
+    }
+  );
 });
-
 
 describe('Population: update (admin)', () => {
   let villageId;
@@ -597,13 +662,22 @@ describe('Population: update (admin)', () => {
   beforeEach(() => {
     ({ villageId, records } = seedVillage([
       { population: 500, referenceDate: '1997-12-01' },
-      { population: 600, referenceDate: '2007-12-01', datePrecision: 'year', notes: 'initial' },
+      {
+        population: 600,
+        referenceDate: '2007-12-01',
+        datePrecision: 'year',
+        notes: 'initial',
+      },
       { population: 750, referenceDate: '2017-10-01' },
     ]));
   });
 
-  const update = (body, id = records[1].id, village = villageId, token = adminToken) =>
-    authed('put', populationUrl(village, `/${id}`), token).send(body);
+  const update = (
+    body,
+    id = records[1].id,
+    village = villageId,
+    token = adminToken
+  ) => authed('put', populationUrl(village, `/${id}`), token).send(body);
 
   it('updates the population (200)', async () => {
     const res = await update({ population: 620 });
@@ -704,7 +778,11 @@ describe('Population: update (admin)', () => {
   });
 
   it('returns 404 for a record that does not exist', async () => {
-    expectError(await update({ population: 5 }, MISSING), 404, 'POPULATION_RECORD_NOT_FOUND');
+    expectError(
+      await update({ population: 5 }, MISSING),
+      404,
+      'POPULATION_RECORD_NOT_FOUND'
+    );
   });
 
   it('returns 404 for a record of another village', async () => {
@@ -715,7 +793,11 @@ describe('Population: update (admin)', () => {
   });
 
   it('returns 404 for a village that does not exist', async () => {
-    expectError(await update({ population: 5 }, records[0].id, MISSING), 404, 'VILLAGE_NOT_FOUND');
+    expectError(
+      await update({ population: 5 }, records[0].id, MISSING),
+      404,
+      'VILLAGE_NOT_FOUND'
+    );
   });
 
   it('returns 400 for a record id that is not a number', async () => {
@@ -738,7 +820,6 @@ describe('Population: update (admin)', () => {
   });
 });
 
-
 describe('Population: delete (admin)', () => {
   let villageId;
   let records;
@@ -758,14 +839,22 @@ describe('Population: delete (admin)', () => {
     expect(res.body.message).toBe('Population record deleted successfully');
     expect(res.body.data).toMatchObject({ id: records[1].id, population: 600 });
 
-    expectError(await getRecord(villageId, records[1].id), 404, 'POPULATION_RECORD_NOT_FOUND');
+    expectError(
+      await getRecord(villageId, records[1].id),
+      404,
+      'POPULATION_RECORD_NOT_FOUND'
+    );
     const list = await listRecords(villageId);
     expect(list.body.pagination.total).toBe(2);
   });
 
   it('a second delete of the same record is a 404', async () => {
     await remove(records[1].id);
-    expectError(await remove(records[1].id), 404, 'POPULATION_RECORD_NOT_FOUND');
+    expectError(
+      await remove(records[1].id),
+      404,
+      'POPULATION_RECORD_NOT_FOUND'
+    );
   });
 
   it('deleting the newest record makes the previous one the latest (200)', async () => {
@@ -791,7 +880,11 @@ describe('Population: delete (admin)', () => {
 
   it('returns 404 for a record of another village and keeps it', async () => {
     const other = seedVillage();
-    expectError(await remove(records[0].id, other.villageId), 404, 'POPULATION_RECORD_NOT_FOUND');
+    expectError(
+      await remove(records[0].id, other.villageId),
+      404,
+      'POPULATION_RECORD_NOT_FOUND'
+    );
 
     expect((await getRecord(villageId, records[0].id)).status).toBe(200);
   });
@@ -829,7 +922,12 @@ describe('Population: requests (user)', () => {
   const createBody = (overrides = {}) => ({
     action: 'create',
     villageId,
-    data: { population: 800, referenceDate: '2020-01-01', source: 'Municipality estimate', ...overrides },
+    data: {
+      population: 800,
+      referenceDate: '2020-01-01',
+      source: 'Municipality estimate',
+      ...overrides,
+    },
   });
 
   it('submits a create request (201)', async () => {
@@ -837,7 +935,9 @@ describe('Population: requests (user)', () => {
 
     expect(res.status).toBe(201);
     expect(res.body.success).toBe(true);
-    expect(res.body.message).toBe('Population request submitted and waiting for admin review');
+    expect(res.body.message).toBe(
+      'Population request submitted and waiting for admin review'
+    );
     expect(res.body.data).toMatchObject({
       action: 'create',
       villageId,
@@ -880,7 +980,10 @@ describe('Population: requests (user)', () => {
     });
 
     expect(res.status).toBe(201);
-    expect(res.body.data).toMatchObject({ action: 'delete', populationRecordId: records[0].id });
+    expect(res.body.data).toMatchObject({
+      action: 'delete',
+      populationRecordId: records[0].id,
+    });
   });
 
   it('rejects a request without a token (401)', async () => {
@@ -891,12 +994,18 @@ describe('Population: requests (user)', () => {
   describe('duplicates and conflicts', () => {
     it('rejects the same create request twice (409)', async () => {
       await submit(createBody());
-      expectError(await submit(createBody()), 409, 'POPULATION_REQUEST_ALREADY_PENDING');
+      expectError(
+        await submit(createBody()),
+        409,
+        'POPULATION_REQUEST_ALREADY_PENDING'
+      );
     });
 
     it('allows a second create request for a different date (201)', async () => {
       await submit(createBody());
-      const res = await submit(createBody({ referenceDate: '2021-01-01', population: 810 }));
+      const res = await submit(
+        createBody({ referenceDate: '2021-01-01', population: 810 })
+      );
       expect(res.status).toBe(201);
     });
 
@@ -908,13 +1017,25 @@ describe('Population: requests (user)', () => {
         data: { population: 760 },
       };
       await submit(body);
-      expectError(await submit(body), 409, 'POPULATION_REQUEST_ALREADY_PENDING');
+      expectError(
+        await submit(body),
+        409,
+        'POPULATION_REQUEST_ALREADY_PENDING'
+      );
     });
 
     it('rejects the same delete request twice (409)', async () => {
-      const body = { action: 'delete', villageId, populationRecordId: records[0].id };
+      const body = {
+        action: 'delete',
+        villageId,
+        populationRecordId: records[0].id,
+      };
       await submit(body);
-      expectError(await submit(body), 409, 'POPULATION_REQUEST_ALREADY_PENDING');
+      expectError(
+        await submit(body),
+        409,
+        'POPULATION_REQUEST_ALREADY_PENDING'
+      );
     });
 
     it('rejects a create on a date that already has a record (409)', async () => {
@@ -923,7 +1044,9 @@ describe('Population: requests (user)', () => {
     });
 
     it('rejects an implausible value (400)', async () => {
-      const res = await submit(createBody({ population: 9000, referenceDate: '2021-01-01' }));
+      const res = await submit(
+        createBody({ population: 9000, referenceDate: '2021-01-01' })
+      );
       expectError(res, 400, 'POPULATION_INCONSISTENT');
     });
 
@@ -962,7 +1085,11 @@ describe('Population: requests (user)', () => {
         { action: 'update', villageId: 1, data: { population: 5 } },
         'populationRecordId',
       ],
-      ['a delete without populationRecordId', { action: 'delete', villageId: 1 }, 'populationRecordId'],
+      [
+        'a delete without populationRecordId',
+        { action: 'delete', villageId: 1 },
+        'populationRecordId',
+      ],
       ['a create without data', { action: 'create', villageId: 1 }, 'data'],
       [
         'an update with empty data',
@@ -1005,9 +1132,12 @@ describe('Population: requests (user)', () => {
   });
 
   describe('listing', () => {
-    it("shows a user their own requests only (200)", async () => {
+    it('shows a user their own requests only (200)', async () => {
       const mine = await submit(createBody());
-      const theirs = await submit(createBody({ referenceDate: '2021-01-01', population: 810 }), adminToken);
+      const theirs = await submit(
+        createBody({ referenceDate: '2021-01-01', population: 810 }),
+        adminToken
+      );
       expect(theirs.status).toBe(201);
 
       const res = await authed('get', `${REQUESTS}/mine`, userToken);
@@ -1017,11 +1147,17 @@ describe('Population: requests (user)', () => {
       const ids = res.body.data.map((row) => row.id);
       expect(ids).toContain(mine.body.data.id);
       expect(ids).not.toContain(theirs.body.data.id);
-      expect(res.body.data.every((row) => row.requestedBy === userId)).toBe(true);
+      expect(res.body.data.every((row) => row.requestedBy === userId)).toBe(
+        true
+      );
     });
 
     it('requires a token for "mine" (401)', async () => {
-      expectError(await request(app).get(`${REQUESTS}/mine`), 401, 'AUTH_TOKEN_REQUIRED');
+      expectError(
+        await request(app).get(`${REQUESTS}/mine`),
+        401,
+        'AUTH_TOKEN_REQUIRED'
+      );
     });
 
     it('forbids a normal user from listing the pending requests (403)', async () => {
@@ -1050,7 +1186,12 @@ describe('Population: review (admin)', () => {
   const createBody = (overrides = {}) => ({
     action: 'create',
     villageId,
-    data: { population: 800, referenceDate: '2020-01-01', source: 'Municipality estimate', ...overrides },
+    data: {
+      population: 800,
+      referenceDate: '2020-01-01',
+      source: 'Municipality estimate',
+      ...overrides,
+    },
   });
 
   describe('approve', () => {
@@ -1101,9 +1242,13 @@ describe('Population: review (admin)', () => {
 
       expect(res.status).toBe(200);
       expect(res.body.data.record.population).toBe(760);
-      expect((await getRecord(villageId, records[2].id)).body.data.population).toBe(760);
+      expect(
+        (await getRecord(villageId, records[2].id)).body.data.population
+      ).toBe(760);
 
-      const row = historyRows(villageId).find((item) => item.action === 'update');
+      const row = historyRows(villageId).find(
+        (item) => item.action === 'update'
+      );
       expect(row.previousData.population).toBe(750);
     });
 
@@ -1117,7 +1262,11 @@ describe('Population: review (admin)', () => {
 
       expect(res.status).toBe(200);
       expect(res.body.data.record).toMatchObject({ id: records[0].id });
-      expectError(await getRecord(villageId, records[0].id), 404, 'POPULATION_RECORD_NOT_FOUND');
+      expectError(
+        await getRecord(villageId, records[0].id),
+        404,
+        'POPULATION_RECORD_NOT_FOUND'
+      );
     });
 
     it('works without a review note and stores null (200)', async () => {
@@ -1128,7 +1277,7 @@ describe('Population: review (admin)', () => {
       const row = historyRows(villageId).find(
         (item) => item.decision === 'approved' && item.requestedBy === userId
       );
-            expect(row.reviewNote).toBeNull();
+      expect(row.reviewNote).toBeNull();
     });
 
     it('cannot approve the same request twice (400)', async () => {
@@ -1143,11 +1292,16 @@ describe('Population: review (admin)', () => {
   describe('reject', () => {
     it('rejects a request and changes nothing (200)', async () => {
       const id = await submitOk(createBody());
-      const res = await review(id, 'reject', { reviewNote: 'not enough evidence' });
+      const res = await review(id, 'reject', {
+        reviewNote: 'not enough evidence',
+      });
 
       expect(res.status).toBe(200);
       expect(res.body.message).toBe('Population request rejected');
-      expect(res.body.data).toMatchObject({ decision: 'rejected', record: null });
+      expect(res.body.data).toMatchObject({
+        decision: 'rejected',
+        record: null,
+      });
       expect((await listRecords(villageId)).body.pagination.total).toBe(3);
       expect(await pendingIds()).not.toContain(id);
     });
@@ -1155,7 +1309,9 @@ describe('Population: review (admin)', () => {
     it('writes the rejection and the reason to the history (200)', async () => {
       const id = await submitOk(createBody());
       await review(id, 'reject', { reviewNote: 'not enough evidence' });
-      const row = historyRows(villageId).find((item) => item.decision === 'rejected');
+      const row = historyRows(villageId).find(
+        (item) => item.decision === 'rejected'
+      );
 
       expect(row).toMatchObject({
         action: 'create',
@@ -1194,31 +1350,46 @@ describe('Population: review (admin)', () => {
       expect((await review(id, 'approve')).status).toBe(200);
     });
 
-    it.each(['abc', '0', '-3'])('rejects the request id "%s" (400)', async (id) => {
-      const res = await review(id, 'approve');
+    it.each(['abc', '0', '-3'])(
+      'rejects the request id "%s" (400)',
+      async (id) => {
+        const res = await review(id, 'approve');
 
-      expectError(res, 400, 'VALIDATION_FAILED');
-      expect(res.body.message).toBe('Invalid path parameters');
-    });
+        expectError(res, 400, 'VALIDATION_FAILED');
+        expect(res.body.message).toBe('Invalid path parameters');
+      }
+    );
 
     it('returns REQUEST_NOT_FOUND for an unknown request (400)', async () => {
       expectError(await review(MISSING, 'approve'), 400, 'REQUEST_NOT_FOUND');
       expectError(await review(MISSING, 'reject'), 400, 'REQUEST_NOT_FOUND');
     });
 
-    it.each(['approve', 'reject'])('forbids a normal user from using %s (403)', async (decision) => {
-      const id = await submitOk(createBody());
+    it.each(['approve', 'reject'])(
+      'forbids a normal user from using %s (403)',
+      async (decision) => {
+        const id = await submitOk(createBody());
 
-      expectError(await review(id, decision, {}, userToken), 403, 'FORBIDDEN');
-      expect(await pendingIds()).toContain(id);
-    });
+        expectError(
+          await review(id, decision, {}, userToken),
+          403,
+          'FORBIDDEN'
+        );
+        expect(await pendingIds()).toContain(id);
+      }
+    );
 
-    it.each(['approve', 'reject'])('requires a token to %s (401)', async (decision) => {
-      const id = await submitOk(createBody());
-      const res = await request(app).patch(`${REQUESTS}/${id}/${decision}`).send({});
+    it.each(['approve', 'reject'])(
+      'requires a token to %s (401)',
+      async (decision) => {
+        const id = await submitOk(createBody());
+        const res = await request(app)
+          .patch(`${REQUESTS}/${id}/${decision}`)
+          .send({});
 
-      expectError(res, 401, 'AUTH_TOKEN_REQUIRED');
-    });
+        expectError(res, 401, 'AUTH_TOKEN_REQUIRED');
+      }
+    );
   });
 
   describe('the situation is checked again on approval', () => {
@@ -1326,10 +1497,7 @@ describe('Population Repository: missing records', () => {
   });
 
   it('returns undefined when deleting a record that does not exist', () => {
-    const result = recordRepository.deleteRecord(
-      MISSING,
-      adminId
-    );
+    const result = recordRepository.deleteRecord(MISSING, adminId);
 
     expect(result).toBeUndefined();
   });

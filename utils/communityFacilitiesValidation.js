@@ -1,4 +1,3 @@
-
 const { z } = require('zod');
 
 const facilityNameSchema = z
@@ -20,13 +19,15 @@ const optionalTextSchema = z
   .nullable()
   .optional();
 
-const createFacilitySchema = z.object({
-  villageId: z.number().int().positive(),
-  name: facilityNameSchema,
-  type: facilityTypeSchema,
-  description: optionalTextSchema,
-  source: optionalTextSchema,
-}).strict();
+const createFacilitySchema = z
+  .object({
+    villageId: z.number().int().positive(),
+    name: facilityNameSchema,
+    type: facilityTypeSchema,
+    description: optionalTextSchema,
+    source: optionalTextSchema,
+  })
+  .strict();
 
 const updateFacilitySchema = createFacilitySchema
   .partial()
@@ -35,30 +36,28 @@ const updateFacilitySchema = createFacilitySchema
     'At least one field is required for update'
   );
 
+const facilityFilterSchema = z
+  .object({
+    type: facilityTypeSchema.optional(),
 
-const facilityFilterSchema = z.object({
-  type: facilityTypeSchema.optional(),
+    page: z.coerce
+      .number()
+      .int('Page must be an integer')
+      .positive('Page must be a positive number')
+      .default(1),
 
-  page: z.coerce
-    .number()
-    .int('Page must be an integer')
-    .positive('Page must be a positive number')
-    .default(1),
+    limit: z.coerce
+      .number()
+      .int('Limit must be an integer')
+      .positive('Limit must be a positive number')
+      .max(100, 'Limit must be at most 100')
+      .default(10),
 
-  limit: z.coerce
-    .number()
-    .int('Limit must be an integer')
-    .positive('Limit must be a positive number')
-    .max(100, 'Limit must be at most 100')
-    .default(10),
+    sortBy: z.enum(['name', 'type', 'createdAt']).default('name'),
 
-  sortBy: z
-    .enum(['name', 'type', 'createdAt'])
-    .default('name'),
-
-  order: z.enum(['asc', 'desc']).default('asc'),
-}).strict();
-
+    order: z.enum(['asc', 'desc']).default('asc'),
+  })
+  .strict();
 
 module.exports = {
   createFacilitySchema,

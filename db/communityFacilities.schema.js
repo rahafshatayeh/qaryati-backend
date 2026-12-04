@@ -37,7 +37,7 @@ const communityFacilities = sqliteTable(
       table.villageId,
       table.name
     ),
-  ],
+  ]
 );
 
 module.exports = {

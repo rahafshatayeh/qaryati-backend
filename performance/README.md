@@ -7,6 +7,7 @@ This folder contains performance tests using k6.
 File: read-heavy.js
 
 Tests:
+
 - GET /api/v1/villages
 - Gradually increases virtual users.
 - Measures response time and throughput.
@@ -17,6 +18,7 @@ Tests:
 File: write-oriented.js
 
 Tests:
+
 - POST /api/v1/villages
 - PUT /api/v1/villages/:id
 - DELETE /api/v1/villages/:id (test data cleanup)
@@ -63,6 +65,7 @@ through the ADMIN_TOKEN environment variable.
 Review the k6 summary after each execution.
 
 Compare:
+
 - Average response time.
 - P95 latency.
 - Requests per second.

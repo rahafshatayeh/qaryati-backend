@@ -12,14 +12,34 @@ const time = (label, fn, n = 200) => {
 
 time('getVillageById', () => repo.getVillageById(5000));
 time('list (governorate)', () =>
-  repo.getAllVillages({ limit: 50, offset: 0, sortBy: 'currentName', order: 'asc', governorate: 'Nablus' }));
+  repo.getAllVillages({
+    limit: 50,
+    offset: 0,
+    sortBy: 'currentName',
+    order: 'asc',
+    governorate: 'Nablus',
+  })
+);
 time('search rows', () =>
-  repo.getAllVillages({ limit: 50, offset: 0, sortBy: 'currentName', order: 'asc', search: 'دير' }));
+  repo.getAllVillages({
+    limit: 50,
+    offset: 0,
+    sortBy: 'currentName',
+    order: 'asc',
+    search: 'دير',
+  })
+);
 time('search count', () => repo.countVillages({ search: 'دير' }));
 time('list count', () => repo.countVillages({ governorate: 'Nablus' }));
 
-console.log(db.$client.prepare(`EXPLAIN QUERY PLAN
+console.log(
+  db.$client
+    .prepare(
+      `EXPLAIN QUERY PLAN
   SELECT * FROM villages
   WHERE current_name LIKE '%دير%' OR english_name LIKE '%دير%'
      OR id IN (SELECT village_id FROM village_names WHERE name LIKE '%دير%')
-  ORDER BY current_name LIMIT 50`).all());
+  ORDER BY current_name LIMIT 50`
+    )
+    .all()
+);

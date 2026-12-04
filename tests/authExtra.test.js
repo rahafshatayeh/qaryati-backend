@@ -21,13 +21,11 @@ describe('Auth: validation', () => {
   });
 
   it('rejects an invalid email on register (400)', async () => {
-    const res = await request(app)
-      .post('/api/v1/auth/register')
-      .send({
-        username: 'bademail',
-        email: 'not-an-email',
-        password: '12345678',
-      });
+    const res = await request(app).post('/api/v1/auth/register').send({
+      username: 'bademail',
+      email: 'not-an-email',
+      password: '12345678',
+    });
 
     expect(res.status).toBe(400);
   });
@@ -100,13 +98,11 @@ describe('Admin: roles', () => {
   let targetId;
 
   beforeAll(async () => {
-    const res = await request(app)
-      .post('/api/v1/auth/register')
-      .send({
-        username: 'target',
-        email: 'target@test.com',
-        password: '12345678',
-      });
+    const res = await request(app).post('/api/v1/auth/register').send({
+      username: 'target',
+      email: 'target@test.com',
+      password: '12345678',
+    });
     targetId = res.body.user.id;
   });
 

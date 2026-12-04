@@ -13,14 +13,14 @@ This report describes how Qaryati was load tested with k6, the bottleneck we fou
 
 ## 2. Test environment and method
 
-| Item | Value |
-| ---- | ----- |
-| Tool | k6 (scripts in `performance/`) |
-| Application | Node.js, Express 5, SQLite (better-sqlite3), Drizzle ORM |
-| Data | 10,000 villages, each with 1 alternative name and 3 population records (`node scripts/seedPerf.js 10000`) |
-| Machine | One local machine. The server and k6 ran on the same computer, so they compete for CPU |
+| Item          | Value                                                                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Tool          | k6 (scripts in `performance/`)                                                                                                           |
+| Application   | Node.js, Express 5, SQLite (better-sqlite3), Drizzle ORM                                                                                 |
+| Data          | 10,000 villages, each with 1 alternative name and 3 population records (`node scripts/seedPerf.js 10000`)                                |
+| Machine       | One local machine. The server and k6 ran on the same computer, so they compete for CPU                                                   |
 | Rate limiting | Disabled with `RATE_LIMIT_DISABLED=true` for both runs, so the limiter does not distort the result. This must never be set in production |
-| Raw results | `results/read-before.json`, `results/read-after.json`, `results/write-before.json` |
+| Raw results   | `results/read-before.json`, `results/read-after.json`, `results/write-before.json`                                                       |
 
 Reproduce:
 
@@ -55,41 +55,41 @@ ADMIN_TOKEN=<token> k6 run --summary-export=results/write-before.json performanc
 
 ### 3.1 Read-heavy: before and after
 
-| Metric | Before | After | Change |
-| ------ | -----: | ----: | -----: |
-| Average response time | 35.01 ms | 3.28 ms | -90.6% (10.7x faster) |
-| Median | 20.31 ms | 1.66 ms | -91.8% |
-| p(90) | 85.46 ms | 5.48 ms | -93.6% |
-| **p(95)** | **104.41 ms** | **10.38 ms** | **-90.1% (10.1x faster)** |
-| Max | 314.72 ms | 191.25 ms | -39% |
-| Throughput | 96.1 req/s | 149.2 req/s | +55% |
-| Total requests | 14,418 | 22,385 | +55% |
-| Error rate (`http_req_failed`) | 0% | 0% | none |
-| Checks passed | 100% | 100% | none |
+| Metric                         |        Before |        After |                    Change |
+| ------------------------------ | ------------: | -----------: | ------------------------: |
+| Average response time          |      35.01 ms |      3.28 ms |     -90.6% (10.7x faster) |
+| Median                         |      20.31 ms |      1.66 ms |                    -91.8% |
+| p(90)                          |      85.46 ms |      5.48 ms |                    -93.6% |
+| **p(95)**                      | **104.41 ms** | **10.38 ms** | **-90.1% (10.1x faster)** |
+| Max                            |     314.72 ms |    191.25 ms |                      -39% |
+| Throughput                     |    96.1 req/s |  149.2 req/s |                      +55% |
+| Total requests                 |        14,418 |       22,385 |                      +55% |
+| Error rate (`http_req_failed`) |            0% |           0% |                      none |
+| Checks passed                  |          100% |         100% |                      none |
 
 By endpoint:
 
-| Endpoint | Avg before | Avg after | p(95) before | p(95) after |
-| -------- | ---------: | --------: | -----------: | ----------: |
-| List (`governorate` filter, paged) | 33.30 ms | 3.34 ms | 103.87 ms | 11.17 ms |
-| Search (`search` term) | 39.33 ms | 3.28 ms | 107.75 ms | 10.23 ms |
-| Details (`/villages/:id`) | 27.91 ms | 3.23 ms | 97.31 ms | 9.50 ms |
+| Endpoint                           | Avg before | Avg after | p(95) before | p(95) after |
+| ---------------------------------- | ---------: | --------: | -----------: | ----------: |
+| List (`governorate` filter, paged) |   33.30 ms |   3.34 ms |    103.87 ms |    11.17 ms |
+| Search (`search` term)             |   39.33 ms |   3.28 ms |    107.75 ms |    10.23 ms |
+| Details (`/villages/:id`)          |   27.91 ms |   3.23 ms |     97.31 ms |     9.50 ms |
 
 How to read the throughput: the test is closed-loop. Each virtual user waits for a response and then sleeps 50 ms, so faster responses produce more iterations. Throughput here is a supporting number, not the maximum capacity of the server.
 
 ### 3.2 Write-oriented: baseline (current code, with the cache)
 
-| Metric | Value |
-| ------ | ----: |
-| Average response time (all requests) | 23.19 ms |
-| Median | 17.16 ms |
-| p(90) | 45.85 ms |
-| **p(95)** | **64.22 ms** |
-| Max | 132.79 ms |
-| Create (avg / p95) | 22.81 ms / 52.21 ms |
-| Update (avg / p95) | 23.81 ms / 54.26 ms |
-| Throughput | 8.37 req/s (2.79 iterations/s) |
-| Error rate | 0% (252 of 252 checks passed) |
+| Metric                               |                          Value |
+| ------------------------------------ | -----------------------------: |
+| Average response time (all requests) |                       23.19 ms |
+| Median                               |                       17.16 ms |
+| p(90)                                |                       45.85 ms |
+| **p(95)**                            |                   **64.22 ms** |
+| Max                                  |                      132.79 ms |
+| Create (avg / p95)                   |            22.81 ms / 52.21 ms |
+| Update (avg / p95)                   |            23.81 ms / 54.26 ms |
+| Throughput                           | 8.37 req/s (2.79 iterations/s) |
+| Error rate                           |  0% (252 of 252 checks passed) |
 
 This is a baseline only. The load is light (3 virtual users, 1 s pause), so it shows latency under low load, not the write capacity of the system. Writes are about 7x slower than cached reads (23 ms against 3 ms) because each write runs a database transaction and also writes an audit row.
 

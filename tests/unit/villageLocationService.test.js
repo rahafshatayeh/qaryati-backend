@@ -1,4 +1,3 @@
-
 jest.mock('../../repositories/villageLocationRepository');
 jest.mock('../../repositories/villageRepository');
 
@@ -31,8 +30,7 @@ describe('villageLocationService', () => {
         location
       );
 
-      const result =
-        villageLocationService.getVillageLocationByVillageId(1);
+      const result = villageLocationService.getVillageLocationByVillageId(1);
 
       expect(result.success).toBe(true);
       expect(result.data).toEqual(location);
@@ -43,9 +41,7 @@ describe('villageLocationService', () => {
 
       expect(() =>
         villageLocationService.getVillageLocationByVillageId(999)
-      ).toThrow(
-        expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-      );
+      ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
 
       expect(
         villageLocationRepository.getVillageLocationByVillageId
@@ -123,13 +119,9 @@ describe('villageLocationService', () => {
     it.each(cases)(
       '%s throws when location is missing',
       (serviceMethod, repositoryMethod) => {
-        villageLocationRepository[repositoryMethod].mockReturnValue(
-          undefined
-        );
+        villageLocationRepository[repositoryMethod].mockReturnValue(undefined);
 
-        expect(() =>
-          villageLocationService[serviceMethod](1)
-        ).toThrow(
+        expect(() => villageLocationService[serviceMethod](1)).toThrow(
           expect.objectContaining({
             code: 'VILLAGE_LOCATION_NOT_FOUND',
           })
@@ -144,9 +136,7 @@ describe('villageLocationService', () => {
       villageLocationRepository.getVillageLocationByVillageId.mockReturnValue(
         undefined
       );
-      villageLocationRepository.createVillageLocation.mockReturnValue(
-        location
-      );
+      villageLocationRepository.createVillageLocation.mockReturnValue(location);
 
       const result = villageLocationService.createVillageLocation(
         {
@@ -176,13 +166,8 @@ describe('villageLocationService', () => {
       villageRepository.getVillageById.mockReturnValue(undefined);
 
       expect(() =>
-        villageLocationService.createVillageLocation(
-          { villageId: 999 },
-          10
-        )
-      ).toThrow(
-        expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' })
-      );
+        villageLocationService.createVillageLocation({ villageId: 999 }, 10)
+      ).toThrow(expect.objectContaining({ code: 'VILLAGE_NOT_FOUND' }));
 
       expect(
         villageLocationRepository.createVillageLocation
@@ -196,10 +181,7 @@ describe('villageLocationService', () => {
       );
 
       expect(() =>
-        villageLocationService.createVillageLocation(
-          { villageId: 1 },
-          10
-        )
+        villageLocationService.createVillageLocation({ villageId: 1 }, 10)
       ).toThrow(
         expect.objectContaining({
           code: 'VILLAGE_LOCATION_ALREADY_EXISTS',
@@ -221,12 +203,11 @@ describe('villageLocationService', () => {
         { ...location, terrain: 'Hilly' }
       );
 
-      const result =
-        villageLocationService.updateVillageLocationByVillageId(
-          1,
-          { terrain: 'Hilly' },
-          10
-        );
+      const result = villageLocationService.updateVillageLocationByVillageId(
+        1,
+        { terrain: 'Hilly' },
+        10
+      );
 
       expect(
         villageLocationRepository.updateVillageLocationByVillageId
@@ -265,8 +246,10 @@ describe('villageLocationService', () => {
         location
       );
 
-      const result =
-        villageLocationService.deleteVillageLocationByVillageId(1, 10);
+      const result = villageLocationService.deleteVillageLocationByVillageId(
+        1,
+        10
+      );
 
       expect(
         villageLocationRepository.deleteVillageLocationByVillageId
@@ -336,9 +319,7 @@ describe('villageLocationService', () => {
     });
 
     it('returns an empty list when no nearby villages exist', () => {
-      villageLocationRepository.findNearbyVillageLocations.mockReturnValue(
-        []
-      );
+      villageLocationRepository.findNearbyVillageLocations.mockReturnValue([]);
 
       const result = villageLocationService.getNearbyVillages({
         lat: 32.22,
