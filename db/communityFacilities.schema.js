@@ -3,6 +3,7 @@ const {
   integer,
   text,
   index,
+  uniqueIndex,
 } = require('drizzle-orm/sqlite-core');
 
 const { sql } = require('drizzle-orm');
@@ -32,6 +33,10 @@ const communityFacilities = sqliteTable(
   (table) => [
     index('idx_community_facilities_village').on(table.villageId),
     index('idx_community_facilities_type').on(table.type),
+    uniqueIndex('uq_community_facilities_village_name').on(
+      table.villageId,
+      table.name
+    ),
   ],
 );
 

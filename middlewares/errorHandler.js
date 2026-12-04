@@ -1,4 +1,3 @@
-
 const { AppError } = require('../utils/AppError');
 const logger = require('../utils/logger');
 
@@ -23,10 +22,9 @@ const errorHandler = (err, req, res, next) => {
       method: req.method,
       path: req.path,
       statusCode: status,
+      // Avoid logging raw error details that may contain sensitive data.
       error: {
-        name: err.name,
-        message: err.message,
-        stack: err.stack,
+        code: isKnown ? err.code : 'INTERNAL_ERROR',
       },
     });
   }
