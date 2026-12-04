@@ -1,4 +1,4 @@
-# ADR 0004: In-memory read-through cache for village, geography and population reads
+# ADR 0008: In-memory read-through cache for village, geography and population reads
 
 - Status: Accepted
 - Date: 2026-12-02

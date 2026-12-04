@@ -14,7 +14,7 @@ The specification requires an ORM, and also native or raw SQL in selected data-a
 - The query has two steps. First a **bounding box** on latitude and longitude limits the candidate rows, so the existing coordinates index can be used (`idx_village_locations_coords`). Then the **haversine distance** is computed only for those rows and filtered by `distanceKm <= radius`, sorted ascending, with `LIMIT` and `OFFSET`.
 - All values go through the `sql` template as bound parameters, never by string concatenation, so the query is not open to SQL injection.
 - The query stays inside the repository layer. Services and controllers do not know it is raw SQL.
-- Results are cached for a short time (ADR 0004) and the cache is cleared when a location changes.
+- Results are cached for a short time (ADR 0008) and the cache is cleared when a location changes.
 
 ## Alternatives considered
 
