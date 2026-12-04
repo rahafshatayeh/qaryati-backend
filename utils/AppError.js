@@ -1,4 +1,3 @@
-
 class AppError extends Error {
   constructor(statusCode, code, message, details = []) {
     super(message);
@@ -193,11 +192,7 @@ const Errors = {
 
   // Community Facilities
   facilityNotFound: () =>
-    new AppError(
-      404,
-      'FACILITY_NOT_FOUND',
-      'Community facility not found'
-    ),
+    new AppError(404, 'FACILITY_NOT_FOUND', 'Community facility not found'),
 
   facilityAlreadyExists: () =>
     new AppError(

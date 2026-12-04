@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const app = require('../app');
 const { createAdminToken, createUserToken } = require('./helpers');
@@ -10,8 +9,7 @@ let facilityId;
 
 const auth = (token) => ({ Authorization: `Bearer ${token}` });
 
-const facilitiesUrl = () =>
-  `/api/v1/villages/${villageId}/facilities`;
+const facilitiesUrl = () => `/api/v1/villages/${villageId}/facilities`;
 
 const facility = (overrides = {}) => ({
   villageId,
@@ -85,9 +83,7 @@ describe('Community facilities: admin create', () => {
   });
 
   it('rejects an empty type (400)', async () => {
-    const res = await createFacility(
-      facility({ name: 'Clinic', type: '' })
-    );
+    const res = await createFacility(facility({ name: 'Clinic', type: '' }));
 
     expect(res.status).toBe(400);
   });
@@ -114,9 +110,7 @@ describe('Community facilities: admin create', () => {
 
 describe('Community facilities: read', () => {
   beforeAll(async () => {
-    await createFacility(
-      facility({ name: 'Village Clinic', type: 'clinic' })
-    );
+    await createFacility(facility({ name: 'Village Clinic', type: 'clinic' }));
 
     await createFacility(
       facility({ name: 'Community Library', type: 'library' })
@@ -132,9 +126,7 @@ describe('Community facilities: read', () => {
   });
 
   it('paginates facilities', async () => {
-    const res = await request(app).get(
-      `${facilitiesUrl()}?page=2&limit=2`
-    );
+    const res = await request(app).get(`${facilitiesUrl()}?page=2&limit=2`);
 
     expect(res.status).toBe(200);
     expect(res.body.data).toHaveLength(1);
@@ -142,9 +134,7 @@ describe('Community facilities: read', () => {
   });
 
   it('filters facilities by type', async () => {
-    const res = await request(app).get(
-      `${facilitiesUrl()}?type=clinic`
-    );
+    const res = await request(app).get(`${facilitiesUrl()}?type=clinic`);
 
     expect(res.status).toBe(200);
     expect(res.body.data).toHaveLength(1);
@@ -168,44 +158,34 @@ describe('Community facilities: read', () => {
   });
 
   it('rejects an invalid page (400)', async () => {
-    const res = await request(app).get(
-      `${facilitiesUrl()}?page=-1`
-    );
+    const res = await request(app).get(`${facilitiesUrl()}?page=-1`);
 
     expect(res.status).toBe(400);
     expect(res.body.code).toBe('VALIDATION_FAILED');
   });
 
   it('rejects an invalid sort field (400)', async () => {
-    const res = await request(app).get(
-      `${facilitiesUrl()}?sortBy=invalid`
-    );
+    const res = await request(app).get(`${facilitiesUrl()}?sortBy=invalid`);
 
     expect(res.status).toBe(400);
   });
 
   it('gets one facility (200)', async () => {
-    const res = await request(app).get(
-      `/api/v1/facilities/${facilityId}`
-    );
+    const res = await request(app).get(`/api/v1/facilities/${facilityId}`);
 
     expect(res.status).toBe(200);
     expect(res.body.data.name).toBe('Village School');
   });
 
   it('returns 404 for a missing facility', async () => {
-    const res = await request(app).get(
-      '/api/v1/facilities/99999'
-    );
+    const res = await request(app).get('/api/v1/facilities/99999');
 
     expect(res.status).toBe(404);
     expect(res.body.code).toBe('FACILITY_NOT_FOUND');
   });
 
   it('returns 404 for a missing village', async () => {
-    const res = await request(app).get(
-      '/api/v1/villages/99999/facilities'
-    );
+    const res = await request(app).get('/api/v1/villages/99999/facilities');
 
     expect(res.status).toBe(404);
   });
@@ -219,9 +199,7 @@ describe('Community facilities: admin update and delete', () => {
       .send({ description: 'Updated school description' });
 
     expect(res.status).toBe(200);
-    expect(res.body.data.description).toBe(
-      'Updated school description'
-    );
+    expect(res.body.data.description).toBe('Updated school description');
   });
 
   it('rejects renaming to an existing name (409)', async () => {
@@ -276,9 +254,7 @@ describe('Community facilities: admin update and delete', () => {
 
     expect(del.status).toBe(200);
 
-    const get = await request(app).get(
-      `/api/v1/facilities/${facilityId}`
-    );
+    const get = await request(app).get(`/api/v1/facilities/${facilityId}`);
 
     expect(get.status).toBe(404);
   });

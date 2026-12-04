@@ -1,4 +1,3 @@
-
 const isTest = process.env.NODE_ENV === 'test';
 
 const writeLog = (level, data) => {

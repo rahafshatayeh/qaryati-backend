@@ -12011,6 +12011,3911 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Agriculture",
+      "item": [
+        {
+          "name": "List crops",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["crops"],
+              "raw": "{{baseUrl}}/crops"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. Returns all catalog entries, without pagination. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Olives\",\n      \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "ec194fdb-c573-5b46-8a1d-f201aeed0be5"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops"],
+                  "raw": "{{baseUrl}}/crops"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "db45975f-002b-5bed-bc38-09a31695ce09"
+                }
+              ],
+              "name": "200 Empty list (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops"],
+                  "raw": "{{baseUrl}}/crops"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "name": "Get crop",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["crops", "1"],
+              "raw": "{{baseUrl}}/crops/1"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. cropId must be a positive safe integer. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Olives\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1749808f-6e69-5a69-a0fe-c0309e579fec"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops", "1"],
+                  "raw": "{{baseUrl}}/crops/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"CROP_NOT_FOUND\",\n  \"message\": \"Crop not found\",\n  \"path\": \"/api/v1/crops/99999\",\n  \"errors\": [],\n  \"requestId\": \"e7af86dc-f541-5437-889b-5ce112d797a9\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "e7af86dc-f541-5437-889b-5ce112d797a9"
+                }
+              ],
+              "name": "404 CROP_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops", "99999"],
+                  "raw": "{{baseUrl}}/crops/99999"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"cropId must be a positive integer\",\n  \"path\": \"/api/v1/crops/-1\",\n  \"errors\": [],\n  \"requestId\": \"3d33b83d-37e9-55b9-a488-0ea6c02b8fd9\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "3d33b83d-37e9-55b9-a488-0ea6c02b8fd9"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["crops", "-1"],
+                  "raw": "{{baseUrl}}/crops/-1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "List village crops",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "crops"],
+              "raw": "{{baseUrl}}/villages/1/crops"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. Returns linked entries. Existing villages without links return an empty array. villageId must be a positive safe integer. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Olives\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "8e500f8e-eb3d-53f5-9d1b-26a502dcca42"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "crops"],
+                  "raw": "{{baseUrl}}/villages/1/crops"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "5677cdb4-b24a-506b-bef1-e0394ce450a8"
+                }
+              ],
+              "name": "200 Empty list (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "crops"],
+                  "raw": "{{baseUrl}}/villages/1/crops"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/villages/99999/crops\",\n  \"errors\": [],\n  \"requestId\": \"5c7bd44d-aa86-50cc-a6bd-94918bdb2700\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "5c7bd44d-aa86-50cc-a6bd-94918bdb2700"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "99999", "crops"],
+                  "raw": "{{baseUrl}}/villages/99999/crops"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"villageId must be a positive integer\",\n  \"path\": \"/api/v1/villages/-1/crops\",\n  \"errors\": [],\n  \"requestId\": \"6754cc91-d623-5763-832e-13d15ccb313b\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "6754cc91-d623-5763-832e-13d15ccb313b"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "-1", "crops"],
+                  "raw": "{{baseUrl}}/villages/-1/crops"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "Create crop",
+          "request": {
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "crops"],
+              "raw": "{{baseUrl}}/admin/crops"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"name\": \"Olives\"\n}"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Unique name, trimmed, 1–100 characters. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Crop created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Olives\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "0a63f18f-a233-589a-afc4-bbcbfd35d133"
+                }
+              ],
+              "name": "201 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
+                  "raw": "{{baseUrl}}/admin/crops"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Olives\"\n}"
+                }
+              },
+              "status": "Created"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/crops\",\n  \"errors\": [],\n  \"requestId\": \"13420e66-8fc4-5cf2-b5a6-c97bbd42012c\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "13420e66-8fc4-5cf2-b5a6-c97bbd42012c"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
+                  "raw": "{{baseUrl}}/admin/crops"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Olives\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/crops\",\n  \"errors\": [],\n  \"requestId\": \"51e2e78d-a628-50b9-a8cc-07c46a6c6431\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "51e2e78d-a628-50b9-a8cc-07c46a6c6431"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
+                  "raw": "{{baseUrl}}/admin/crops"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Olives\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/crops\",\n  \"errors\": [],\n  \"requestId\": \"ab283485-d817-52a4-971d-9f5fc75ac720\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "ab283485-d817-52a4-971d-9f5fc75ac720"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
+                  "raw": "{{baseUrl}}/admin/crops"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Olives\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/crops\",\n  \"errors\": [\n    {\n      \"field\": \"name\",\n      \"message\": \"Crop name is required\"\n    }\n  ],\n  \"requestId\": \"a7ec1078-9719-5922-8cd1-f185a30ed7e9\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "a7ec1078-9719-5922-8cd1-f185a30ed7e9"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
+                  "raw": "{{baseUrl}}/admin/crops"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 409,\n  \"code\": \"CROP_ALREADY_EXISTS\",\n  \"message\": \"Crop already exists\",\n  \"path\": \"/api/v1/admin/crops\",\n  \"errors\": [],\n  \"requestId\": \"aa97c897-902d-53a8-bcb7-7e6c84883e34\"\n}",
+              "code": 409,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "aa97c897-902d-53a8-bcb7-7e6c84883e34"
+                }
+              ],
+              "name": "409 CROP_ALREADY_EXISTS (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "crops"],
+                  "raw": "{{baseUrl}}/admin/crops"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Olives\"\n}"
+                }
+              },
+              "status": "Conflict"
+            }
+          ]
+        },
+        {
+          "name": "Link crop to village",
+          "request": {
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "crops", "1"],
+              "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Both IDs must be positive safe integers. Village and catalog entry must exist. Duplicate links are rejected. No request body required. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Crop linked to village successfully\",\n  \"data\": {\n    \"villageId\": 1,\n    \"cropId\": 1\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "715aaf36-6a26-55f2-948d-74300d5fec45"
+                }
+              ],
+              "name": "201 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                }
+              },
+              "status": "Created"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"61d69ea1-d65b-5238-8d0c-4b249d4040d0\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "61d69ea1-d65b-5238-8d0c-4b249d4040d0"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"dc7acc37-6768-5c05-abfc-505b35e738be\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "dc7acc37-6768-5c05-abfc-505b35e738be"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"80f302fa-b684-5d78-8760-e9daaa477628\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "80f302fa-b684-5d78-8760-e9daaa477628"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/admin/villages/99999/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"8817d59c-a27b-5d76-8749-3867851bdbdc\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "8817d59c-a27b-5d76-8749-3867851bdbdc"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "99999", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/99999/crops/1"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"CROP_NOT_FOUND\",\n  \"message\": \"Crop not found\",\n  \"path\": \"/api/v1/admin/villages/1/crops/99999\",\n  \"errors\": [],\n  \"requestId\": \"966f5857-0599-5148-b938-c634b5cbba9b\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "966f5857-0599-5148-b938-c634b5cbba9b"
+                }
+              ],
+              "name": "404 CROP_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "99999"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/99999"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"cropId must be a positive integer\",\n  \"path\": \"/api/v1/admin/villages/1/crops/-1\",\n  \"errors\": [],\n  \"requestId\": \"7f945492-7a19-5db6-985e-a7c342f3adda\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "7f945492-7a19-5db6-985e-a7c342f3adda"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "-1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/-1"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 409,\n  \"code\": \"VILLAGE_CROP_ALREADY_EXISTS\",\n  \"message\": \"Crop is already linked to this village\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"484147cd-8702-584a-8e3c-54b8761a8b41\"\n}",
+              "code": 409,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "484147cd-8702-584a-8e3c-54b8761a8b41"
+                }
+              ],
+              "name": "409 VILLAGE_CROP_ALREADY_EXISTS (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                }
+              },
+              "status": "Conflict"
+            }
+          ]
+        },
+        {
+          "name": "Remove crop from village",
+          "request": {
+            "header": [],
+            "method": "DELETE",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "crops", "1"],
+              "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Removes the relationship only, not the catalog entry. Both IDs must be positive safe integers. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Crop removed from village successfully\",\n  \"data\": {\n    \"villageId\": 1,\n    \"cropId\": 1\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "715aaf36-6a26-55f2-948d-74300d5fec45"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"61d69ea1-d65b-5238-8d0c-4b249d4040d0\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "61d69ea1-d65b-5238-8d0c-4b249d4040d0"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"dc7acc37-6768-5c05-abfc-505b35e738be\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "dc7acc37-6768-5c05-abfc-505b35e738be"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"80f302fa-b684-5d78-8760-e9daaa477628\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "80f302fa-b684-5d78-8760-e9daaa477628"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"cropId must be a positive integer\",\n  \"path\": \"/api/v1/admin/villages/1/crops/-1\",\n  \"errors\": [],\n  \"requestId\": \"7f945492-7a19-5db6-985e-a7c342f3adda\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "7f945492-7a19-5db6-985e-a7c342f3adda"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "-1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/-1"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_CROP_NOT_FOUND\",\n  \"message\": \"Crop is not linked to this village\",\n  \"path\": \"/api/v1/admin/villages/1/crops/1\",\n  \"errors\": [],\n  \"requestId\": \"b5207a64-86c0-5762-a49f-0089344a8379\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "b5207a64-86c0-5762-a49f-0089344a8379"
+                }
+              ],
+              "name": "404 VILLAGE_CROP_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "villages", "1", "crops", "1"],
+                  "raw": "{{baseUrl}}/admin/villages/1/crops/1"
+                }
+              },
+              "status": "Not Found"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Local Economy",
+      "item": [
+        {
+          "name": "List economic-activities",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["economic-activities"],
+              "raw": "{{baseUrl}}/economic-activities"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. Returns all catalog entries, without pagination. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Traditional Pottery\",\n      \"category\": \"CRAFT\",\n      \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "265f61c0-e2b3-5d3c-966a-8c5d267650dd"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities"],
+                  "raw": "{{baseUrl}}/economic-activities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1354c52d-993b-5faf-919d-5abb5d66278e"
+                }
+              ],
+              "name": "200 Empty list (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities"],
+                  "raw": "{{baseUrl}}/economic-activities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "name": "Get economic activity",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["economic-activities", "1"],
+              "raw": "{{baseUrl}}/economic-activities/1"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. activityId must be a positive safe integer. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Traditional Pottery\",\n    \"category\": \"CRAFT\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "364aa3d0-135c-5f36-9e9c-138af2cee728"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities", "1"],
+                  "raw": "{{baseUrl}}/economic-activities/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"ACTIVITY_NOT_FOUND\",\n  \"message\": \"Economic activity not found\",\n  \"path\": \"/api/v1/economic-activities/99999\",\n  \"errors\": [],\n  \"requestId\": \"bcf6d04f-639e-50dc-b09a-5a943eba4100\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "bcf6d04f-639e-50dc-b09a-5a943eba4100"
+                }
+              ],
+              "name": "404 ACTIVITY_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities", "99999"],
+                  "raw": "{{baseUrl}}/economic-activities/99999"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid path parameters\",\n  \"path\": \"/api/v1/economic-activities/-1\",\n  \"errors\": [\n    {\n      \"field\": \"activityId\",\n      \"message\": \"ID must be a positive number\"\n    }\n  ],\n  \"requestId\": \"d89ce7a3-06cc-5236-a2b4-db62bf669619\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "d89ce7a3-06cc-5236-a2b4-db62bf669619"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["economic-activities", "-1"],
+                  "raw": "{{baseUrl}}/economic-activities/-1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "List village economic-activities",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "economic-activities"],
+              "raw": "{{baseUrl}}/villages/1/economic-activities"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. Returns linked entries. Existing villages without links return an empty array. villageId must be a positive safe integer. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Traditional Pottery\",\n      \"category\": \"CRAFT\",\n      \"description\": \"Traditional handmade pottery\",\n      \"source\": \"Village records\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "9f77be9d-9440-5a6c-9cdc-0ee6af51bafa"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "economic-activities"],
+                  "raw": "{{baseUrl}}/villages/1/economic-activities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "aec48aa0-02f8-5926-bc55-f08e58ee2646"
+                }
+              ],
+              "name": "200 Empty list (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "economic-activities"],
+                  "raw": "{{baseUrl}}/villages/1/economic-activities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/villages/99999/economic-activities\",\n  \"errors\": [],\n  \"requestId\": \"7769fd26-3e75-5346-886f-105705b38ae1\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "7769fd26-3e75-5346-886f-105705b38ae1"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "99999", "economic-activities"],
+                  "raw": "{{baseUrl}}/villages/99999/economic-activities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid path parameters\",\n  \"path\": \"/api/v1/villages/-1/economic-activities\",\n  \"errors\": [\n    {\n      \"field\": \"villageId\",\n      \"message\": \"ID must be a positive number\"\n    }\n  ],\n  \"requestId\": \"01042362-3632-5c83-ae38-2d321270d4ac\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "01042362-3632-5c83-ae38-2d321270d4ac"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "-1", "economic-activities"],
+                  "raw": "{{baseUrl}}/villages/-1/economic-activities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "Create economic activity",
+          "request": {
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "economic-activities"],
+              "raw": "{{baseUrl}}/admin/economic-activities"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"CRAFT\"\n}"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Unique name, trimmed, 1–100 characters. Required category: CRAFT, INDUSTRY, TRADE, SERVICE, OTHER. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Economic activity created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Traditional Pottery\",\n    \"category\": \"CRAFT\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "93477059-16e7-5a3b-97d6-5c9ce5e5c0d1"
+                }
+              ],
+              "name": "201 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"CRAFT\"\n}"
+                }
+              },
+              "status": "Created"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/economic-activities\",\n  \"errors\": [],\n  \"requestId\": \"3de9bc3d-d6c9-5328-82d4-e21b33e58ab2\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "3de9bc3d-d6c9-5328-82d4-e21b33e58ab2"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"CRAFT\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/economic-activities\",\n  \"errors\": [],\n  \"requestId\": \"e9c67137-6884-5d44-a0f0-74c85deee941\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "e9c67137-6884-5d44-a0f0-74c85deee941"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"CRAFT\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/economic-activities\",\n  \"errors\": [],\n  \"requestId\": \"fd349cd4-536e-5a43-a3c6-1e338dd1af57\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "fd349cd4-536e-5a43-a3c6-1e338dd1af57"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"CRAFT\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/economic-activities\",\n  \"errors\": [\n    {\n      \"field\": \"name\",\n      \"message\": \"Activity name is required\"\n    }\n  ],\n  \"requestId\": \"ed05eba0-738d-579b-a3a3-030b8060208f\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "ed05eba0-738d-579b-a3a3-030b8060208f"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"\",\n  \"category\": \"CRAFT\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 409,\n  \"code\": \"ACTIVITY_ALREADY_EXISTS\",\n  \"message\": \"Economic activity already exists\",\n  \"path\": \"/api/v1/admin/economic-activities\",\n  \"errors\": [],\n  \"requestId\": \"375fd116-f19a-5684-964b-3eeabcb52bab\"\n}",
+              "code": 409,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "375fd116-f19a-5684-964b-3eeabcb52bab"
+                }
+              ],
+              "name": "409 ACTIVITY_ALREADY_EXISTS (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"CRAFT\"\n}"
+                }
+              },
+              "status": "Conflict"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/economic-activities\",\n  \"errors\": [\n    {\n      \"field\": \"category\",\n      \"message\": \"Invalid option: expected one of \\\"CRAFT\\\"|\\\"INDUSTRY\\\"|\\\"TRADE\\\"|\\\"SERVICE\\\"|\\\"OTHER\\\"\"\n    }\n  ],\n  \"requestId\": \"ed05eba0-738d-579b-a3a3-030b8060208f\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "ed05eba0-738d-579b-a3a3-030b8060208f"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "economic-activities"],
+                  "raw": "{{baseUrl}}/admin/economic-activities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Traditional Pottery\",\n  \"category\": \"FARMING\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "Link economic activity to village",
+          "request": {
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "economic-activities", "1"],
+              "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Both IDs must be positive safe integers. Village and catalog entry must exist. Duplicate links are rejected. Send a JSON object; description (max 1000) and source (max 500) are optional trimmed strings, not null. An empty object is valid. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Economic activity linked to village successfully\",\n  \"data\": {\n    \"villageId\": 1,\n    \"activityId\": 1,\n    \"description\": \"Traditional handmade pottery\",\n    \"source\": \"Village records\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "bf74cad1-4f0c-56ec-a109-3b555640f6f5"
+                }
+              ],
+              "name": "201 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                }
+              },
+              "status": "Created"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"2601f0a0-a374-5342-836c-c70ae0c85d4b\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "2601f0a0-a374-5342-836c-c70ae0c85d4b"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"67ccf01c-1b3f-5a78-b40f-9633c11adc2c\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "67ccf01c-1b3f-5a78-b40f-9633c11adc2c"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"9307fb1e-6e93-54fc-a1bf-e37811e34ab5\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "9307fb1e-6e93-54fc-a1bf-e37811e34ab5"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/admin/villages/99999/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"7153f3a4-3aa7-56a4-b6d6-f46d9d2b7779\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "7153f3a4-3aa7-56a4-b6d6-f46d9d2b7779"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "99999",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/99999/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"ACTIVITY_NOT_FOUND\",\n  \"message\": \"Economic activity not found\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/99999\",\n  \"errors\": [],\n  \"requestId\": \"92f86c58-f61c-5a46-93be-5801ba0e1ca5\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "92f86c58-f61c-5a46-93be-5801ba0e1ca5"
+                }
+              ],
+              "name": "404 ACTIVITY_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "99999"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/99999"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid path parameters\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/-1\",\n  \"errors\": [\n    {\n      \"field\": \"activityId\",\n      \"message\": \"ID must be a positive number\"\n    }\n  ],\n  \"requestId\": \"3e1234a5-ed61-55a8-ac5c-e9565cc6a053\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "3e1234a5-ed61-55a8-ac5c-e9565cc6a053"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "-1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/-1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 409,\n  \"code\": \"VILLAGE_ACTIVITY_ALREADY_EXISTS\",\n  \"message\": \"Activity is already linked to this village\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"be8580e6-1653-51b0-a3c2-1f671219ec59\"\n}",
+              "code": 409,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "be8580e6-1653-51b0-a3c2-1f671219ec59"
+                }
+              ],
+              "name": "409 VILLAGE_ACTIVITY_ALREADY_EXISTS (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Traditional handmade pottery\",\n  \"source\": \"Village records\"\n}"
+                }
+              },
+              "status": "Conflict"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [\n    {\n      \"field\": \"description\",\n      \"message\": \"Description must be at most 1000 characters\"\n    }\n  ],\n  \"requestId\": \"1640a075-f17e-5433-a70b-7e3091ac0982\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1640a075-f17e-5433-a70b-7e3091ac0982"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [\n    {\n      \"field\": \"source\",\n      \"message\": \"Source must be at most 500 characters\"\n    }\n  ],\n  \"requestId\": \"1640a075-f17e-5433-a70b-7e3091ac0982\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1640a075-f17e-5433-a70b-7e3091ac0982"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"source\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "Remove economic activity from village",
+          "request": {
+            "header": [],
+            "method": "DELETE",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "villages", "1", "economic-activities", "1"],
+              "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Removes the relationship only, not the catalog entry. Both IDs must be positive safe integers. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Economic activity removed from village successfully\",\n  \"data\": {\n    \"villageId\": 1,\n    \"activityId\": 1,\n    \"description\": \"Traditional handmade pottery\",\n    \"source\": \"Village records\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "bf74cad1-4f0c-56ec-a109-3b555640f6f5"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"2601f0a0-a374-5342-836c-c70ae0c85d4b\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "2601f0a0-a374-5342-836c-c70ae0c85d4b"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"67ccf01c-1b3f-5a78-b40f-9633c11adc2c\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "67ccf01c-1b3f-5a78-b40f-9633c11adc2c"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"9307fb1e-6e93-54fc-a1bf-e37811e34ab5\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "9307fb1e-6e93-54fc-a1bf-e37811e34ab5"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid path parameters\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/-1\",\n  \"errors\": [\n    {\n      \"field\": \"activityId\",\n      \"message\": \"ID must be a positive number\"\n    }\n  ],\n  \"requestId\": \"3e1234a5-ed61-55a8-ac5c-e9565cc6a053\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "3e1234a5-ed61-55a8-ac5c-e9565cc6a053"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "-1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/-1"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_ACTIVITY_NOT_FOUND\",\n  \"message\": \"Activity is not linked to this village\",\n  \"path\": \"/api/v1/admin/villages/1/economic-activities/1\",\n  \"errors\": [],\n  \"requestId\": \"f1b971b4-5510-5287-a09d-0f3120c17658\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "f1b971b4-5510-5287-a09d-0f3120c17658"
+                }
+              ],
+              "name": "404 VILLAGE_ACTIVITY_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "admin",
+                    "villages",
+                    "1",
+                    "economic-activities",
+                    "1"
+                  ],
+                  "raw": "{{baseUrl}}/admin/villages/1/economic-activities/1"
+                }
+              },
+              "status": "Not Found"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Community Facilities",
+      "item": [
+        {
+          "name": "List village facilities",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "facilities"],
+              "raw": "{{baseUrl}}/villages/1/facilities"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. Optional query parameters: type (exact match, trimmed 1–50 chars), page (positive integer, default 1), limit (1–100, default 10), sortBy (name, type, createdAt; default name), order (asc, desc; default asc). Unknown query keys rejected. Stable secondary sort by id ascending. Data and total use one read transaction. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"page\": 1,\n  \"limit\": 10,\n  \"total\": 1,\n  \"totalPages\": 1,\n  \"sortBy\": \"name\",\n  \"order\": \"asc\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"villageId\": 1,\n      \"name\": \"Village School\",\n      \"type\": \"school\",\n      \"description\": \"Public school\",\n      \"source\": \"Local survey\",\n      \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "209c967a-44e9-5769-b8ec-1b1f4d44d5f2"
+                }
+              ],
+              "name": "200 Default list (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
+                  "raw": "{{baseUrl}}/villages/1/facilities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"page\": 1,\n  \"limit\": 5,\n  \"total\": 1,\n  \"totalPages\": 1,\n  \"sortBy\": \"name\",\n  \"order\": \"desc\",\n  \"type\": \"school\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"villageId\": 1,\n      \"name\": \"Village School\",\n      \"type\": \"school\",\n      \"description\": \"Public school\",\n      \"source\": \"Local survey\",\n      \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1f0584a9-d07c-58ef-892c-84fffa00f16e"
+                }
+              ],
+              "name": "200 Filter and sort (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
+                  "raw": "{{baseUrl}}/villages/1/facilities?type=school&page=1&limit=5&sortBy=name&order=desc",
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "school"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "5"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "name"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"page\": 1,\n  \"limit\": 10,\n  \"total\": 0,\n  \"totalPages\": 0,\n  \"sortBy\": \"name\",\n  \"order\": \"asc\",\n  \"type\": \"clinic\",\n  \"data\": []\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "d1b2eefd-fead-589f-b768-04267fa050fe"
+                }
+              ],
+              "name": "200 Empty list (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
+                  "raw": "{{baseUrl}}/villages/1/facilities?type=clinic",
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "clinic"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/villages/99999/facilities\",\n  \"errors\": [],\n  \"requestId\": \"cc67943d-b97f-5f85-bcac-6745338cecf0\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "cc67943d-b97f-5f85-bcac-6745338cecf0"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "99999", "facilities"],
+                  "raw": "{{baseUrl}}/villages/99999/facilities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"villageId must be a positive integer\",\n  \"path\": \"/api/v1/villages/-1/facilities\",\n  \"errors\": [],\n  \"requestId\": \"592610d1-a57d-5839-a5a8-c34d6460b9fa\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "592610d1-a57d-5839-a5a8-c34d6460b9fa"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "-1", "facilities"],
+                  "raw": "{{baseUrl}}/villages/-1/facilities"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Invalid query parameters\",\n  \"path\": \"/api/v1/villages/1/facilities?limit=101\",\n  \"errors\": [\n    {\n      \"field\": \"limit\",\n      \"message\": \"Limit must be at most 100\"\n    }\n  ],\n  \"requestId\": \"d9bcc060-4b17-5dc9-9f85-19c788645d42\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "d9bcc060-4b17-5dc9-9f85-19c788645d42"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["villages", "1", "facilities"],
+                  "raw": "{{baseUrl}}/villages/1/facilities?limit=101",
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "101"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "Get facility",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["facilities", "1"],
+              "raw": "{{baseUrl}}/facilities/1"
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public. No token required. facilityId must be a positive safe integer. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"name\": \"Village School\",\n    \"type\": \"school\",\n    \"description\": \"Public school\",\n    \"source\": \"Local survey\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "caebcfe2-fb71-5119-a081-4c6f0d3c5d54"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["facilities", "1"],
+                  "raw": "{{baseUrl}}/facilities/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"FACILITY_NOT_FOUND\",\n  \"message\": \"Community facility not found\",\n  \"path\": \"/api/v1/facilities/99999\",\n  \"errors\": [],\n  \"requestId\": \"b46164ab-32f6-5897-ba7e-ce8d70699ea8\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "b46164ab-32f6-5897-ba7e-ce8d70699ea8"
+                }
+              ],
+              "name": "404 FACILITY_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["facilities", "99999"],
+                  "raw": "{{baseUrl}}/facilities/99999"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"facilityId must be a positive integer\",\n  \"path\": \"/api/v1/facilities/-1\",\n  \"errors\": [],\n  \"requestId\": \"4f931e3d-6c82-5a62-b0c5-bdf44ce746ea\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "4f931e3d-6c82-5a62-b0c5-bdf44ce746ea"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["facilities", "-1"],
+                  "raw": "{{baseUrl}}/facilities/-1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        },
+        {
+          "name": "Create facility",
+          "request": {
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "facilities"],
+              "raw": "{{baseUrl}}/admin/facilities"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"villageId\": 1,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. villageId: positive integer JSON number; name: trimmed 1–100 characters; type: trimmed 1–50 characters (free text); description and source: optional nullable trimmed strings, max 1000 each. Unknown fields rejected. Name unique within a village. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Community facility created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"name\": \"Village School\",\n    \"type\": \"school\",\n    \"description\": \"Public school\",\n    \"source\": \"Local survey\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "b8e6fc92-a027-5052-9b45-e77c533c44ce"
+                }
+              ],
+              "name": "201 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 1,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                }
+              },
+              "status": "Created"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/facilities\",\n  \"errors\": [],\n  \"requestId\": \"172012b9-477d-5968-8a7f-5120939861c6\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "172012b9-477d-5968-8a7f-5120939861c6"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 1,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/facilities\",\n  \"errors\": [],\n  \"requestId\": \"bbaa3f61-425b-56d5-b8da-353c13af5dd6\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "bbaa3f61-425b-56d5-b8da-353c13af5dd6"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 1,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/facilities\",\n  \"errors\": [],\n  \"requestId\": \"c3c7d4b4-265a-5238-9b94-7ae3fd66a569\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "c3c7d4b4-265a-5238-9b94-7ae3fd66a569"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 1,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/facilities\",\n  \"errors\": [\n    {\n      \"field\": \"name\",\n      \"message\": \"Facility name is required\"\n    }\n  ],\n  \"requestId\": \"44dd1c59-ed9a-5b2c-a5a3-750ab59a52dc\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "44dd1c59-ed9a-5b2c-a5a3-750ab59a52dc"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 1,\n  \"name\": \"\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/admin/facilities\",\n  \"errors\": [],\n  \"requestId\": \"f7436970-a54f-53aa-b499-d61e22f1c14c\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "f7436970-a54f-53aa-b499-d61e22f1c14c"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 99999,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 409,\n  \"code\": \"FACILITY_ALREADY_EXISTS\",\n  \"message\": \"Community facility already exists in this village\",\n  \"path\": \"/api/v1/admin/facilities\",\n  \"errors\": [],\n  \"requestId\": \"1b03932c-eb67-5ba3-a633-321615c3baf4\"\n}",
+              "code": 409,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1b03932c-eb67-5ba3-a633-321615c3baf4"
+                }
+              ],
+              "name": "409 FACILITY_ALREADY_EXISTS (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities"],
+                  "raw": "{{baseUrl}}/admin/facilities"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 1,\n  \"name\": \"Village School\",\n  \"type\": \"school\",\n  \"description\": \"Public school\",\n  \"source\": \"Local survey\"\n}"
+                }
+              },
+              "status": "Conflict"
+            }
+          ]
+        },
+        {
+          "name": "Update facility",
+          "request": {
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "facilities", "1"],
+              "raw": "{{baseUrl}}/admin/facilities/1"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"description\": \"Updated school description\"\n}"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Partial update; at least one field required. villageId: positive integer JSON number; name: trimmed 1–100 characters; type: trimmed 1–50 characters (free text); description and source: optional nullable trimmed strings, max 1000 each. Unknown fields rejected. Name unique within a village. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Community facility updated successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"name\": \"Village School\",\n    \"type\": \"school\",\n    \"description\": \"Updated school description\",\n    \"source\": \"Local survey\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "db22dbb2-d251-5bd6-8417-10c072654781"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Updated school description\"\n}"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"17ecdf10-b31b-581c-abc4-6887f8b4c35b\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "17ecdf10-b31b-581c-abc4-6887f8b4c35b"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Updated school description\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"396f666d-f9c8-5101-aa5a-12b2cd313dca\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "396f666d-f9c8-5101-aa5a-12b2cd313dca"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Updated school description\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"1bbda219-3d23-5b3a-998f-256c870c037e\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1bbda219-3d23-5b3a-998f-256c870c037e"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Updated school description\"\n}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_FAILED\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [\n    {\n      \"field\": \"\",\n      \"message\": \"At least one field is required for update\"\n    }\n  ],\n  \"requestId\": \"df5f5e69-6df9-57a3-9ee7-75086643eee6\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "df5f5e69-6df9-57a3-9ee7-75086643eee6"
+                }
+              ],
+              "name": "400 VALIDATION_FAILED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"FACILITY_NOT_FOUND\",\n  \"message\": \"Community facility not found\",\n  \"path\": \"/api/v1/admin/facilities/99999\",\n  \"errors\": [],\n  \"requestId\": \"b69131a4-d0f1-5ecb-b2d2-72be7f829715\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "b69131a4-d0f1-5ecb-b2d2-72be7f829715"
+                }
+              ],
+              "name": "404 FACILITY_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "99999"],
+                  "raw": "{{baseUrl}}/admin/facilities/99999"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Updated school description\"\n}"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"facilityId must be a positive integer\",\n  \"path\": \"/api/v1/admin/facilities/-1\",\n  \"errors\": [],\n  \"requestId\": \"20f6701c-91eb-515a-b53b-4e6b7f85a7f1\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "20f6701c-91eb-515a-b53b-4e6b7f85a7f1"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "-1"],
+                  "raw": "{{baseUrl}}/admin/facilities/-1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"description\": \"Updated school description\"\n}"
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"VILLAGE_NOT_FOUND\",\n  \"message\": \"Village not found\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"1dcb5c5a-2af8-5863-a740-29a8660b528c\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1dcb5c5a-2af8-5863-a740-29a8660b528c"
+                }
+              ],
+              "name": "404 VILLAGE_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"villageId\": 99999\n}"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 409,\n  \"code\": \"FACILITY_ALREADY_EXISTS\",\n  \"message\": \"Community facility already exists in this village\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"c498f764-a197-5c91-8d94-2c5c8ca511fd\"\n}",
+              "code": 409,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "c498f764-a197-5c91-8d94-2c5c8ca511fd"
+                }
+              ],
+              "name": "409 FACILITY_ALREADY_EXISTS (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n  \"name\": \"Village Clinic\"\n}"
+                }
+              },
+              "status": "Conflict"
+            }
+          ]
+        },
+        {
+          "name": "Delete facility",
+          "request": {
+            "header": [],
+            "method": "DELETE",
+            "url": {
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "facilities", "1"],
+              "raw": "{{baseUrl}}/admin/facilities/1"
+            },
+            "description": "Admin only. Inherits collection Bearer {{token}}; log in as Admin first. For the forbidden example, set userToken to a valid non-admin JWT in your Postman environment. Permanently deletes the facility. No body required. IDs in examples are illustrative; replace with existing IDs in a test database. Saved responses are code-derived examples, not live captures."
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Community facility deleted successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"villageId\": 1,\n    \"name\": \"Village School\",\n    \"type\": \"school\",\n    \"description\": \"Public school\",\n    \"source\": \"Local survey\",\n    \"createdAt\": \"2026-12-03T10:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "db22dbb2-d251-5bd6-8417-10c072654781"
+                }
+              ],
+              "name": "200 Success (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"AUTH_TOKEN_REQUIRED\",\n  \"message\": \"Authentication token is required\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"17ecdf10-b31b-581c-abc4-6887f8b4c35b\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "17ecdf10-b31b-581c-abc4-6887f8b4c35b"
+                }
+              ],
+              "name": "401 AUTH_TOKEN_REQUIRED (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_TOKEN\",\n  \"message\": \"Invalid or expired token\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"396f666d-f9c8-5101-aa5a-12b2cd313dca\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "396f666d-f9c8-5101-aa5a-12b2cd313dca"
+                }
+              ],
+              "name": "401 INVALID_TOKEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "invalid-token",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to perform this action\",\n  \"path\": \"/api/v1/admin/facilities/1\",\n  \"errors\": [],\n  \"requestId\": \"1bbda219-3d23-5b3a-998f-256c870c037e\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "1bbda219-3d23-5b3a-998f-256c870c037e"
+                }
+              ],
+              "name": "403 FORBIDDEN (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "1"],
+                  "raw": "{{baseUrl}}/admin/facilities/1"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 404,\n  \"code\": \"FACILITY_NOT_FOUND\",\n  \"message\": \"Community facility not found\",\n  \"path\": \"/api/v1/admin/facilities/99999\",\n  \"errors\": [],\n  \"requestId\": \"b69131a4-d0f1-5ecb-b2d2-72be7f829715\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "b69131a4-d0f1-5ecb-b2d2-72be7f829715"
+                }
+              ],
+              "name": "404 FACILITY_NOT_FOUND (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "99999"],
+                  "raw": "{{baseUrl}}/admin/facilities/99999"
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"timestamp\": \"2026-12-03T10:00:00.000Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_ID\",\n  \"message\": \"facilityId must be a positive integer\",\n  \"path\": \"/api/v1/admin/facilities/-1\",\n  \"errors\": [],\n  \"requestId\": \"20f6701c-91eb-515a-b53b-4e6b7f85a7f1\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-ID",
+                  "value": "20f6701c-91eb-515a-b53b-4e6b7f85a7f1"
+                }
+              ],
+              "name": "400 INVALID_ID (illustrative)",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": ["{{baseUrl}}"],
+                  "path": ["admin", "facilities", "-1"],
+                  "raw": "{{baseUrl}}/admin/facilities/-1"
+                }
+              },
+              "status": "Bad Request"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Population Records",
+      "item": [
+        {
+          "name": "List population history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns the village population history with pagination and optional date filters.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population?from=2000-01-01&to=2026-12-04&order=asc&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2000-01-01",
+                  "disabled": false
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-04",
+                  "disabled": false
+                },
+                {
+                  "key": "order",
+                  "value": "asc",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get latest population record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns the latest population record for the village.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/latest",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "latest"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get population record by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns one population record belonging to the specified village.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "1"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create population record (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Admin only. Creates a population record directly. Use a referenceDate that does not already exist for this village.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"population\": 2450,\n  \"referenceDate\": \"2017-01-01\",\n  \"datePrecision\": \"year\",\n  \"source\": \"Palestinian Central Bureau of Statistics\",\n  \"sourceReference\": \"Census 2017\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update population record (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "description": "Admin only. Partial update; send at least one field.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"population\": 2500,\n  \"notes\": \"Updated after source verification.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete population record (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Admin only. Deletes the specified population record.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/population/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "population", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Population Record Requests",
+      "item": [
+        {
+          "name": "Submit create population request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Any authenticated user. Submits a request to create a population record.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"create\",\n  \"villageId\": 1,\n  \"data\": {\n    \"population\": 2450,\n    \"referenceDate\": \"2017-01-01\",\n    \"datePrecision\": \"year\",\n    \"source\": \"Palestinian Central Bureau of Statistics\",\n    \"sourceReference\": \"Census 2017\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit update population request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Any authenticated user. Submits a partial update request for an existing population record.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"update\",\n  \"villageId\": 1,\n  \"populationRecordId\": 1,\n  \"data\": {\n    \"population\": 2500,\n    \"notes\": \"Updated after source verification.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit delete population request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Any authenticated user. Submits a request to delete an existing population record.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"delete\",\n  \"villageId\": 1,\n  \"populationRecordId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my population requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Any authenticated user. Lists the current user's population change requests.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests/mine",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests", "mine"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List pending population requests (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Admin only. Lists population change requests waiting for review.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve population request (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "description": "Admin only. Approves and applies a pending population request.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests", "1", "approve"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewNote\": \"Verified against the cited source.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject population request (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "description": "Admin only. Rejects a pending population request.",
+            "url": {
+              "raw": "{{baseUrl}}/population-record-requests/1/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["population-record-requests", "1", "reject"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewNote\": \"The submitted source does not support this change.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Heritage Summary",
+      "item": [
+        {
+          "name": "Get village heritage summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Public. Returns counts and breakdowns for a village's history and heritage data.",
+            "url": {
+              "raw": "{{baseUrl}}/villages/1/heritage-summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["villages", "1", "heritage-summary"]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

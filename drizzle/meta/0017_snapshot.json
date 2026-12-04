@@ -76,16 +76,12 @@
       "indexes": {
         "idx_villages_governorate": {
           "name": "idx_villages_governorate",
-          "columns": [
-            "governorate"
-          ],
+          "columns": ["governorate"],
           "isUnique": false
         },
         "idx_villages_current_name": {
           "name": "idx_villages_current_name",
-          "columns": [
-            "current_name"
-          ],
+          "columns": ["current_name"],
           "isUnique": false
         }
       },
@@ -152,9 +148,7 @@
       "indexes": {
         "idx_village_names_village_id": {
           "name": "idx_village_names_village_id",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": false
         }
       },
@@ -163,12 +157,8 @@
           "name": "village_names_village_id_villages_id_fk",
           "tableFrom": "village_names",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -236,16 +226,12 @@
       "indexes": {
         "users_username_unique": {
           "name": "users_username_unique",
-          "columns": [
-            "username"
-          ],
+          "columns": ["username"],
           "isUnique": true
         },
         "users_email_unique": {
           "name": "users_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         }
       },
@@ -342,12 +328,8 @@
           "name": "village_requests_village_id_villages_id_fk",
           "tableFrom": "village_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -355,12 +337,8 @@
           "name": "village_requests_requested_by_users_id_fk",
           "tableFrom": "village_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -457,12 +435,8 @@
           "name": "village_request_history_requested_by_users_id_fk",
           "tableFrom": "village_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -470,12 +444,8 @@
           "name": "village_request_history_reviewed_by_users_id_fk",
           "tableFrom": "village_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -558,12 +528,8 @@
           "name": "village_name_requests_village_id_villages_id_fk",
           "tableFrom": "village_name_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -571,12 +537,8 @@
           "name": "village_name_requests_village_name_id_village_names_id_fk",
           "tableFrom": "village_name_requests",
           "tableTo": "village_names",
-          "columnsFrom": [
-            "village_name_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_name_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -584,12 +546,8 @@
           "name": "village_name_requests_requested_by_users_id_fk",
           "tableFrom": "village_name_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -693,12 +651,8 @@
           "name": "village_name_request_history_requested_by_users_id_fk",
           "tableFrom": "village_name_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -706,12 +660,8 @@
           "name": "village_name_request_history_reviewed_by_users_id_fk",
           "tableFrom": "village_name_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -771,9 +721,7 @@
       "indexes": {
         "village_histories_village_id_unique": {
           "name": "village_histories_village_id_unique",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": true
         }
       },
@@ -782,12 +730,8 @@
           "name": "village_histories_village_id_villages_id_fk",
           "tableFrom": "village_histories",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -861,10 +805,7 @@
       "indexes": {
         "idx_historical_events_village_year": {
           "name": "idx_historical_events_village_year",
-          "columns": [
-            "village_id",
-            "event_year"
-          ],
+          "columns": ["village_id", "event_year"],
           "isUnique": false
         }
       },
@@ -873,12 +814,8 @@
           "name": "historical_events_village_id_villages_id_fk",
           "tableFrom": "historical_events",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -952,10 +889,7 @@
       "indexes": {
         "idx_heritage_sites_village_type": {
           "name": "idx_heritage_sites_village_type",
-          "columns": [
-            "village_id",
-            "type"
-          ],
+          "columns": ["village_id", "type"],
           "isUnique": false
         }
       },
@@ -964,12 +898,8 @@
           "name": "heritage_sites_village_id_villages_id_fk",
           "tableFrom": "heritage_sites",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1043,10 +973,7 @@
       "indexes": {
         "idx_cultural_items_village_category": {
           "name": "idx_cultural_items_village_category",
-          "columns": [
-            "village_id",
-            "category"
-          ],
+          "columns": ["village_id", "category"],
           "isUnique": false
         }
       },
@@ -1055,12 +982,8 @@
           "name": "cultural_items_village_id_villages_id_fk",
           "tableFrom": "cultural_items",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1136,12 +1059,8 @@
           "name": "village_history_requests_requested_by_users_id_fk",
           "tableFrom": "village_history_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1149,12 +1068,8 @@
           "name": "village_history_requests_village_id_villages_id_fk",
           "tableFrom": "village_history_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1162,12 +1077,8 @@
           "name": "village_history_requests_village_history_id_village_histories_id_fk",
           "tableFrom": "village_history_requests",
           "tableTo": "village_histories",
-          "columnsFrom": [
-            "village_history_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_history_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1257,12 +1168,8 @@
           "name": "historical_event_requests_requested_by_users_id_fk",
           "tableFrom": "historical_event_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1270,12 +1177,8 @@
           "name": "historical_event_requests_village_id_villages_id_fk",
           "tableFrom": "historical_event_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1283,12 +1186,8 @@
           "name": "historical_event_requests_historical_event_id_historical_events_id_fk",
           "tableFrom": "historical_event_requests",
           "tableTo": "historical_events",
-          "columnsFrom": [
-            "historical_event_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["historical_event_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1378,12 +1277,8 @@
           "name": "heritage_site_requests_requested_by_users_id_fk",
           "tableFrom": "heritage_site_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1391,12 +1286,8 @@
           "name": "heritage_site_requests_village_id_villages_id_fk",
           "tableFrom": "heritage_site_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1404,12 +1295,8 @@
           "name": "heritage_site_requests_heritage_site_id_heritage_sites_id_fk",
           "tableFrom": "heritage_site_requests",
           "tableTo": "heritage_sites",
-          "columnsFrom": [
-            "heritage_site_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["heritage_site_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1499,12 +1386,8 @@
           "name": "cultural_item_requests_requested_by_users_id_fk",
           "tableFrom": "cultural_item_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1512,12 +1395,8 @@
           "name": "cultural_item_requests_village_id_villages_id_fk",
           "tableFrom": "cultural_item_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1525,12 +1404,8 @@
           "name": "cultural_item_requests_cultural_item_id_cultural_items_id_fk",
           "tableFrom": "cultural_item_requests",
           "tableTo": "cultural_items",
-          "columnsFrom": [
-            "cultural_item_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cultural_item_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1634,12 +1509,8 @@
           "name": "village_history_request_history_requested_by_users_id_fk",
           "tableFrom": "village_history_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1647,12 +1518,8 @@
           "name": "village_history_request_history_reviewed_by_users_id_fk",
           "tableFrom": "village_history_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1756,12 +1623,8 @@
           "name": "historical_event_request_history_requested_by_users_id_fk",
           "tableFrom": "historical_event_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1769,12 +1632,8 @@
           "name": "historical_event_request_history_reviewed_by_users_id_fk",
           "tableFrom": "historical_event_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1878,12 +1737,8 @@
           "name": "heritage_site_request_history_requested_by_users_id_fk",
           "tableFrom": "heritage_site_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1891,12 +1746,8 @@
           "name": "heritage_site_request_history_reviewed_by_users_id_fk",
           "tableFrom": "heritage_site_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2000,12 +1851,8 @@
           "name": "cultural_item_request_history_requested_by_users_id_fk",
           "tableFrom": "cultural_item_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2013,12 +1860,8 @@
           "name": "cultural_item_request_history_reviewed_by_users_id_fk",
           "tableFrom": "cultural_item_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2114,10 +1957,7 @@
       "indexes": {
         "uq_population_village_date": {
           "name": "uq_population_village_date",
-          "columns": [
-            "village_id",
-            "reference_date"
-          ],
+          "columns": ["village_id", "reference_date"],
           "isUnique": true
         }
       },
@@ -2126,12 +1966,8 @@
           "name": "population_records_village_id_villages_id_fk",
           "tableFrom": "population_records",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2139,12 +1975,8 @@
           "name": "population_records_created_by_users_id_fk",
           "tableFrom": "population_records",
           "tableTo": "users",
-          "columnsFrom": [
-            "created_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2248,12 +2080,8 @@
           "name": "population_record_requests_village_id_villages_id_fk",
           "tableFrom": "population_record_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2261,12 +2089,8 @@
           "name": "population_record_requests_population_record_id_population_records_id_fk",
           "tableFrom": "population_record_requests",
           "tableTo": "population_records",
-          "columnsFrom": [
-            "population_record_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["population_record_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2274,12 +2098,8 @@
           "name": "population_record_requests_requested_by_users_id_fk",
           "tableFrom": "population_record_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2383,12 +2203,8 @@
           "name": "population_record_request_history_requested_by_users_id_fk",
           "tableFrom": "population_record_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2396,12 +2212,8 @@
           "name": "population_record_request_history_reviewed_by_users_id_fk",
           "tableFrom": "population_record_request_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2439,9 +2251,7 @@
       "indexes": {
         "crops_name_unique": {
           "name": "crops_name_unique",
-          "columns": [
-            "name"
-          ],
+          "columns": ["name"],
           "isUnique": true
         }
       },
@@ -2474,12 +2284,8 @@
           "name": "village_crops_village_id_villages_id_fk",
           "tableFrom": "village_crops",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2487,22 +2293,15 @@
           "name": "village_crops_crop_id_crops_id_fk",
           "tableFrom": "village_crops",
           "tableTo": "crops",
-          "columnsFrom": [
-            "crop_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["crop_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
         "village_crops_village_id_crop_id_pk": {
-          "columns": [
-            "village_id",
-            "crop_id"
-          ],
+          "columns": ["village_id", "crop_id"],
           "name": "village_crops_village_id_crop_id_pk"
         }
       },
@@ -2545,9 +2344,7 @@
       "indexes": {
         "economic_activities_name_unique": {
           "name": "economic_activities_name_unique",
-          "columns": [
-            "name"
-          ],
+          "columns": ["name"],
           "isUnique": true
         }
       },
@@ -2602,12 +2399,8 @@
           "name": "village_economic_activities_village_id_villages_id_fk",
           "tableFrom": "village_economic_activities",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2615,22 +2408,15 @@
           "name": "village_economic_activities_activity_id_economic_activities_id_fk",
           "tableFrom": "village_economic_activities",
           "tableTo": "economic_activities",
-          "columnsFrom": [
-            "activity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["activity_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
         "village_economic_activities_village_id_activity_id_pk": {
-          "columns": [
-            "village_id",
-            "activity_id"
-          ],
+          "columns": ["village_id", "activity_id"],
           "name": "village_economic_activities_village_id_activity_id_pk"
         }
       },
@@ -2737,17 +2523,12 @@
       "indexes": {
         "village_locations_village_id_unique": {
           "name": "village_locations_village_id_unique",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": true
         },
         "idx_village_locations_coords": {
           "name": "idx_village_locations_coords",
-          "columns": [
-            "latitude",
-            "longitude"
-          ],
+          "columns": ["latitude", "longitude"],
           "isUnique": false
         }
       },
@@ -2756,12 +2537,8 @@
           "name": "village_locations_village_id_villages_id_fk",
           "tableFrom": "village_locations",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2842,9 +2619,7 @@
       "indexes": {
         "idx_neighboring_locations_village_id": {
           "name": "idx_neighboring_locations_village_id",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": false
         }
       },
@@ -2853,12 +2628,8 @@
           "name": "neighboring_locations_village_id_villages_id_fk",
           "tableFrom": "neighboring_locations",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2973,9 +2744,7 @@
       "indexes": {
         "idx_village_location_requests_village_id": {
           "name": "idx_village_location_requests_village_id",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": false
         }
       },
@@ -2984,12 +2753,8 @@
           "name": "village_location_requests_village_id_villages_id_fk",
           "tableFrom": "village_location_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2997,12 +2762,8 @@
           "name": "village_location_requests_requested_by_users_id_fk",
           "tableFrom": "village_location_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3096,9 +2857,7 @@
       "indexes": {
         "idx_village_location_history_village_id": {
           "name": "idx_village_location_history_village_id",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": false
         }
       },
@@ -3107,12 +2866,8 @@
           "name": "village_location_history_requested_by_users_id_fk",
           "tableFrom": "village_location_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3120,12 +2875,8 @@
           "name": "village_location_history_reviewed_by_users_id_fk",
           "tableFrom": "village_location_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3219,16 +2970,12 @@
       "indexes": {
         "idx_neighboring_location_requests_village_id": {
           "name": "idx_neighboring_location_requests_village_id",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": false
         },
         "idx_neighboring_location_requests_neighbor_id": {
           "name": "idx_neighboring_location_requests_neighbor_id",
-          "columns": [
-            "neighboring_location_id"
-          ],
+          "columns": ["neighboring_location_id"],
           "isUnique": false
         }
       },
@@ -3237,12 +2984,8 @@
           "name": "neighboring_location_requests_village_id_villages_id_fk",
           "tableFrom": "neighboring_location_requests",
           "tableTo": "villages",
-          "columnsFrom": [
-            "village_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["village_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3250,12 +2993,8 @@
           "name": "neighboring_location_requests_neighboring_location_id_neighboring_locations_id_fk",
           "tableFrom": "neighboring_location_requests",
           "tableTo": "neighboring_locations",
-          "columnsFrom": [
-            "neighboring_location_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["neighboring_location_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3263,12 +3002,8 @@
           "name": "neighboring_location_requests_requested_by_users_id_fk",
           "tableFrom": "neighboring_location_requests",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3369,9 +3104,7 @@
       "indexes": {
         "idx_neighboring_location_history_village_id": {
           "name": "idx_neighboring_location_history_village_id",
-          "columns": [
-            "village_id"
-          ],
+          "columns": ["village_id"],
           "isUnique": false
         }
       },
@@ -3380,12 +3113,8 @@
           "name": "neighboring_location_history_requested_by_users_id_fk",
           "tableFrom": "neighboring_location_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "requested_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["requested_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3393,12 +3122,8 @@
           "name": "neighboring_location_history_reviewed_by_users_id_fk",
           "tableFrom": "neighboring_location_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }

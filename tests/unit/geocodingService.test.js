@@ -1,4 +1,3 @@
-
 const {
   createGeocodingService,
 } = require('../../services/geocoding/geocodingService');
@@ -46,9 +45,7 @@ describe('Geocoding Service', () => {
         'A geocoding provider with a geocode() method is required'
       );
 
-      expect(() =>
-        createGeocodingService({ provider: {} })
-      ).toThrow(
+      expect(() => createGeocodingService({ provider: {} })).toThrow(
         'A geocoding provider with a geocode() method is required'
       );
     });
@@ -100,9 +97,7 @@ describe('Geocoding Service', () => {
     });
 
     it('rejects a query longer than 200 characters', async () => {
-      await expect(
-        service.geocode('a'.repeat(201))
-      ).rejects.toMatchObject({
+      await expect(service.geocode('a'.repeat(201))).rejects.toMatchObject({
         code: 'GEOCODING_QUERY_INVALID',
         statusCode: 400,
       });
@@ -296,10 +291,7 @@ describe('Geocoding Service', () => {
 
       resolveProvider(location);
 
-      const [firstResult, secondResult] = await Promise.all([
-        first,
-        second,
-      ]);
+      const [firstResult, secondResult] = await Promise.all([first, second]);
 
       expect(firstResult).toEqual(secondResult);
     });
@@ -318,9 +310,7 @@ describe('Geocoding Service', () => {
 
       await first;
 
-      await expect(
-        queuedService.geocode('Ramallah')
-      ).rejects.toMatchObject({
+      await expect(queuedService.geocode('Ramallah')).rejects.toMatchObject({
         code: 'GEOCODING_BUSY',
       });
 

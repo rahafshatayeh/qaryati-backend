@@ -15,7 +15,6 @@ const {
 
 const router = express.Router();
 
-
 router.post(
   '/',
   authenticate,
@@ -23,7 +22,6 @@ router.post(
   controller.submitRequest
 );
 router.get('/mine', authenticate, controller.getMyRequests);
-
 
 router.get(
   '/',

@@ -1,10 +1,6 @@
-
 const request = require('supertest');
 const app = require('../app');
-const {
-  createAdminToken,
-  createUserToken,
-} = require('./helpers');
+const { createAdminToken, createUserToken } = require('./helpers');
 
 let adminToken;
 let userToken;
@@ -75,9 +71,7 @@ describe('Neighboring Location Requests', () => {
       .set(auth(userToken));
 
     expect(res.status).toBe(200);
-    expect(
-      res.body.data.some((item) => item.id === requestId)
-    ).toBe(true);
+    expect(res.body.data.some((item) => item.id === requestId)).toBe(true);
   });
 
   it('prevents a normal user from listing pending requests', async () => {
@@ -94,16 +88,12 @@ describe('Neighboring Location Requests', () => {
       .set(auth(adminToken));
 
     expect(res.status).toBe(200);
-    expect(
-      res.body.data.some((item) => item.id === requestId)
-    ).toBe(true);
+    expect(res.body.data.some((item) => item.id === requestId)).toBe(true);
   });
 
   it('prevents a normal user from approving requests', async () => {
     const res = await request(app)
-      .patch(
-        `/api/v1/neighboring-location-requests/${requestId}/approve`
-      )
+      .patch(`/api/v1/neighboring-location-requests/${requestId}/approve`)
       .set(auth(userToken))
       .send({ reviewNote: 'Verified' });
 
@@ -112,24 +102,21 @@ describe('Neighboring Location Requests', () => {
 
   it('allows Admin to approve a neighboring location request', async () => {
     const res = await request(app)
-      .patch(
-        `/api/v1/neighboring-location-requests/${requestId}/approve`
-      )
+      .patch(`/api/v1/neighboring-location-requests/${requestId}/approve`)
       .set(auth(adminToken))
       .send({ reviewNote: 'Neighbor verified' });
 
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
 
-    const neighbors = await request(app)
-      .get(`/api/v1/villages/${villageId}/neighboring-locations`);
+    const neighbors = await request(app).get(
+      `/api/v1/villages/${villageId}/neighboring-locations`
+    );
 
     expect(neighbors.status).toBe(200);
 
     const list = neighbors.body.data || neighbors.body;
 
-    expect(
-      list.some((item) => item.neighborName === 'Nearby Town')
-    ).toBe(true);
+    expect(list.some((item) => item.neighborName === 'Nearby Town')).toBe(true);
   });
 });

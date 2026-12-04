@@ -1,4 +1,3 @@
-
 const { randomUUID } = require('crypto');
 const logger = require('../utils/logger');
 
@@ -12,15 +11,12 @@ const requestLogger = (req, res, next) => {
     incomingRequestId.length <= 100 &&
     /^[a-zA-Z0-9._:-]+$/.test(incomingRequestId);
 
-  req.requestId = isValidRequestId
-    ? incomingRequestId
-    : randomUUID();
+  req.requestId = isValidRequestId ? incomingRequestId : randomUUID();
 
   res.setHeader('X-Request-ID', req.requestId);
 
   res.on('finish', () => {
-    const durationMs =
-      Number(process.hrtime.bigint() - startTime) / 1e6;
+    const durationMs = Number(process.hrtime.bigint() - startTime) / 1e6;
 
     const logData = {
       message: 'HTTP request completed',

@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const app = require('../app');
 const { createAdminToken, createUserToken } = require('./helpers');
@@ -85,9 +84,7 @@ describe('Economy: admin create activities', () => {
   });
 
   it('rejects a name longer than 100 characters (400)', async () => {
-    const res = await createActivity(
-      activity({ name: 'A'.repeat(101) })
-    );
+    const res = await createActivity(activity({ name: 'A'.repeat(101) }));
 
     expect(res.status).toBe(400);
   });
@@ -101,9 +98,7 @@ describe('Economy: admin create activities', () => {
   });
 
   it('rejects an invalid category (400)', async () => {
-    const res = await createActivity(
-      activity({ category: 'FARMING' })
-    );
+    const res = await createActivity(activity({ category: 'FARMING' }));
 
     expect(res.status).toBe(400);
   });
@@ -141,26 +136,20 @@ describe('Economy: read activities', () => {
   });
 
   it('returns 404 for a missing activity', async () => {
-    const res = await request(app).get(
-      '/api/v1/economic-activities/99999'
-    );
+    const res = await request(app).get('/api/v1/economic-activities/99999');
 
     expect(res.status).toBe(404);
     expect(res.body.code).toBe('ACTIVITY_NOT_FOUND');
   });
 
   it('rejects an invalid activity id (400)', async () => {
-    const res = await request(app).get(
-      '/api/v1/economic-activities/abc'
-    );
+    const res = await request(app).get('/api/v1/economic-activities/abc');
 
     expect(res.status).toBe(400);
   });
 
   it('rejects a negative activity id (400)', async () => {
-    const res = await request(app).get(
-      '/api/v1/economic-activities/-1'
-    );
+    const res = await request(app).get('/api/v1/economic-activities/-1');
 
     expect(res.status).toBe(400);
   });
@@ -220,9 +209,7 @@ describe('Economy: link activities to villages', () => {
   });
 
   it('rejects linking without a token (401)', async () => {
-    const res = await request(app)
-      .post(linkActivityUrl())
-      .send({});
+    const res = await request(app).post(linkActivityUrl()).send({});
 
     expect(res.status).toBe(401);
   });
@@ -266,9 +253,7 @@ describe('Economy: link activities to villages', () => {
 
   it('returns 404 when linking to a missing village', async () => {
     const res = await request(app)
-      .post(
-        `/api/v1/admin/villages/99999/economic-activities/${activityId}`
-      )
+      .post(`/api/v1/admin/villages/99999/economic-activities/${activityId}`)
       .set(auth(adminToken))
       .send({});
 

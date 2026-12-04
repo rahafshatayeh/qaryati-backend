@@ -1,5 +1,3 @@
-
-
 const { eq, and, asc, desc, count } = require('drizzle-orm');
 const { db } = require('../db');
 const { communityFacilities } = require('../db/communityFacilities.schema');
@@ -50,7 +48,6 @@ const getFacilitiesByVillageId = (
   };
 };
 
-
 // Get a facility by its ID
 const getFacilityById = (facilityId) => {
   return db
@@ -78,11 +75,7 @@ const getFacilityByVillageAndName = (villageId, name) => {
 
 // Create a new facility
 const createFacility = (data) => {
-  return db
-    .insert(communityFacilities)
-    .values(data)
-    .returning()
-    .get();
+  return db.insert(communityFacilities).values(data).returning().get();
 };
 
 // Update an existing facility
@@ -112,4 +105,3 @@ module.exports = {
   updateFacility,
   deleteFacility,
 };
-

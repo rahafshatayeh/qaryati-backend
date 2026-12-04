@@ -32,7 +32,7 @@ const communityFacilities = sqliteTable(
   (table) => [
     index('idx_community_facilities_village').on(table.villageId),
     index('idx_community_facilities_type').on(table.type),
-  ],
+  ]
 );
 
 module.exports = {

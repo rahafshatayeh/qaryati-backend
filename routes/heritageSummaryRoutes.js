@@ -7,6 +7,10 @@ const { villageParentParamsSchema } = require('../utils/villageValidation');
 const router = express.Router();
 
 // Public
-router.get('/villages/:villageId/heritage-summary', validateParams(villageParentParamsSchema), controller.getSummary);
+router.get(
+  '/villages/:villageId/heritage-summary',
+  validateParams(villageParentParamsSchema),
+  controller.getSummary
+);
 
 module.exports = router;
