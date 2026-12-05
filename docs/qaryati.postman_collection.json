@@ -15921,7 +15921,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3000/api/v1"
+      "value": ""
     },
     {
       "key": "token",

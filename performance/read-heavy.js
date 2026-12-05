@@ -1,7 +1,12 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
-const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000/api/v1';
+const BASE_URL = __ENV.BASE_URL;
+if (!BASE_URL) {
+  throw new Error(
+    'BASE_URL is required, e.g. -e BASE_URL=<api-base-url>/api/v1'
+  );
+}
 const TERMS = [
   'دير',
   'بيت',
