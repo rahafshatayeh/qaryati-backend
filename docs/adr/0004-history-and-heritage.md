@@ -21,7 +21,7 @@ Part 3 adds four kinds of content to a village: a history overview, dated histor
   - historical event: same title and year in the village
   - cultural item: same name and category in the village
   - village history: only one per village
-- Native SQL is used for two read-only reports: `GET /village-stats` (villages joined with names, grouped by governorate) and `GET /villages/:villageId/heritage-summary` (counts over four tables with `GROUP BY`). Both go through Drizzle's `sql` tag, so values are bound parameters. Everything else uses the Drizzle query builder.
+- Native SQL is used for the read-only report `GET /villages/:villageId/heritage-summary` (counts over four tables with `GROUP BY`). It goes through Drizzle's `sql` tag, so values are bound parameters. A planned `GET /village-stats` report was dropped and is not implemented. Everything else uses the Drizzle query builder.
 - Content tables use hard delete with `ON DELETE CASCADE` from `villages` (see ADR 0002). History tables have no foreign key to `villages`.
 
 ## Alternatives considered
@@ -35,4 +35,4 @@ Part 3 adds four kinds of content to a village: a history overview, dated histor
 - (+) Same behavior and same code shape as Part 1, so the team only learns one workflow.
 - (+) Provenance and review history are kept for every change.
 - (+) Indexes on `(village_id, event_year)`, `(village_id, type)` and `(village_id, category)` keep list queries fast.
-- (-) 12 new tables and similar
+- (-) 12 new tables and similar code repeated across the four entities (validation, service, repository and request files).
